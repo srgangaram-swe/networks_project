@@ -21,12 +21,15 @@ def wifi_plan(
     rpc_diagnostics=False,
     shadow_forecast=False,
     seed=561,
+    measurement_seconds=None,
 ):
     validate_profile(profile)
     bounded_integer(seed, "seed", 0, 2**32 - 1)
+    seconds = (30 if matrix else 10) if measurement_seconds is None else measurement_seconds
+    bounded_integer(seconds, "measurement_seconds", 5, 30)
     base = TrialConfig(
         mode="wifi",
-        measurement_seconds=30 if matrix else 10,
+        measurement_seconds=seconds,
         warmup_seconds=2,
         transport=transport,
         rpc_diagnostics=rpc_diagnostics,
@@ -57,6 +60,7 @@ def wifi_plan(
         "rpc_diagnostics": rpc_diagnostics,
         "shadow_forecast": shadow_forecast,
         "seed": seed,
+        "measurement_seconds": seconds,
         "cells": cells,
         "queue_policy_controlled": False,
         "eligible_for_primary": False,

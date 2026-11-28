@@ -158,6 +158,20 @@ trial. Budget about two hours with RPC and setup. Use --transport tcp and a
 different output directory for a separate TCP campaign. Do not pool UDP and
 TCP, or different software revisions, into one analysis.
 
+For a collection window of about 30 minutes, use ten measured seconds and
+leave the separate RPC phase out of this campaign:
+
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --shadow-forecast --authorized-local-network --diagnostic-matrix \
+      --measurement-seconds 10 --output runs/wifi-udp-matrix-short-01
+
+This still records all 70 trials in ten blocks, with 350,000 scheduled
+foreground slots. Allow roughly 25 to 30 minutes on the prepared Macs.
+The Wi-Fi duration option accepts 5 to 30 seconds and records the choice in
+every trial. Longer trials provide more observations per run. Keep different
+durations in separate campaigns. RPC can be checked in its own shorter pilot.
+
 The longer campaign supplies enough blocks for confidence intervals, grouped
 Ridge/Lasso validation and per-condition clustering when the observations are
 usable. Missing or censored estimates remain unavailable. K-means, Ward,

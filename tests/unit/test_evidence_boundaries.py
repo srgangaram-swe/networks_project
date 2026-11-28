@@ -132,7 +132,7 @@ class EvidenceBoundaryTests(unittest.TestCase):
         forecast.observe(event, 0)
         with self.assertRaises(ValueError):
             forecast.observe(event, 0)
-        forecast.windows[0]["counts"]["sent"] = 500
+        forecast.windows[0]["counts"]["sent"] = 501
         with self.assertRaises(ValueError):
             forecast.observe({**event, "request_id": 1}, 0)
         forecast.advance(SECOND)

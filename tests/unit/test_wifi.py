@@ -311,6 +311,19 @@ class WifiTests(unittest.TestCase):
         for mode in ("loopback", "wifi"):
             with self.assertRaises(ValueError):
                 TrialConfig(mode=mode, policy="fifo")
+        short = pipeline.plan(
+            "wifi", profile=self.profile, diagnostic_matrix=True, measurement_seconds=10
+        )
+        self.assertEqual(len(short["cells"]), 70)
+        self.assertEqual(short["measurement_seconds"], 10)
+        self.assertTrue(
+            all(c["configuration"]["measurement_seconds"] == 10 for c in short["cells"])
+        )
+        for seconds in (4, 31, True):
+            with self.assertRaises(ValueError):
+                pipeline.plan("wifi", profile=self.profile, measurement_seconds=seconds)
+        with self.assertRaisesRegex(ValueError, "only for native Wi-Fi"):
+            pipeline.plan("local", measurement_seconds=10)
         path = self.root / "profile.json"
         atomic_json(path, self.profile)
         with (

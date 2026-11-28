@@ -21,6 +21,12 @@ The seeded pilot has two blocks and ten measured seconds per trial. The longer
 diagnostic matrix has ten blocks and 30 measured seconds. Foreground UDP/TCP,
 the separate RPC phase and application-event shadow forecasts remain available.
 
+An explicit --measurement-seconds option accepts 5 to 30 seconds for a separate
+recorded Wi-Fi campaign. Ten seconds per trial without the optional RPC phase
+keeps the 70-trial schedule within an approximate 30-minute collection window.
+Duration changes retain all ten randomized blocks and require a separate output
+directory; they do not replace observations in an earlier campaign.
+
 The measurement kind is macos_wifi and the only policy label is none. The
 analyzer validates raw bundles and retained attempt hashes, pairs within blocks,
 and reports absolute added p99, delivered goodput, omissions and timeouts.

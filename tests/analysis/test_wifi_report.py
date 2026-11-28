@@ -124,6 +124,12 @@ class WifiAnalysisTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.load_runs(paths, attempts)
             frame.loc[1, "source_commit"] = "a" * 40
+            changed = copy.deepcopy(attempts)
+            changed[1]["configuration"]["measurement_seconds"] = 30
+            atomic_json(paths[1] / "configuration.json", changed[1]["configuration"])
+            with self.assertRaisesRegex(ValueError, "durations"):
+                report.load_runs(paths, changed)
+            atomic_json(paths[1] / "configuration.json", attempts[1]["configuration"])
             frame.loc[1, "run_id"] = frame.loc[0, "run_id"]
             with self.assertRaises(ValueError):
                 report.load_runs(paths, attempts)

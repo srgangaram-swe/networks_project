@@ -11,7 +11,7 @@ import pandas as pd
 
 from analysis.regression import regress_runs
 from analysis.run_clustering import cluster_runs
-from src.artifacts import atomic_json, digest, read_json
+from src.artifacts import atomic_json, digest, json_bytes, read_json
 from src.diagnostics import summarize
 from src.experiment_config import bounded_integer
 from src.run_bundle import source_identity
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def load_runs(directories, attempts):
     if not 1 <= len(directories) <= 70 or len(directories) != len(attempts):
         raise ValueError("Wi-Fi analysis needs matching runs and attempts, at most 70")
-    rows = []
+    rows, designs = [], set()
     for directory, attempt in zip(directories, attempts, strict=True):
         if attempt["state"] != "completed" or attempt["directory"] != directory.name:
             raise ValueError("Wi-Fi attempt is incomplete or names another bundle")
@@ -31,10 +31,21 @@ def load_runs(directories, attempts):
             raise ValueError("Wi-Fi attempt manifest hash differs from its retained bundle")
         if attempt["configuration"] != read_json(directory / "configuration.json", 65536):
             raise ValueError("Wi-Fi attempt configuration differs from its retained bundle")
+        designs.add(
+            json_bytes(
+                {
+                    key: value
+                    for key, value in attempt["configuration"].items()
+                    if key not in {"aggregate_bps", "flows"}
+                }
+            )
+        )
         row, _ = summarize(directory)
         validate_row(row)
         rows.append({**row, "block": bounded_integer(attempt["block"], "block", 1, 10)})
     frame = pd.DataFrame(rows)
+    if len(designs) != 1:
+        raise ValueError("Wi-Fi analysis cannot pool different durations or workload settings")
     if frame.run_id.duplicated().any():
         raise ValueError("Wi-Fi analysis cannot count a run twice")
     for name in ("source_commit", "source_tree_sha256", "transport"):
@@ -137,6 +148,8 @@ def analyze_wifi(directories, attempts, output, *, seed=561, plots=True):
         "seed": seed,
         "transport": str(frame.transport.iloc[0]),
         "blocks": int(frame.block.nunique()),
+        "measurement_seconds": int(frame.scheduled.iloc[0] // 500),
+        "requests_per_second": 500,
         "queue_policy_controlled": False,
         "eligible_for_primary": False,
         "uncertainty": "paired run differences; 2000 block bootstrap draws; minimum six blocks",

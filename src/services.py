@@ -71,8 +71,14 @@ class Service:
         self.thread.join(timeout=3)
         if self.thread.is_alive():
             raise CommandError("service did not stop within the shutdown deadline")
-        if already_finished and self.result.result().returncode != 0:
-            raise CommandError("service exited unsuccessfully before shutdown")
+        if already_finished:
+            result = self.result.result()
+            if result.returncode != 0:
+                detail = (result.stderr or result.stdout).decode("utf-8", errors="replace")[:1024]
+                raise CommandError(
+                    f"service exited unsuccessfully before shutdown with status "
+                    f"{result.returncode}: {detail.strip()}"
+                )
 
     def __exit__(self, kind, error, _traceback) -> None:
         try:

@@ -35,6 +35,11 @@ def main():
     parser.add_argument("--seed", type=int, default=561)
     parser.add_argument("--diagnostic-matrix", action="store_true")
     parser.add_argument(
+        "--measurement-seconds",
+        type=int,
+        help="Wi-Fi only: 5 to 30 seconds per foreground trial; defaults to 10 pilot or 30 matrix",
+    )
+    parser.add_argument(
         "--authorized-isolated-host",
         "--authorized-local-network",
         dest="authorized_isolated_host",
@@ -60,6 +65,7 @@ def main():
                 transport=args.transport,
                 shadow_forecast=args.shadow_forecast,
                 rpc_diagnostics=args.rpc_diagnostics,
+                measurement_seconds=args.measurement_seconds,
             )
             if args.preflight:
                 if args.topology not in {"physical", "macos", "wifi"}:
@@ -87,6 +93,7 @@ def main():
                 transport=args.transport,
                 shadow_forecast=args.shadow_forecast,
                 rpc_diagnostics=args.rpc_diagnostics,
+                measurement_seconds=args.measurement_seconds,
             )
         print(json.dumps(result, sort_keys=True, indent=2))
         return 0

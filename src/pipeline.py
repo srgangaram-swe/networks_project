@@ -24,7 +24,10 @@ def plan(
     transport="udp",
     shadow_forecast=False,
     rpc_diagnostics=False,
+    measurement_seconds=None,
 ):
+    if measurement_seconds is not None and topology != "wifi":
+        raise ValueError("--measurement-seconds is supported only for native Wi-Fi")
     if topology == "loopback":
         from src.loopback_campaign import loopback_plan
 
@@ -41,6 +44,7 @@ def plan(
             rpc_diagnostics=rpc_diagnostics,
             shadow_forecast=shadow_forecast,
             seed=seed,
+            measurement_seconds=measurement_seconds,
         )
     if topology == "local":
         if shadow_forecast or rpc_diagnostics:
@@ -57,6 +61,15 @@ def plan(
             shadow_forecast=shadow_forecast,
             rpc_diagnostics=rpc_diagnostics,
         )
+    return _physical_plan(
+        topology, profile, diagnostic_matrix, transport, shadow_forecast, rpc_diagnostics
+    )
+
+
+def _physical_plan(
+    topology, profile, diagnostic_matrix, transport, shadow_forecast, rpc_diagnostics
+):
+    """Bind the selected physical design to the validated host-platform profile."""
     if topology not in {"physical", "macos"} or profile is None:
         raise ValueError("physical mode requires an explicit private --profile")
     validate_profile(profile)
@@ -87,6 +100,7 @@ def run(
     transport="udp",
     shadow_forecast=False,
     rpc_diagnostics=False,
+    measurement_seconds=None,
 ):
     bounded_integer(workers, "workers", 1, 8)
     resolved = plan(
@@ -98,6 +112,7 @@ def run(
         transport=transport,
         shadow_forecast=shadow_forecast,
         rpc_diagnostics=rpc_diagnostics,
+        measurement_seconds=measurement_seconds,
     )
     if topology not in {"local", "loopback"} and not authorized:
         raise PermissionError(

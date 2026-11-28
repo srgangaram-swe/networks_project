@@ -67,7 +67,7 @@ scheduling and cleanup, so they are not real-time guarantees.
 | RPC diagnostics | O(N log N) for bounded call accounting and quantiles | At most 100,000 scheduled library calls, 256 workers, 4,096 server activities and 200,000 received packets; the runner uses 32 workers, 1,024 activities and at most 30,000 calls per phase |
 | Local simulation | O(N + R log R) for N generated request slots and bounded per-run sorting | At most eight spawned workers, 160 trials, 120-second collection deadline; default 48 trials and 240,000 slots |
 | Passive TCP observation | O(P) for observed packets P | Two million packets, 64 bidirectional flows, 191 aggregate windows; only 160 header bytes read per packet |
-| Shadow forecasting | O(W^2 D^2 + N log N) with W bounded windows, D fixed features and bounded cohort RTT sorting | 191 windows, nine features, 1,024 pending requests, 500 RTT values per cohort, 300,000 events; separate process and nonblocking 512-byte FIFO records |
+| Shadow forecasting | O(W^2 D^2 + N log N) with W bounded windows, D fixed features and bounded cohort RTT sorting | 191 windows, nine features, 1,024 pending requests, 501 RTT values per observed cohort, 300,000 events; separate process and nonblocking 512-byte FIFO records |
 | Physical collection | Serial trials with bounded per-command deadlines and O(A) artifact retrieval | At most 280 trial cells, 256 retained workers per role lease, five-second lock deadline, exact interface and namespace ownership checks |
 | Extended offline models | O(R^2) distances for Ward/DBSCAN; bounded grouped Ridge/Lasso fits | At most 400 rows, fixed alpha grid, at most five outer and three inner folds, one numerical thread |
 
