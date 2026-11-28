@@ -10,3 +10,6 @@ The experiment protocol lists decisions still open for team review.
 The [RPC companion decision](0004-rpc-companion.md) records how the new workload
 fits the current measurement format without changing foreground RTT or the
 bounded classifier.
+
+The [native Wi-Fi decision](0005-native-wifi.md) defines a separate two-Mac
+diagnostic design using the existing home router and unchanged queue settings.

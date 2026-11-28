@@ -96,3 +96,9 @@ The optional RPC companion measures application calls in a separate phase,
 with best-effort classification and its own background transfer. See
 [RPC diagnostics](rpc-diagnostics.md) and [MacBook setup](macos-testbed.md).
 These paths do not silently change the primary research question.
+
+The [native Wi-Fi design](decisions/0005-native-wifi.md) uses two MacBooks and the
+existing home router. It asks how foreground delay changes with requested
+background demand and TCP flow count. It records macos_wifi evidence with no
+configured queue policy. The original four-policy comparison, fixed bandwidth
+and delay targets do not apply to this path.

@@ -31,6 +31,17 @@ def plan(
         if diagnostic_matrix or shadow_forecast:
             raise ValueError("loopback uses its four-run diagnostic plan without live forecasts")
         return loopback_plan(transport, rpc_diagnostics, seed)
+    if topology == "wifi":
+        from src.wifi_campaign import wifi_plan
+
+        return wifi_plan(
+            profile,
+            diagnostic_matrix,
+            transport=transport,
+            rpc_diagnostics=rpc_diagnostics,
+            shadow_forecast=shadow_forecast,
+            seed=seed,
+        )
     if topology == "local":
         if shadow_forecast or rpc_diagnostics:
             raise ValueError("live diagnostics require a measured topology, not simulation")
@@ -89,7 +100,10 @@ def run(
         rpc_diagnostics=rpc_diagnostics,
     )
     if topology not in {"local", "loopback"} and not authorized:
-        raise PermissionError("testbed collection requires --authorized-isolated-host")
+        raise PermissionError(
+            "testbed collection requires --authorized-isolated-host "
+            "(or --authorized-local-network for home Wi-Fi)"
+        )
     cancel = cancel if cancel is not None else Event()
     if cancel.is_set():
         raise InterruptedError("pipeline cancelled before creating output")
@@ -134,6 +148,11 @@ def run(
 
 
 def _execute(output, topology, resolved, profile, workers, authorized, matrix, cancel, trace):
+    if topology == "wifi":
+        from src.wifi_campaign import collect_wifi
+
+        collect_wifi(output, resolved, profile, cancel, trace)
+        return
     if topology == "loopback":
         from src.loopback_campaign import collect_loopback
 

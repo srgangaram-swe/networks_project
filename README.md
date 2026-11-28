@@ -12,8 +12,9 @@ one queue policy, generates paced foreground requests alongside bulk traffic,
 and retains the measurements and cleanup record. Analysis checks those exports,
 matches each loaded run to its unloaded baseline, compares policies within
 randomized blocks, and produces statistical tables and exploratory ML figures.
-The Mac supports development, analysis and physical endpoint workloads; the
-Linux NucBox applies the queue treatments.
+The Mac supports development, analysis and physical endpoint workloads. Linux
+applies the controlled queue treatments. Two Macs can also measure contention
+over their existing home Wi-Fi without changing the router.
 
 One launcher selects local simulation, one-host Linux namespaces, or three
 configured physical Linux roles. Use --topology macos for two MacBook endpoints
@@ -21,6 +22,23 @@ and a Linux NucBox router. It also selects UDP or TCP foreground traffic
 and can run a separate advisory model for future RTT and timeout outcomes.
 The [complete run guide](docs/topology-pipeline.md) covers setup, profiles,
 commands, outputs and recovery.
+
+For two MacBooks on the same home Wi-Fi, use --topology wifi and the
+[start-to-finish text guide](docs/wifi-setup.txt). This mode needs no NucBox,
+Linux installation or Ethernet adapters. It keeps UDP/TCP, background traffic,
+RPC, application-event forecasts and automatic analysis. It measures the
+existing wireless network; its results carry a separate macos_wifi label and
+do not claim a configured Linux queue policy.
+
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --rpc-diagnostics --shadow-forecast --authorized-local-network \
+      --output runs/wifi-pilot-01
+
+Prepare both Macs and the private profile with the guide before running this
+command. The pilot records 14 trials. Add --diagnostic-matrix for 70 trials in
+ten blocks after reviewing the pilot. Each completed campaign retains raw
+observations and generates paired effects, plots, tables and written findings.
 
 Use --topology loopback for real traffic on this computer without a router.
 Add --rpc-diagnostics to a measured run to include Chris's RPC workload as a
@@ -349,6 +367,10 @@ sequenceDiagram
     else Measured traffic
         alt Real loopback check
             Pipeline->>Pipeline: Plan four real socket trials without shaping
+        else Two native Macs over home Wi-Fi
+            Pipeline->>Macs: Check Wi-Fi routes, private addresses and matching sources
+            Macs-->>Pipeline: Read-only evidence; no router configuration
+            Pipeline->>Pipeline: Plan 14 or 70 randomized load trials with unloaded baselines
         else Namespace, Linux physical or macOS physical testbed
             Pipeline->>Pipeline: Check source, tools and isolated resource ownership
             opt macOS endpoints
@@ -358,10 +380,14 @@ sequenceDiagram
         end
     Pipeline->>Campaign: Save source, configuration, seed and schedule
     loop Each unfinished scheduled cell
-        Campaign->>Trial: Run serially on loopback, namespaces or dedicated NIC roles
-        opt macOS endpoints
+        Campaign->>Trial: Run serially on the selected topology
+        opt Wired macOS endpoints with Linux router
             Trial->>Macs: Acquire endpoint leases and start bounded workloads
             Trial->>Router: Apply queue policy and forward-path delay in owned namespace
+        end
+        opt Native Wi-Fi endpoints
+            Trial->>Macs: Lease bounded workloads and prevent idle sleep
+            Macs-->>Trial: Native traffic evidence with existing queue settings
         end
         opt Supported TCP telemetry or shadow forecasts
             Trial->>Monitor: Start separate observers with bounded nonblocking events
@@ -386,6 +412,7 @@ sequenceDiagram
         Analysis->>Analysis: Check hashes, counts and recorded pairings
         Analysis->>Analysis: Policy schedule: bootstrap, K-means, Ward, DBSCAN, PCA and t-SNE
         Analysis->>Analysis: Policy schedule: Ridge and Lasso with held-out blocks
+        Analysis->>Analysis: Wi-Fi schedule: paired load effects and exploratory models by block
         Analysis->>Analysis: Separate descriptive loopback and RPC reports when selected
         Analysis->>Files: CSV tables, Seaborn plots, insights, timings and LaTeX table
         Pipeline-->>User: Completed diagnostic results

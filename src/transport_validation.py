@@ -94,7 +94,7 @@ def validate_transport_artifacts(artifacts):
     transport = config.get("transport", "udp")
     if "transport" in config:
         _foreground(artifacts.get("foreground-transport.json"), transport)
-    if config["mode"] != "loopback":
+    if config["mode"] not in {"loopback", "wifi"}:
         capture = artifacts["foreground.json"]
         if capture["bind"] != [CLIENT_ADDRESS, 42001] or capture["peer"] != [SERVER_ADDRESS, 42000]:
             raise ValueError("foreground endpoints differ from the isolated topology")

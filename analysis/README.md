@@ -5,6 +5,33 @@ checked campaign export, preserves the recorded baseline pairing, and produces
 descriptive statistics, paired-block policy comparisons, and exploratory run
 clusters. Collection and analysis use separate source identities in the report.
 
+## Native Wi-Fi results
+
+The two-Mac Wi-Fi pipeline runs its own analysis automatically. To reanalyze a
+completed campaign without collecting again:
+
+    .venv/bin/python -m analysis.wifi_report runs/wifi-pilot-01 \
+      --output runs/wifi-pilot-01/analysis-retry
+
+The output directory must be new. The analyzer validates each bundle and its
+attempt record, requires matching clean collection sources, and pairs each
+loaded run with the unloaded run in the same block. It reports mean added p99,
+delivered goodput, unsent slots and timeouts. Intervals use 2,000 paired block
+bootstrap draws and require six complete blocks; missing or censored tails
+remain unavailable. Two pilot blocks do not support an interval.
+
+Eight PNG/SVG figure pairs show load effects, outcomes and latency, K-means,
+t-SNE, Ward, DBSCAN, Ridge/Lasso predictions and coefficients. The 70-trial
+matrix supplies ten runs per loaded condition. Small or degenerate groups keep
+their data and explicit unavailable-model status. Regression predicts added
+p99 from requested load and flow count using held-out blocks, with no queue
+policy predictor. Training and evaluation never share a paired baseline.
+
+The report retains input hashes, analysis source and module hashes, package
+versions, stage timings, model settings and layout checks. A separate manifest
+hashes all output files. Keep these macos_wifi results separate from policy
+comparisons, simulations and loopback. See the [collection guide](../docs/wifi-setup.txt).
+
 ## Run
 
 The NucBox installer includes requirements-analysis.txt. For analysis on the

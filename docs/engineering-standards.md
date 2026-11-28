@@ -81,6 +81,13 @@ worker locks wait at most five seconds; workloads have a 180-second deadline,
 one MiB output cap, 64 arguments and 8,192 argument bytes. Parallel simulation
 does not parallelize traffic on the shared physical bottleneck.
 
+Native Wi-Fi campaigns run serially, with at most 70 trials and exports of at
+most 12 trials or 180,000 measured request rows per batch. Endpoint inspection
+uses the same bounded probes and workload deadlines as the macOS adapter.
+Paired Wi-Fi analysis has at most 70 run summaries, 2,000 bootstrap resamples
+per condition, O(R squared) clustering distance costs for R runs, and bounded
+grouped regression fits. It retains per-stage wall and process CPU times.
+
 ## Verification
 
 The baseline check runs formatting, lint, unit tests, CLI integration tests,

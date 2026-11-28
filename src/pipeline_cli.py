@@ -17,7 +17,9 @@ from src.simulation import ROOT, default_workers
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--topology", choices=("local", "loopback", "namespace", "physical", "macos"), required=True
+        "--topology",
+        choices=("local", "loopback", "namespace", "physical", "macos", "wifi"),
+        required=True,
     )
     parser.add_argument(
         "--preflight", action="store_true", help="check hardware without collecting"
@@ -32,7 +34,13 @@ def main():
     parser.add_argument("--simulation-multiplier", type=int, default=3)
     parser.add_argument("--seed", type=int, default=561)
     parser.add_argument("--diagnostic-matrix", action="store_true")
-    parser.add_argument("--authorized-isolated-host", action="store_true")
+    parser.add_argument(
+        "--authorized-isolated-host",
+        "--authorized-local-network",
+        dest="authorized_isolated_host",
+        action="store_true",
+        help="confirm permission to generate traffic on the selected test network",
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
     configure_logging(args.verbose)
@@ -54,9 +62,12 @@ def main():
                 rpc_diagnostics=args.rpc_diagnostics,
             )
             if args.preflight:
-                if args.topology not in {"physical", "macos"}:
-                    raise ValueError("--preflight requires physical or macos topology")
-                from src.physical_campaign import preflight
+                if args.topology not in {"physical", "macos", "wifi"}:
+                    raise ValueError("--preflight requires physical, macos, or wifi topology")
+                if args.topology == "wifi":
+                    from src.wifi_backend import preflight
+                else:
+                    from src.physical_campaign import preflight
 
                 result["host_checks"] = preflight(profile)
         else:
