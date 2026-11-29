@@ -222,9 +222,10 @@ def _manifest_identity(manifest: dict) -> None:
         "namespace",
         "physical",
         "macos",
+        "wifi",
     }:
         raise ValueError("unsupported topology mode")
-    expected = {"none"} if manifest["mode"] == "loopback" else POLICIES
+    expected = {"none"} if manifest["mode"] in {"loopback", "wifi"} else POLICIES
     if not isinstance(manifest["policy"], str) or manifest["policy"] not in expected:
         raise ValueError("policy does not match topology mode")
 
@@ -401,6 +402,7 @@ def _supporting_artifacts(artifacts: dict, manifest: dict) -> None:
         "namespace": "virtual_testbed",
         "physical": "physical_testbed",
         "macos": "macos_testbed",
+        "wifi": "macos_wifi",
     }[manifest["mode"]]
     if environment["measurement_kind"] not in {kind, "synthetic_fixture"}:
         raise ValueError("environment does not describe the selected testbed")
@@ -410,7 +412,11 @@ def _supporting_artifacts(artifacts: dict, manifest: dict) -> None:
 def _queues(artifacts: dict, mode: str, policy: str) -> None:
     for name in ("queues-before.json", "queues-after.json"):
         raw = artifacts[name]
-        if mode == "loopback":
+        if mode == "wifi":
+            from src.wifi_validation import validate_snapshot
+
+            validate_snapshot(raw, artifacts["foreground.json"])
+        elif mode == "loopback":
             if raw != {"kind": "loopback", "network_changes": False, "queue_verified": False}:
                 raise ValueError("loopback must not claim queue configuration")
         else:
@@ -444,6 +450,10 @@ def validate_contents(directory: Path, manifest: dict) -> dict:
     records = validate_capture(artifacts["foreground.json"])
     _cross_checks(artifacts, manifest)
     _supporting_artifacts(artifacts, manifest)
+    if manifest["mode"] == "wifi":
+        from src.wifi_validation import validate_source_snapshots
+
+        validate_source_snapshots(artifacts, manifest)
     from src.transport_validation import validate_transport_artifacts
 
     validate_transport_artifacts(artifacts)

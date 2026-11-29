@@ -13,7 +13,21 @@ Ubuntu runner has already exercised all four queue profiles, but those checks
 do not verify the received hardware. No physical interface list, booking, or
 independent inventory review has been supplied. This is not a purchase request.
 
-## Run after cloning
+## Measured Wi-Fi setup, November 28
+
+The available setup for the completed run was two Apple Silicon MacBook Air
+computers and the existing home Wi-Fi router. Both Macs used native macOS,
+Python 3.12 and iperf3. The client coordinated the server over authenticated
+SSH. Read-only checks confirmed separate hosts, matching source and reciprocal
+private routes before traffic. The 70-trial matrix used no Ethernet adapter,
+NucBox, Linux installation or router configuration change.
+
+The earlier receipt report above is historical and does not establish current
+wired readiness. Private endpoint names, addresses and access details stay in
+the local profile. See [the Wi-Fi guide](wifi-setup.txt) and
+[reviewed measurements](../data/reference/mac-wifi-2026-11-28/README.md).
+
+## Run after cloning for the Linux testbed
 
 Follow the Python environment instructions in README.md, then run
 .venv/bin/python scripts/inspect_testbed.py from the checkout. The command

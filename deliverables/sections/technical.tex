@@ -1,99 +1,101 @@
 \section{Technical implementation}
-\subsection{Topology and treatments}
-The intended physical path is client MacBook, Linux NucBox router, then server
-MacBook, with dedicated wired links and separate Wi-Fi management. The client
-uses 10.203.0.2/30 and the server uses 10.203.0.6/30. Each has an explicit host
-route to its peer through the router. Our preflight refuses a selected Mac
-default-route interface, incorrect address or mask, or mismatched source revision.
-Each workload also requires an active Ethernet link after router setup.
-The Mac helpers inspect existing network settings
-without changing them. The Linux helper owns a private router namespace and
-temporarily attaches only the two explicitly selected, unused Ethernet ports.
+\subsection{The measured Wi-Fi topology}
+We used two Apple Silicon MacBook Air computers on the same home Wi-Fi network.
+The client coordinated trials and retained the data. The server ran the responder
+and background sender through SSH. Both endpoints used their native macOS
+network stacks. We left the home router, interfaces, routes and firewall settings
+unchanged. This configuration measures the available wireless path without a
+Linux queue treatment or an imposed bandwidth or delay.
 
-The shaped return path is 100 Mb/s. FIFO uses a 250,000-byte queue below HTB;
-FQ-CoDel uses the same shaper with its own queue. The CAKE treatments shape
-directly at 100 Mb/s. The bounded variant classifies only the designated
-foreground reply flow and applies a 5 Mb/s policing budget. Incoming DS fields
-are cleared before our own classification. These are documented candidate
-settings that still need team acceptance on the final hardware.
+Before each workload, the helpers checked the selected Wi-Fi interface, private
+peer route, separate host identities and matching clean source revisions.
+An owned lease prevented overlapping trials. Each subprocess had a deadline and
+bounded output; cancellation stopped only the processes created for that trial.
+We prevented idle sleep during trials; the client restart and recovery are
+documented in the findings. The retained endpoint snapshots
+record operating-system and tool versions. Private addresses and host identities
+remain in the local raw bundles rather than the public results.
 
-In the mixed topology, NetEm adds 20 ms on router egress toward the server.
-The Linux-only topology instead adds 10 ms on each endpoint's ingress.
-Both target about 20 ms of added base RTT, but the queue placement differs.
-We record the mixed topology separately and do not pool its results with the
-namespace or all-Linux physical runs. The Mac endpoints retain native TCP
-behavior. Linux TCP\_INFO and AF\_PACKET measurements are unavailable there.
+\subsection{Workload and design}
+The foreground sent 512-byte UDP requests at 500 scheduled requests per second,
+with a client-side monotonic clock for RTT. Each trial had two seconds of warmup,
+ten seconds of measurement and two seconds of drain. Accounting retained all
+5,000 measured slots, including omitted sends and replies that missed the
+one-second application deadline. Active requests were capped at 1,024. RTT percentiles use
+on-time replies, so their interpretation depends on the omitted and late work.
 
-\subsection{Workloads and lifecycle}
-The candidate foreground workload sends 512-byte messages at 500 requests per
-second using the client's monotonic clock. UDP is the main planned transport;
-TCP is a separately labeled sensitivity experiment with fixed framing and
-TCP\_NODELAY. Reverse TCP iperf3 traffic supplies background demand at 50\%,
-90\% or 110\% of the shaped rate, split across one or eight flows. Offered
-demand above capacity does not imply delivered throughput above capacity.
+Each of ten blocks contained an unloaded baseline and six loaded conditions:
+10, 50 and 110 Mb/s of requested reverse TCP traffic, each split across one or
+eight iperf3 flows. The recorded seed was 561. The schedule randomized the
+conditions within each block and ran trials serially to avoid interference
+between experiments. The resulting design had 70 trials and 350,000 measured
+foreground slots. Requested Mb/s is a pacing target, not a fraction of measured
+Wi-Fi capacity. Receiver goodput comes from the separately checked iperf3
+measurement interval; exact alignment with the foreground window remains a
+limitation.
 
-The pilot has two blocks, four policies, unloaded baselines and a 110 Mb/s
-single-flow condition: 16 trials. The larger plan has ten 60-second trials
-for each loaded condition and ten unloaded trials per policy: 280 trials.
-Policy order is randomized within recorded blocks. Physical collection is
-serial because simultaneous trials would share the bottleneck and invalidate
-the comparison. Local simulation uses up to eight worker processes; its
-default six blocks produce 48 trials and 240,000 scheduled slots, three times
-the pilot volume.
+Ten-second trials let us retain ten blocks within the available collection
+window. They provide a short sample of each condition on one network and do not
+establish day-to-day stability. Household activity, wireless scheduling and
+endpoint power management can affect the observations. We did not record router
+CPU, queue occupancy, Wi-Fi retries or channel conditions, so the application
+measurements cannot identify which of those mechanisms caused a delay.
 
-Each trial records its source, configuration, lifecycle, observations and
-artifact hashes in a fresh directory. Failed attempts remain available.
-Commands have deadlines and bounded output. Cancellation stops owned child
-processes and preserves cleanup errors. Endpoint leases prevent overlapping
-trials. Linux cleanup verifies resource identity before returning interfaces.
-The pipeline proceeds automatically from successful collection to checked
-export, analysis, plots and a text interpretation.
+\subsection{Retained software paths}
+The Linux namespace and dedicated Ethernet paths remain available for the
+original FIFO, FQ-CoDel and two CAKE treatments. Their 100 Mb/s shaper and
+configured delay belong to those experiments, not this Wi-Fi dataset. A separate
+loopback mode checks real sockets on one computer. Local mode generates a
+clearly labeled toy simulation with six blocks, 48 trials and 240,000 slots,
+using bounded multiprocessing with up to eight workers.
 
-Chris's RPC workload runs as an optional companion after the foreground phase.
-It uses UDP CALL, RESULT and ACK messages, bounded retries and an in-memory
+Chris's RPC implementation runs as an optional phase after the foreground
+workload. It uses UDP CALL, RESULT and ACK messages, bounded retries and a
 reply cache. The runner schedules 500 calls per second with 32 workers and
-records each call's duration, outcome, retry count and start delay. A separate
-background transfer uses the same offered-load condition. RPC traffic remains
-best effort outside the foreground classifier. Its application-call durations
-therefore remain separate from foreground RTT and policy-effect estimates.
-The server finishes before the SSH connection closes so its final counters
-reach the retained bundle. The cache does not provide exactly-once execution
-after a restart.
+records durations, outcomes, retries and start delays. Those call durations
+include application processing and remain separate from foreground RTT.
+We left this companion phase out of the 70-trial matrix to fit the collection
+window; the earlier loopback and Wi-Fi pilot provide separate RPC evidence.
+The cache does not guarantee exactly-once execution after a restart.
 
-The pipeline can start on the NucBox or either configured controller. When
-the client is remote, every role uses an explicit SSH alias that also resolves
-from the client Mac. The client still coordinates each trial on its own
-monotonic clock. A separate loopback mode collects four real socket trials
-without changing interfaces, routes or queue policies.
+Jonathan's original analysis, Chris's RPC code and his standalone C++ networking
+prototype retain their original history. The C++ probe is a separate check and
+does not supply the foreground metric. Optional shadow forecasts consume
+application events in a separate process. They use past windows and delayed
+labels, retain dropped-event counts, and never alter the experiment's traffic
+or queue settings.
 
 \subsection{Analysis and verification}
-We calculate per-run latency percentiles and match loaded runs to their
-unloaded baseline in the same block. Added p99 is loaded p99 minus unloaded
-p99. Policy comparisons use paired block resampling for 95\% bootstrap
-intervals; individual requests are not independent replications. The pipeline
-retains generator omissions, timeouts and late replies. A low on-time p99
-without those outcomes can be misleading.
+The pipeline validates every raw bundle and manifest hash before export. It
+matches each loaded run to the unloaded run in the same block. Added p99 is
+the difference between their on-time p99 estimates. If either run has more than
+1\% of sent requests miss the deadline, the paired tail estimate is marked
+unavailable. This rule prevents a percentile of the surviving replies from
+being presented as a complete account of the tail. Unsent slots remain a
+separate generator-quality measure.
 
-Our exploratory analysis standardizes six run metrics and fits K-means, Ward
-agglomerative clustering and DBSCAN. PCA and t-SNE display those metrics;
-t-SNE itself is not a clustering algorithm. Noise points remain in all
-comparisons. Ridge and Lasso use design features with entire blocks held out;
-scaling and penalty selection use only training folds. At least six blocks
-are required. These models describe observed designs and do not establish
-causality or transfer to new hardware.
+For a condition with complete paired estimates, the analyzer resamples blocks
+2,000 times for a percentile bootstrap interval and requires at least six
+blocks. It does not treat individual requests as independent replications or
+discard inconvenient blocks. Timeouts are application outcomes, not inferred
+packet losses. Jitter is the median absolute RTT difference between adjacent
+scheduled requests when both return on time.
 
-Jonathan's original comparison workflow, Chris's RPC implementation and his
-C++ networking prototype remain in the repository with their authorship intact. The C++ probe is a
-separate workload check, not the source of the main foreground metric. Our
-unit and integration checks cover data validation, real sockets, subprocess
-failures and cleanup. CI enforces 95\% statement and branch coverage separately
-for core and analysis, with a separate Linux job for privileged testbed checks.
-Hardware acceptance remains a separate activity.
+Exploratory clustering standardizes six run metrics within each load and flow
+condition: on-time p99, goodput, jitter, send-lag p99, deadline-miss rate and
+unsent rate. K-means and Ward request two groups; DBSCAN can label noise.
+PCA and seeded t-SNE display the same observations. All runs remain in the
+results. Ridge and Lasso use requested load and flow count with entire blocks
+held out, training-only scaling and nested penalty selection. The models remain
+unavailable when any paired target is missing. These procedures describe the
+recorded design and cannot establish a causal network mechanism.
 
-For $N$ requests, per-run sorting costs $O(N\log N)$ time and $O(N)$ auxiliary
-memory. Analysis bounds each export batch at 200,000 request rows and keeps
-at most 400 run summaries for the offline models. Ward and DBSCAN can require
-$O(R^2)$ work or storage for $R$ runs; the fixed run cap bounds that cost.
-Foreground accounting bounds active requests at 1,024. Ruff enforces McCabe
-complexity at most 10 per function. These limits support review and predictable
-failure behavior; coverage and complexity scores do not certify correctness.
+For $N$ requests, per-run statistics cost $O(N\log N)$ time and $O(N)$ auxiliary
+memory. Wi-Fi exports contain at most 12 trials or 180,000 request rows per
+batch, and offline models use at most 70 run summaries. Ward, DBSCAN and
+distance-based diagnostics can require $O(R^2)$ work or storage for $R$ runs;
+the run cap bounds that cost. CI enforces at least 95\% statement and branch
+coverage separately for core and analysis, plus a McCabe complexity limit of
+10 per function. Tests exercise malformed records, real sockets, subprocess
+failure and cleanup. These checks support review but do not certify every
+possible execution or the scientific validity of a dataset.
