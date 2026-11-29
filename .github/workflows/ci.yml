@@ -152,7 +152,7 @@ jobs:
           name: course-deliverables
           path: |
             deliverables/report.pdf
-            deliverables/project-presentation-reviewed.pptx
+            deliverables/project-presentation-revised.pptx
           if-no-files-found: error
           retention-days: 30
   linux-namespaces:

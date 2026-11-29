@@ -2,9 +2,16 @@
 \usepackage[T1]{fontenc}
 \usepackage[margin=1in]{geometry}
 \usepackage{lmodern,microtype,enumitem,booktabs,tabularx,graphicx,xcolor,parskip}
+\usepackage{float,needspace,caption}
 \usepackage[hidelinks]{hyperref}
 \definecolor{cherry}{HTML}{BA0C2F}
 \setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\textfloatsep}{14pt}
+\setlength{\intextsep}{12pt}
 \newcommand{\simlabel}{\textbf{Simulated example: software validation only.}}
 \begin{document}
 \begin{center}
@@ -23,18 +30,27 @@ separate and report deadline failures, omitted sends and unavailable estimates.
 \section*{Team members}
 \begin{itemize}
 \item Saif Ryan Gangaram, Ph.D. student, Computer Science
-\item Jonathan Lloyd, Computer Science
-\item Christopher Ong, Computer Science
-\item Alejandro Magana Guillen, Computer Science
+\item Jonathan Lloyd, Ph.D. student, Computer Science
+\item Christopher Ong, Ph.D. student, Computer Science
+\item Alejandro Magana Guillen, Ph.D. student, Computer Science
 \end{itemize}
 
 \input{sections/introduction}
+\clearpage
 \input{sections/related-work}
+\clearpage
 \input{sections/technical}
+\clearpage
 \input{sections/cost}
+\clearpage
 \input{sections/community}
+\clearpage
 \input{sections/findings}
+\Needspace{24\baselineskip}
 \input{sections/conclusion}
+\clearpage
+\input{sections/ai-reflection}
+\clearpage
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

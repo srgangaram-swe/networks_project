@@ -6,6 +6,14 @@ and motivates evaluating latency alongside throughput~\cite{bufferbloat,cake}.
 The home Wi-Fi experiment makes that measurement question concrete with
 equipment we already have.
 
+Gettys and Nichols connect oversized buffers to poor responsiveness even when
+link capacity appears adequate~\cite{bufferbloat}. CAKE addresses several
+access-network concerns together, including flow isolation and queue
+delay~\cite{cake}. Flent demonstrates the value of repeatable measurements
+under concurrent traffic~\cite{flent}. These sources support a need for tools
+that expose delay under contention; they do not establish how many households
+would benefit from our particular implementation.
+
 A useful result helps someone decide what to inspect before changing a gateway:
 unloaded delay, response deadlines, generator behavior and delivered goodput.
 Our measurements cover one household network, two computers and synthetic
@@ -13,6 +21,14 @@ traffic. We have not interviewed users or measured application satisfaction,
 multiple households or campus deployments. We therefore cannot infer a
 population-wide benefit or translate a particular RTT directly into perceived
 quality for a video call or game.
+
+For a student or household operator, the practical output is a repeatable
+comparison with explicit failure counts and a simple baseline to beat.
+Requiring two computers and SSH access limits who can reproduce it, while the
+native Wi-Fi path avoids buying a dedicated Linux router. The ML results also
+argue for starting with a condition-specific average before adding model
+complexity. That recommendation concerns this small measured dataset, not
+all home networks or application workloads.
 
 The original priority treatment raises a fairness question. Improving one
 selected flow can reduce service for other traffic. We retain the unfavorable

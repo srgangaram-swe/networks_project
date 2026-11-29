@@ -1,7 +1,7 @@
 # Reference checks
 
 Checked November 28, 2026 against publisher records, registered DOI metadata,
-and the relevant paper text or abstract. All eight DOI links returned an HTTP
+and the relevant paper text or abstract. The original eight DOI links returned an HTTP
 302 redirect to their registered publisher pages. None returned a missing-DOI
 response. ACM and IEEE sometimes require a browser check or institutional
 access, so a blocked automated fetch is recorded separately from a dead link.
@@ -29,4 +29,13 @@ including its distinction between transient and persistent queues. Bufferbloat's
 latency argument was checked in the article text. The bibliography retains the
 publisher DOI for each, even where a university-hosted copy was used to read it.
 All numerical results in our findings come from our retained experiment records,
-not from these papers. Bibliography compilation must resolve all eight keys.
+not from these papers. Bibliography compilation must resolve all ten scholarly reference keys.
+
+The measured prediction revision adds two published JMLR articles, checked on
+November 29, 2026 against the journal records. Both publisher pages opened
+successfully and give the titles, authors, year, volume and pages used here.
+
+| Key | Published source | Claim checked in the report |
+|---|---|---|
+| selection | Cawley and Talbot, JMLR 11, 2079 to 2107, 2010. [Journal record](https://jmlr.org/papers/v11/cawley10a.html). | Model selection can overfit an evaluation criterion; tuning and performance evaluation need separation. Our nested block validation addresses that issue without claiming prospective validation. |
+| sklearn | Pedregosa and colleagues, JMLR 12, 2825 to 2830, 2011. [Journal record](https://jmlr.org/papers/v12/pedregosa11a.html). | Scikit-learn provides the supervised and unsupervised implementations. The paper is a software reference, not evidence that our fitted models are accurate. |

@@ -37,4 +37,12 @@ metadata and reproducible analysis~\cite{flent}. Our collector follows that
 measurement concern with retained attempts, hashes and explicit request
 accounting. We use a custom foreground program and iperf3 rather than claiming
 that our current pipeline runs Flent. Its methodology remains a useful
-independent cross-check for the final study.
+independent cross-check for a future replication.
+
+For the prediction study, Cawley and Talbot show how model selection can bias
+reported performance when the same data guide both tuning and evaluation~\cite{selection}.
+We hold out complete experimental blocks, tune inside the training blocks and
+compare against a condition-specific mean. Scikit-learn supplies the regression,
+clustering and preprocessing implementations~\cite{sklearn}. These methods
+support a reproducible comparison; they cannot recover missing response times
+or make a single household session representative of other networks.
