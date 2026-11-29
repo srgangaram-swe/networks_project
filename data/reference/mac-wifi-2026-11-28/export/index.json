@@ -1,0 +1,1432 @@
+{
+  "attempts": [
+    {
+      "block": 1,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-001",
+      "manifest_sha256": "2447ab83f70b3c02b6a701dc10272c78b341f4388acd63374797706992f4a095",
+      "state": "completed",
+      "token": "deeeda721a9c"
+    },
+    {
+      "block": 1,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-002",
+      "manifest_sha256": "339a8bf92472bde6975ea5b56c0772b3012cbba43ff3f0b1412a94994a1bca98",
+      "state": "completed",
+      "token": "574d4559a2a2"
+    },
+    {
+      "block": 1,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-003",
+      "manifest_sha256": "77c13873bb3f9f0059ec450901bfee39daa58f9a94083b1f9c8e2c8d1eb59118",
+      "state": "completed",
+      "token": "8e1f7651a490"
+    },
+    {
+      "block": 1,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-004",
+      "manifest_sha256": "22bc1e18ab1a3ce8930c23f0e805f970d67ad6509533bc26ae23a24b3bd4a6f3",
+      "state": "completed",
+      "token": "67a54f51e5d0"
+    },
+    {
+      "block": 1,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-005",
+      "manifest_sha256": "3a01d06253126c633e84b7fc147884f2f6607027d95648e6b58172b096c43676",
+      "state": "completed",
+      "token": "6b6e512ccb61"
+    },
+    {
+      "block": 1,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-006",
+      "manifest_sha256": "5b267187aa334ae7dd320e0c27d4e0cb4404905253213805aac3402e5dea62a5",
+      "state": "completed",
+      "token": "a6a9cf0202ab"
+    },
+    {
+      "block": 1,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-007",
+      "manifest_sha256": "2a08e2383c522b385c1ee2a697d8ae57cd64daede731b1ad007fed2359f203e2",
+      "state": "completed",
+      "token": "70fb8df7507c"
+    },
+    {
+      "block": 2,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-008",
+      "manifest_sha256": "2cb2e7b628106325c8378fa8478fd2dcfd04d77d840883d5bff3506b4d18d7d7",
+      "state": "completed",
+      "token": "33b2a6f5964b"
+    },
+    {
+      "block": 2,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-009",
+      "manifest_sha256": "5d47fe0c934696ecdf1916d2a4dea738a25d3adfd48309946c38868ade0f3249",
+      "state": "completed",
+      "token": "bf79923ca702"
+    },
+    {
+      "block": 2,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-010",
+      "manifest_sha256": "4d966f917eb0b43570fb611a7eb2d272834000ea3c6c6916ef6b6355254dd0df",
+      "state": "completed",
+      "token": "699e91e9fa2f"
+    },
+    {
+      "block": 2,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-011",
+      "manifest_sha256": "28a76e5e96464a63a3d4ee195aefd4b546b030ea310cdb46a9482bd4ada231e1",
+      "state": "completed",
+      "token": "5d4d4c38e2b4"
+    },
+    {
+      "block": 2,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-012",
+      "manifest_sha256": "d5d0ad14593c46e98a9c927a5e3c63b64efca27a2240681a90d2db82cef390f3",
+      "state": "completed",
+      "token": "3e413188d8fc"
+    },
+    {
+      "block": 2,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-013",
+      "manifest_sha256": "9269e84e9a1c0345bca246f2f2ab489c3eb0f085cddbb5876ecd73f9dfa7e40f",
+      "state": "completed",
+      "token": "51259e16d45a"
+    },
+    {
+      "block": 2,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-014",
+      "manifest_sha256": "fa5607881477eb32589e7e26b032161c79f202ae6495b0958d409cb48c6ba178",
+      "state": "completed",
+      "token": "74eb10dd12b6"
+    },
+    {
+      "block": 3,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-015",
+      "manifest_sha256": "ce3977d4312125a0c8cdb527418944179fe5e23c5ad2d3a65fd8cca4cf1dc7f9",
+      "state": "completed",
+      "token": "f28c7f981372"
+    },
+    {
+      "block": 3,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-016",
+      "manifest_sha256": "39db1be4db65603775777e99205d79e4423b8dab267438bd6e7f5342214cbfab",
+      "state": "completed",
+      "token": "2cc01d76694c"
+    },
+    {
+      "block": 3,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-017",
+      "manifest_sha256": "0f49eb4a8110a6f57f60975c371beb17543d6f00b17ffd13f7babf25d4e2d75c",
+      "state": "completed",
+      "token": "7ed07852041f"
+    },
+    {
+      "block": 3,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-018",
+      "manifest_sha256": "62adecd3a4f73032f6a7f530a564fc0909485a89b65f144ce01dc5d5bc8bf9ca",
+      "state": "completed",
+      "token": "79bf37437b66"
+    },
+    {
+      "block": 3,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-019",
+      "manifest_sha256": "230b9cd0c498ae192b9ae13c6137e900c770a46b06b6b9195018b36fadbf487b",
+      "state": "completed",
+      "token": "2ca8be8e8afc"
+    },
+    {
+      "block": 3,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-020",
+      "manifest_sha256": "09eff2cb7c884f0913b1ccdb54554ed0abacf656db642fe51d40e321a8d1a119",
+      "state": "completed",
+      "token": "66becc7d970e"
+    },
+    {
+      "block": 3,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-021",
+      "manifest_sha256": "63f141de66b67113f97495e28e90715d8f4e4c8f3df3067e6b46f52165b3d47f",
+      "state": "completed",
+      "token": "1a80fdbc9d4c"
+    },
+    {
+      "block": 4,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-022",
+      "manifest_sha256": "f418c72bdfc1ddd909226a1815c6712b498fbc646491d3f8c62d8810d11c8ff9",
+      "state": "completed",
+      "token": "1af335740ff4"
+    },
+    {
+      "block": 4,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-023",
+      "manifest_sha256": "9525e6a0a1ecff362a3f2fa3e73f57ac2eb254a7a4553fdc3fdaa85c8d185062",
+      "state": "completed",
+      "token": "7c68a5c786a8"
+    },
+    {
+      "block": 4,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-024",
+      "manifest_sha256": "cb5cbc12a8cb4868a8b0e409d1336909db65f3a6cc76f9da41a2f2d21eb9f1ac",
+      "state": "completed",
+      "token": "f05abafad335"
+    },
+    {
+      "block": 4,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-025",
+      "manifest_sha256": "fb6983816d0ad0ceae4961207aeca78399731d54724ffcfed48e90daaa20a56d",
+      "state": "completed",
+      "token": "41f9df778e7d"
+    },
+    {
+      "block": 4,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-026",
+      "manifest_sha256": "eda146dd0ddf605f30830e52d805dcee0d08b468853757c2e9a91a6df474a24d",
+      "state": "completed",
+      "token": "c46a264233f7"
+    },
+    {
+      "block": 4,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-027",
+      "manifest_sha256": "09c427f985a34a8e99b4bcc3124aebe6cb986642171edbc8b66b6b2f9597ec26",
+      "state": "completed",
+      "token": "12657cfd3240"
+    },
+    {
+      "block": 4,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-028",
+      "manifest_sha256": "6de28b4e96fbf42e4cc63b6a107a02e1dbfcbfbc5b84ea2ba817245ee5d27246",
+      "state": "completed",
+      "token": "f9460bc5705c"
+    },
+    {
+      "block": 5,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-029",
+      "manifest_sha256": "9a7b205ae0f8ba74ca1b972cf7de2ed1acdba750ed71e1df1064004143d468e9",
+      "state": "completed",
+      "token": "a6445d16f919"
+    },
+    {
+      "block": 5,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-030",
+      "manifest_sha256": "13c157d5913c2c0ceda7757dfb0fe82e2350fac62ed696f70fc5b66789997616",
+      "state": "completed",
+      "token": "8782a3753c36"
+    },
+    {
+      "block": 5,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-031",
+      "manifest_sha256": "27d20adf1eef7e01ee4cb2e37dc26969669ea13490a489a0da5c6ed7af7f5ca6",
+      "state": "completed",
+      "token": "baab0ca33249"
+    },
+    {
+      "block": 5,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-032",
+      "manifest_sha256": "21d36079012e70d5f46c107610c272cbcbf928cc1840060c553c3988a4990866",
+      "state": "completed",
+      "token": "26d20a9f6478"
+    },
+    {
+      "block": 5,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-033",
+      "manifest_sha256": "3efe6b7e4965890966e22a434b6fbbb5e9202ca05731626a8aa2a9feeb1f9249",
+      "state": "completed",
+      "token": "6c5a86fc0d49"
+    },
+    {
+      "block": 5,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-034",
+      "manifest_sha256": "3c53f33b80b75811c23962a20c411722a04c73e9ae8b30f197430a97337370ef",
+      "state": "completed",
+      "token": "9f6dcdc880f4"
+    },
+    {
+      "block": 5,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-035",
+      "manifest_sha256": "a74101dcfe6efa072b451d8d17e620b93bfd39c6dc17b719ebc3d98f2ac62a79",
+      "state": "completed",
+      "token": "f63dacf6061e"
+    },
+    {
+      "block": 6,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-036",
+      "manifest_sha256": "b2ffe9a44d9996cfaec5e2faa00dbe246102ece6fe9951cb3bf6912e89180f05",
+      "state": "completed",
+      "token": "9be7b9b672d2"
+    },
+    {
+      "block": 6,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-037",
+      "manifest_sha256": "56af5ccb4a742a0406db4bb94c6290c7cb5a83d4201e3a8a5319ab86899a31f4",
+      "state": "completed",
+      "token": "ec00775e6523"
+    },
+    {
+      "block": 6,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-038",
+      "manifest_sha256": "b51959b75f65dec4fb75f7da58ff95cefefdb406a9bcea1980ad0884328fe5da",
+      "state": "completed",
+      "token": "e31254e2f9f1"
+    },
+    {
+      "block": 6,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-039",
+      "manifest_sha256": "14cc2b3ebfd0ae002818214e4587c6ec19c3bd7e8bbb8e1a9ffe522326d0a6b4",
+      "state": "completed",
+      "token": "9e39795c239e"
+    },
+    {
+      "block": 6,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-040",
+      "manifest_sha256": "d963b14e58b05fde6f0ca1935d7eb0ecc11157d13d68a666f89d97bbaf3326a3",
+      "state": "completed",
+      "token": "94fded14369a"
+    },
+    {
+      "block": 6,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-041",
+      "manifest_sha256": "d28a09b5aa2066a6d1532c1110ab5ff1d63e7d940f247ec85d3c2b3f3530c81d",
+      "state": "completed",
+      "token": "da5b8dde2a43"
+    },
+    {
+      "block": 6,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-042",
+      "manifest_sha256": "60035bec522237b0d7bc40a34e1e67003f23be350d5b17e6ee8395dc27542656",
+      "state": "completed",
+      "token": "a5273db9f01c"
+    },
+    {
+      "block": 7,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-043",
+      "manifest_sha256": "419448a193359a9f51127b0848a359208e8c4adc52f652c03538fa2c3f1706a1",
+      "state": "completed",
+      "token": "0a7bf65c72d9"
+    },
+    {
+      "block": 7,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-044",
+      "manifest_sha256": "926371be8ce429dc5e8b58a2d88e25d6b1de10ad3a6bcd8f17544fc48f24af08",
+      "state": "completed",
+      "token": "b0757a91dda2"
+    },
+    {
+      "block": 7,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-045",
+      "manifest_sha256": "505a6d03cbc019d6056c8afb2bfe30de2b5e305c15f570b50253ed0d398d7d86",
+      "state": "completed",
+      "token": "0c9abd4b404d"
+    },
+    {
+      "block": 7,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-046",
+      "manifest_sha256": "d6e196dc43d13c923f90afd2bfd57ab91fd3e6431e4e0f621c267ee855070d64",
+      "state": "completed",
+      "token": "1fbcf88283b4"
+    },
+    {
+      "block": 7,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-047",
+      "manifest_sha256": "2cb03d04853c84d4c45fe4c26c767ae8e10655e1256b66f300e03c414d52bcc2",
+      "state": "completed",
+      "token": "721891ac018a"
+    },
+    {
+      "block": 7,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-048",
+      "manifest_sha256": "7e54c296152ccc6553e1eeabb67d15c1f05a6de350648ad06590e033c4e7ad14",
+      "state": "completed",
+      "token": "1b1b11a6b07e"
+    },
+    {
+      "block": 7,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-049",
+      "manifest_sha256": "b8cf80eddf0727d62119f9b1cfc27e6203431db7fbf4913a2ad84a73f509c0d9",
+      "state": "completed",
+      "token": "cf3cf892df86"
+    },
+    {
+      "block": 8,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-050",
+      "manifest_sha256": "445149adb1bbe0cb9a53a6b54cd45e4242cf6e0459a67608612bc6c0bcc15d9c",
+      "state": "completed",
+      "token": "543cba9a5ec8"
+    },
+    {
+      "block": 8,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-051",
+      "manifest_sha256": "bdfdd78b6dcbbe4ad85f729c6d8d8b325668ac00280c4f7ffbdd3e0b67539a7f",
+      "state": "completed",
+      "token": "d85988ddc579"
+    },
+    {
+      "block": 8,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-052",
+      "manifest_sha256": "e8c870721566daa99991371d3ae2c57920f3dd44ea65e664130a95c403d0c088",
+      "state": "completed",
+      "token": "d07b9fb3cf60"
+    },
+    {
+      "block": 8,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-053",
+      "manifest_sha256": "d3031fbe69f76c92aab77f055f6824a91122d65b3c1d2418b3c31735fbfa4998",
+      "state": "completed",
+      "token": "1517e2e7803d"
+    },
+    {
+      "block": 8,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-054",
+      "manifest_sha256": "d9ca84b631bbf50ee0ad48f5d66fd0145d3bf308f1b74e363184a36bba70f58b",
+      "state": "completed",
+      "token": "deff6b715adf"
+    },
+    {
+      "block": 8,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-055",
+      "manifest_sha256": "6dc6e7c6aff8fe6700de44a66f3d3b820422b40aa208b4aaf3ff201a6b32bf15",
+      "state": "completed",
+      "token": "7cb3aee2c03c"
+    },
+    {
+      "block": 8,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-056",
+      "manifest_sha256": "abd7f12c987112d0b557ec7baa7a4ae4ac4b315cd79d59489ee823bb160be056",
+      "state": "completed",
+      "token": "11c1dd17506f"
+    },
+    {
+      "block": 9,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-057",
+      "manifest_sha256": "cdb028d3355af7bff84edf4e961449ea27d0247b94579031f0978106822a175a",
+      "state": "completed",
+      "token": "a134acc0d93b"
+    },
+    {
+      "block": 9,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-058",
+      "manifest_sha256": "e5c42ef6c23341e0fc4f3f11623126faa81639fb8e4fd62e5ab33dd56d249508",
+      "state": "completed",
+      "token": "e93720dc55f9"
+    },
+    {
+      "block": 9,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-059",
+      "manifest_sha256": "9c08de82a596b7c2bb325d0ff0089595fd0e84cff1e4b59a3af0a47163cf76a2",
+      "state": "completed",
+      "token": "517916ad9ed2"
+    },
+    {
+      "block": 9,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-060",
+      "manifest_sha256": "588e4e1f1f5bb25640f174b07995661e44396e22632f0bcf4601d7d90dccf22c",
+      "state": "completed",
+      "token": "1d07750c5cc3"
+    },
+    {
+      "block": 9,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-061",
+      "manifest_sha256": "a434b4bb02702ae5969aa41423af2b0979e4e5f6b81bc7bbdf16a92cd31a6db4",
+      "state": "completed",
+      "token": "7bdf54274a6d"
+    },
+    {
+      "block": 9,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-062",
+      "manifest_sha256": "2436baa60438c65b771a9641fca5605a595eac178db2ae27eef7edb3c0e47dfc",
+      "state": "completed",
+      "token": "c6ec4fcdcc73"
+    },
+    {
+      "block": 9,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-063",
+      "manifest_sha256": "41a347566ac7fb340a9ca825dca167b810558fdd8135c137ff6ad0c0b1fd7e30",
+      "state": "completed",
+      "token": "69a8dd3110e1"
+    },
+    {
+      "block": 10,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-064",
+      "manifest_sha256": "aa3aedc7fffab3b8e4acb7fb8405fbb80617f9265c2115a27b877bcd8345adf3",
+      "state": "completed",
+      "token": "b30ec8f1ee4e"
+    },
+    {
+      "block": 10,
+      "configuration": {
+        "aggregate_bps": 10000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-065",
+      "manifest_sha256": "e8d5a26c7f1c6448179c7da6f4066fba91501f030080d85c1e79ff7be119dd4e",
+      "state": "completed",
+      "token": "58a048745ec2"
+    },
+    {
+      "block": 10,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-066",
+      "manifest_sha256": "a8c85687034da02e4530f0d8f4957dafa2069f833528cc9f7255a549edcf4cb5",
+      "state": "completed",
+      "token": "73d0526bc8d0"
+    },
+    {
+      "block": 10,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-067",
+      "manifest_sha256": "befc6731c6afafce8adcb4a4389a34711296713ba5fb83e7b7e7b61ea14aed72",
+      "state": "completed",
+      "token": "835a5e5fe812"
+    },
+    {
+      "block": 10,
+      "configuration": {
+        "aggregate_bps": 0,
+        "bulk_port": 5201,
+        "flows": 0,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-068",
+      "manifest_sha256": "2a6b411c57a411fe4d414dbd61a7528582b6f59dfd0e73deef6443179304d894",
+      "state": "completed",
+      "token": "6eb421fc74d2"
+    },
+    {
+      "block": 10,
+      "configuration": {
+        "aggregate_bps": 110000000,
+        "bulk_port": 5201,
+        "flows": 8,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-069",
+      "manifest_sha256": "aa8c6e0f9494ffca5ada19d4cba0bc08b52c171e127be401fed951cc2c2a7716",
+      "state": "completed",
+      "token": "9e8c4faace5f"
+    },
+    {
+      "block": 10,
+      "configuration": {
+        "aggregate_bps": 50000000,
+        "bulk_port": 5201,
+        "flows": 1,
+        "foreground_port": 42000,
+        "measurement_seconds": 10,
+        "mode": "wifi",
+        "policy": "none",
+        "rpc_diagnostics": false,
+        "shadow_forecast": true,
+        "transport": "udp",
+        "warmup_seconds": 2
+      },
+      "directory": "trial-070",
+      "manifest_sha256": "5b4a9f12d8f2d585e192c63b81b17b0a7dba3180f2cbdc9dee1da8c79da6e316",
+      "state": "completed",
+      "token": "2c483ba98956"
+    }
+  ],
+  "batches": [
+    {
+      "directory": "batch-001",
+      "provenance_sha256": "8fa6b4ae02a7872d06a5e270cc8424927e4474113a746e34dcc65522889ac99e"
+    },
+    {
+      "directory": "batch-002",
+      "provenance_sha256": "aeee60214e1f61dd7b0fe11b665a72e02ac0efd82789007c3954994e16795de7"
+    },
+    {
+      "directory": "batch-003",
+      "provenance_sha256": "4caf3539df7d2a979744cf54fa9c04a30ff025d7c80617d4b012a76791d4bebb"
+    },
+    {
+      "directory": "batch-004",
+      "provenance_sha256": "e98d0b8bce7607ca24d77c75b3d2177db1e6f00009d253ec19a35702b36d15a6"
+    },
+    {
+      "directory": "batch-005",
+      "provenance_sha256": "c6d1d3377a4800934659e4c85878c1789d1acfd7b62c04c0433cc54af4fd7129"
+    },
+    {
+      "directory": "batch-006",
+      "provenance_sha256": "501330af8a9c1f312f74079cba8860739a9daeac4b1f4bec8f3356ad9b340a87"
+    }
+  ],
+  "kind": "macos_wifi",
+  "schema_version": 1
+}

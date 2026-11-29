@@ -1,0 +1,255 @@
+TWO MACBOOKS OVER HOME WI-FI
+
+Use one MacBook as the client and the other as the server. Both stay on macOS
+and connect to the same home Wi-Fi. This setup needs no NucBox, Linux install,
+Ethernet adapter, or router configuration.
+
+The experiment measures foreground delay while background TCP traffic shares
+the wireless connection. It uses the router's existing queue settings. Keep
+these results separate from the Linux FIFO, FQ-CoDel and CAKE comparison.
+
+1. PREPARE BOTH MACBOOKS ONCE
+
+Connect both computers to the same non-guest Wi-Fi network. Plug them into
+power and keep both lids open. Pause large downloads and note other activity
+that could affect the measurements. Disconnect a VPN if it routes traffic
+between the two computers away from Wi-Fi.
+
+In Terminal on each Mac, run:
+
+    whoami
+    ipconfig getifaddr en0
+    networksetup -listallhardwareports
+
+Record each account name, Wi-Fi IPv4 address and Wi-Fi device name. If Wi-Fi
+uses another interface, use that name in place of en0. Do not use a public
+address or a phone as an endpoint.
+
+With Homebrew installed, install the two external tools on each Mac:
+
+    brew install python@3.12 iperf3
+
+Homebrew's installation instructions are at https://brew.sh. On Apple Silicon
+the tools normally live under /opt/homebrew/bin; on Intel Macs they normally
+live under /usr/local/bin. Use the paths actually returned by:
+
+    command -v python3.12
+    command -v iperf3
+
+Clone the project on both Macs, or use an existing clean checkout:
+
+    git clone --branch dev https://github.com/srgangaram-swe/networks_project.git
+    cd networks_project
+    sh scripts/setup_environment.sh
+    git rev-parse HEAD
+
+Both computers must have exactly the same commit and no tracked edits. If the
+setup script cannot find Python 3.12, supply its full path. For Apple Silicon:
+
+    PYTHON=/opt/homebrew/bin/python3.12 sh scripts/setup_environment.sh
+
+2. ENABLE THE CLIENT TO CONNECT TO THE SERVER
+
+On the server Mac, open System Settings, General, Sharing. Turn on Remote Login.
+Open its information button and allow the account that owns the server checkout.
+
+On the client Mac, create a dedicated key if it does not already exist:
+
+    ssh-keygen -t ed25519 -f ~/.ssh/networks_experiment_ed25519 -C networks-experiment
+
+For unattended collection, use an SSH agent with the key unlocked, or an
+unpassphrased key stored only in your protected account. Never overwrite an
+existing key. Copy its public key to the server, replacing USER and SERVER_IP:
+
+    ssh-copy-id -i ~/.ssh/networks_experiment_ed25519.pub USER@SERVER_IP
+
+The first connection asks you to trust the server's host key. You can compare
+the fingerprint with this command on the server:
+
+    ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+
+Enter the server account's password in Terminal when prompted. Add this entry
+to the client's ~/.ssh/config, replacing USER and SERVER_IP:
+
+    Host experiment-server
+        HostName SERVER_IP
+        User USER
+        IdentityFile ~/.ssh/networks_experiment_ed25519
+        IdentitiesOnly yes
+        StrictHostKeyChecking yes
+
+Test the connection from the client:
+
+    ssh -o BatchMode=yes experiment-server uname -s
+
+It should print Darwin without requesting a password. Keep host-key checking
+enabled. If the address changes, confirm the new address on the server and
+update the SSH entry and experiment profile.
+
+3. SAVE THE PRIVATE PROFILE ON THE CLIENT
+
+From the client checkout:
+
+    mkdir -p .local
+    cp configs/wifi-profile.example.json .local/wifi-profile.json
+    open -e .local/wifi-profile.json
+
+The client host stays local. Set the server host to experiment-server. For each
+role, set repository to that computer's full checkout path, interface to its
+Wi-Fi interface, address to its IPv4 address, peer to the other Mac's IPv4
+address, and iperf3 to its full executable path. Save the file. The example
+addresses and account paths must all be replaced. This profile stays local.
+
+If using a separate SSH config, add its absolute path as ssh_config in the
+server object. The helper uses that file without changing your usual config.
+
+4. CHECK THE SETUP WITHOUT GENERATING EXPERIMENT TRAFFIC
+
+On the client, from its checkout:
+
+    sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --preflight
+
+This checks native macOS, both Wi-Fi interfaces, private peer routes, installed
+tools, separate host identities and matching clean source revisions. It does
+not change interfaces, queues, routes or firewall settings.
+
+If macOS later asks whether Python or iperf3 may accept incoming connections,
+allow that application for this experiment. Do not disable the firewall. The
+workloads use foreground port 42000, client port 42001, iperf3 port 5201 and
+optional RPC port 5300. A successful preflight checks configuration; the pilot
+also checks actual application traffic.
+
+5. RUN THE PILOT FROM THE CLIENT
+
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --rpc-diagnostics --shadow-forecast --authorized-local-network \
+      --output runs/wifi-udp-pilot-01
+
+Leave the Terminal running. The server starts and stops its own workload
+processes through SSH. Each worker prevents idle sleep while it runs. Keep
+both lids open. The client command prevents idle sleep through analysis too.
+
+The pilot has 14 trials in two randomized blocks. Each block has one unloaded
+baseline and six loaded conditions: 10, 50 and 110 Mb/s requested background
+traffic, each with one and eight TCP flows. Each foreground trial has two
+seconds of warmup and ten seconds of measurement. RPC runs in a separate
+phase with the same background condition. Allow roughly 15 minutes including
+setup and analysis; slower computers or wireless connections can take longer.
+
+The launcher automatically retains raw observations, validates them, exports
+CSV files, computes paired effects, and generates plots and written findings.
+Look for state completed in status.json. A failed or cancelled run retains its
+data and error. It does not silently replace measurements or finish with a
+success report.
+
+6. COLLECT MORE DATA AFTER REVIEWING THE PILOT
+
+Use a fresh output name and add --diagnostic-matrix:
+
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --rpc-diagnostics --shadow-forecast --authorized-local-network \
+      --diagnostic-matrix --output runs/wifi-udp-matrix-01
+
+This records 70 trials in ten blocks with 30 measured seconds per foreground
+trial. Budget about two hours with RPC and setup. Use --transport tcp and a
+different output directory for a separate TCP campaign. Do not pool UDP and
+TCP, or different software revisions, into one analysis.
+
+For a collection window of about 30 minutes, use ten measured seconds and
+leave the separate RPC phase out of this campaign:
+
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --shadow-forecast --authorized-local-network --diagnostic-matrix \
+      --measurement-seconds 10 --output runs/wifi-udp-matrix-short-01
+
+This still records all 70 trials in ten blocks, with 350,000 scheduled
+foreground slots. Allow roughly 25 to 30 minutes on the prepared Macs.
+The Wi-Fi duration option accepts 5 to 30 seconds and records the choice in
+every trial. Longer trials provide more observations per run. Keep different
+durations in separate campaigns. RPC can be checked in its own shorter pilot.
+
+The longer campaign supplies enough blocks for confidence intervals, grouped
+Ridge/Lasso validation and per-condition clustering when the observations are
+usable. Missing or censored estimates remain unavailable. K-means, Ward,
+DBSCAN and t-SNE figures are exploratory; t-SNE itself is a visualization.
+The small pilot produces explicit unavailable panels where it has too few runs.
+
+7. FIND AND BACK UP EVERYTHING
+
+All campaign data is on the client inside the output directory you selected.
+For the pilot above:
+
+    open runs/wifi-udp-pilot-01
+    open runs/wifi-udp-pilot-01/analysis/plots
+    open -e runs/wifi-udp-pilot-01/analysis/insights.txt
+
+Keep the whole directory, including:
+
+    plan.json and host-sources.json: schedule and endpoint/source evidence
+    status.json, events.jsonl and timings.json: progress and any failure
+    collection/progress.json: every attempted trial and its manifest hash
+    collection/trial-*/: raw foreground, background, RPC and forecast records
+    export/: batched validated CSV observations and hashes
+    analysis/: paired tables, clusters, regressions, plots and written findings
+    rpc-analysis/: separate RPC tables and figures when selected
+
+Raw records include private endpoint information. Keep them out of Git and
+review any aggregate figures or tables before publishing them. Copy the entire
+output folder to another disk or private backup location after collection.
+The server retains small ownership journals under its checkout's .local folder;
+the client retains the collected evidence needed for analysis.
+
+8. IF SOMETHING FAILS
+
+Press Control-C once to stop. Let the pipeline finish cleaning up its own
+processes. Keep the failed directory. Check status.json and the last trial's
+manifest.json. A connection refusal usually means Remote Login is off. A
+timeout can mean the server is asleep, its address changed, or the Wi-Fi
+network prevents clients from communicating. Recheck the address and SSH.
+
+If an interrupted connection leaves an active lease, first confirm the previous
+pipeline has stopped. From the client checkout, set run_path to that failed
+campaign and retry only its recorded cleanup:
+
+    .venv/bin/python - <<'PY'
+    from pathlib import Path
+    from src.artifacts import read_json
+    from src.wifi_backend import WifiBackend
+    run_path = Path("runs/wifi-udp-pilot-01")
+    saved = read_json(run_path / "collection/recovery.json")
+    backend = WifiBackend(saved["profile"], saved["token"])
+    backend.prepared = ["client", "server"]
+    backend.close()
+    print("Recorded endpoint leases are closed.")
+    PY
+
+Cleanup refuses a lease while its workload is still running and never deletes
+another attempt's resources. If a worker was disconnected, its deadline is at
+most 180 seconds; retain the error and retry cleanup after it exits. Do not
+delete active lease files to force another run through. Use a new output name
+for a new campaign. Automatic resume of partial Wi-Fi campaigns is unsupported.
+
+If collection finished and only analysis failed, keep the raw data and rerun
+analysis into a new directory:
+
+    .venv/bin/python -m analysis.wifi_report runs/wifi-udp-pilot-01 \
+      --output runs/wifi-udp-pilot-01/analysis-retry
+
+9. INTERPRET AND USE THE RESULTS
+
+Use mean added p99 together with its interval, delivered background goodput,
+unsent slots and application timeouts. Requested Mb/s is not a percentage of
+the Wi-Fi capacity. The two Macs share airtime, and household traffic, signal
+conditions and power management can affect results. No router CPU, Linux
+queue statistics or Linux packet-level ACK observations are available here.
+The optional shadow forecast uses application events and remains advisory.
+
+Use these measured Wi-Fi results to update the report and slides in deliverables.
+Label the topology and collection revision. Keep the existing simulated,
+loopback and namespace results clearly distinguished. The Wi-Fi experiment
+answers how latency changes under background demand on this network; it cannot
+establish which Linux queue policy works best.

@@ -1,20 +1,23 @@
 \section{Community analysis}
-The immediate audience is students and small-network operators who need to
+Our immediate audience is students and small-network operators trying to
 understand why a fast bulk transfer can coexist with poor interactive response.
 The bufferbloat and CAKE literature documents this problem in access networks
 and motivates evaluating latency alongside throughput~\cite{bufferbloat,cake}.
-Our contribution is a small reproducible comparison with visible measurement
-limits, rather than a claim that we have identified a universal best policy.
+The home Wi-Fi experiment makes that measurement question concrete with
+equipment we already have.
 
-A useful result would help someone decide what to measure before changing a
-gateway: unloaded latency, contention behavior, delivered goodput and failures.
-We have not interviewed users or measured a campus or household deployment.
-Our conclusions will therefore apply to the tested workload and equipment.
-Wi-Fi contention, multiple households, encrypted application classification
-and fairness between real users remain outside this experiment.
+A useful result helps someone decide what to inspect before changing a gateway:
+unloaded delay, response deadlines, generator behavior and delivered goodput.
+Our measurements cover one household network, two computers and synthetic
+traffic. We have not interviewed users or measured application satisfaction,
+multiple households or campus deployments. We therefore cannot infer a
+population-wide benefit or translate a particular RTT directly into perceived
+quality for a video call or game.
 
-Bounded priority also has a community consequence. Improving one selected
-flow can reduce service for others. We retain bulk goodput in the success
-criteria and keep the unfavorable CAKE pilot results visible. Before proposing
-deployment, we would need stronger fairness and abuse checks and evidence
-from representative traffic.
+The original priority treatment raises a fairness question. Improving one
+selected flow can reduce service for other traffic. We retain the unfavorable
+CAKE goodput results from the namespace pilot and keep throughput in the
+original success criteria. Any deployment recommendation would also need
+representative workloads, abuse checks and evidence about users who receive
+no priority. The native Wi-Fi run changes no priorities and leaves that policy
+question open.

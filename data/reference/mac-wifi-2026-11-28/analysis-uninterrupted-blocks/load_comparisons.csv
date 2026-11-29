@@ -1,0 +1,7 @@
+requested_mbps,flows,blocks,mean_added_p99_ms,lower_95_ms,upper_95_ms,interval_status,mean_goodput_mbps,mean_not_sent_rate,mean_timeout_rate
+10.0,1,9,,,,unavailable_missing_or_censored_tail,9.927796747019192,0.000711111111111111,0.04209132617875321
+10.0,8,9,,,,unavailable_missing_or_censored_tail,10.06745238695293,0.0002888888888888889,0.04254834365358967
+50.0,1,9,,,,unavailable_missing_or_censored_tail,49.93023031604403,0.0010666666666666665,0.00936443738318193
+50.0,8,9,,,,unavailable_missing_or_censored_tail,50.30628397408114,0.0012222222222222222,0.010193243291824158
+110.0,1,9,,,,unavailable_missing_or_censored_tail,109.9959915438852,0.003466666666666667,0.006823711180704164
+110.0,8,9,,,,unavailable_missing_or_censored_tail,110.05983204294006,0.0005555555555555557,0.009118317147067977

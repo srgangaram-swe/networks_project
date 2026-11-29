@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "roles": {
+    "client": {
+      "host": "local",
+      "repository": "/Users/client/networks_project",
+      "interface": "en0",
+      "address": "192.168.1.10",
+      "peer": "192.168.1.11",
+      "iperf3": "/opt/homebrew/bin/iperf3"
+    },
+    "server": {
+      "host": "experiment-server",
+      "repository": "/Users/server/networks_project",
+      "interface": "en0",
+      "address": "192.168.1.11",
+      "peer": "192.168.1.10",
+      "iperf3": "/opt/homebrew/bin/iperf3"
+    }
+  }
+}

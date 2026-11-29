@@ -76,6 +76,8 @@ class RunBundle:
                 if configuration["mode"] == "loopback"
                 else "macos_testbed"
                 if configuration["mode"] == "macos"
+                else "macos_wifi"
+                if configuration["mode"] == "wifi"
                 else "physical_testbed"
                 if configuration["mode"] == "physical"
                 else "virtual_testbed",

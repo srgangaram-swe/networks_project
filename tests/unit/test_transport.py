@@ -244,6 +244,34 @@ class ShadowTests(unittest.TestCase):
         self.assertGreater(normal.forecasts[29]["training_windows"]["p99_ms"], 5)
         self.assertFalse(normal.report()["packet_loss_labels_available"])
 
+    def test_send_jitter_can_move_one_slot_into_the_next_observed_second(self):
+        model = ShadowForecast(0)
+        # A 500 Hz schedule starts one millisecond before this observed cohort.
+        # Its first send is delayed by the allowed 1 ms; the other sends are on time.
+        for request_id in range(501):
+            scheduled = SECOND - 1_000_000 + request_id * 2_000_000
+            sent = max(SECOND, scheduled)
+            model.observe(
+                {
+                    "kind": "send",
+                    "request_id": request_id,
+                    "observed_ns": sent,
+                    "scheduled_ns": scheduled,
+                },
+                sent,
+            )
+            received = sent + 1000
+            model.observe(
+                {"kind": "reply", "request_id": request_id, "observed_ns": received}, received
+            )
+        self.assertEqual(model.windows[1]["counts"]["sent"], 501)
+        self.assertEqual(len(model.windows[1]["rtts"]), 501)
+        self.assertEqual(model.pending, {})
+        with self.assertRaisesRegex(ValueError, "rate budget"):
+            model.observe(
+                {"kind": "send", "request_id": 501, "observed_ns": 2 * SECOND - 1}, 2 * SECOND - 1
+            )
+
     def test_timeout_labels_missing_events_and_limits_remain_explicit(self):
         model = ShadowForecast(0)
         model.advance(0)

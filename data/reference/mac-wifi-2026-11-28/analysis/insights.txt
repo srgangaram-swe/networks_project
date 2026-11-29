@@ -1,0 +1,25 @@
+We collected 70 runs in 10 randomized blocks between two MacBooks on the local Wi-Fi network.
+
+Of 350,000 scheduled foreground slots, 341,749 returned on time, 7,848 missed the deadline, and 403 were not sent.
+
+We varied requested background traffic and flow count. The home router's existing queue settings were unchanged; these results do not compare FIFO, FQ-CoDel or CAKE.
+
+At 10 Mb/s requested with 1 flow(s), mean added p99 was unavailable because a paired tail estimate was missing or censored. Mean delivered background goodput was 9.910 Mb/s. Interval status: unavailable_missing_or_censored_tail.
+
+At 10 Mb/s requested with 8 flow(s), mean added p99 was unavailable because a paired tail estimate was missing or censored. Mean delivered background goodput was 10.068 Mb/s. Interval status: unavailable_missing_or_censored_tail.
+
+At 50 Mb/s requested with 1 flow(s), mean added p99 was unavailable because a paired tail estimate was missing or censored. Mean delivered background goodput was 49.940 Mb/s. Interval status: unavailable_missing_or_censored_tail.
+
+At 50 Mb/s requested with 8 flow(s), mean added p99 was unavailable because a paired tail estimate was missing or censored. Mean delivered background goodput was 50.311 Mb/s. Interval status: unavailable_missing_or_censored_tail.
+
+At 110 Mb/s requested with 1 flow(s), mean added p99 was unavailable because a paired tail estimate was missing or censored. Mean delivered background goodput was 110.001 Mb/s. Interval status: unavailable_missing_or_censored_tail.
+
+At 110 Mb/s requested with 8 flow(s), mean added p99 was unavailable because a paired tail estimate was missing or censored. Mean delivered background goodput was 110.048 Mb/s. Interval status: unavailable_missing_or_censored_tail.
+
+Requested traffic is not delivered throughput or a measured fraction of wireless capacity. Low requested loads may leave the link uncongested. Signal conditions, other users, power management and shared airtime can change the observations.
+
+We pair each loaded run with its block's unloaded baseline. Runs are the units of replication. Clusters describe observed run profiles; t-SNE is a visualization, and DBSCAN noise points remain in the data.
+
+Ridge/Lasso status: unavailable_missing_target. Held-out blocks prevent sharing a baseline between training and evaluation. These models do not establish causation.
+
+Keep these results separate from simulations, loopback and the controlled Linux testbed. Review delivered load, omissions, timeouts and intervals before drawing a conclusion about performance under contention.

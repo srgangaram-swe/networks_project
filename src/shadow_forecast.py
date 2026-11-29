@@ -7,6 +7,9 @@ from src.online_regression import OnlineRidge
 
 SECOND = 1_000_000_000
 MIN_TRAINING_WINDOWS = 5
+# One send from the preceding scheduled interval can cross an observed-second
+# boundary. The nominal rate stays 500/s; a half-open observed cohort can have 501.
+MAX_COHORT_SENDS = 501
 
 
 def percentile99(values):
@@ -15,7 +18,7 @@ def percentile99(values):
 
 
 class ShadowForecast:
-    """At most 190 windows, 1,024 live requests, and 500 RTTs per cohort.
+    """At most 190 windows, 1,024 live requests, and 501 RTTs per cohort.
 
     A forecast issued in window K targets requests sent in K+1. Labels wait
     until that cohort has closed and its one-second request deadline passed.
@@ -66,7 +69,7 @@ class ShadowForecast:
             raise ValueError("invalid forecast request ID")
         if request_id in self.pending or len(self.pending) >= 1024:
             raise ValueError("forecast request accounting exceeds its bound")
-        if window["counts"]["sent"] >= 500:
+        if window["counts"]["sent"] >= MAX_COHORT_SENDS:
             raise ValueError("forecast cohort exceeds its rate budget")
         self.pending[request_id] = (index, event["observed_ns"])
         window["counts"]["sent"] += 1
