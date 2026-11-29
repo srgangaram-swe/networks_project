@@ -4,8 +4,9 @@ The report and presentation include the November 28 measurements between two
 MacBooks over home Wi-Fi. They keep the earlier namespace, loopback and toy
 simulation results separate. The Wi-Fi run completed 70 trials and retained
 350,000 measured foreground slots. Deadline misses leave the complete paired
-p99 comparisons and Ridge/Lasso fits unavailable; the documents state that
-limit alongside the observed counts and goodput.
+p99 comparisons unavailable. A separate post hoc analysis predicts three
+observable outcomes from all 70 trials. Ridge and Lasso beat the global mean,
+but neither improves on the average for the same rate and flow condition.
 
 The client restarted during trial 66 warmup. We validated and preserved the
 first 65 completed bundles byte for byte, kept the interrupted attempt, and
@@ -14,24 +15,30 @@ sensitivity analysis uses the 63 trials in nine uninterrupted blocks and still
 withholds paired-tail estimates and regression because of censoring. Absolute
 monotonic timestamps from the two client boots must not be compared.
 
-- report.pdf is the compiled report. report.tex, sections and references.bib
-  are its sources. Its measured figure comes from the reviewed Wi-Fi reference.
-  The [reference audit](reference-checks.md) checks all eight publications,
-  their DOI destinations and the claims they support.
-- project-presentation-reviewed.pptx has 12 main slides and five hidden appendix
-  slides. Charts, the evidence table and the topology diagram are editable.
-  Slides 5 and 7 show measured Wi-Fi results. Slide 6 retains the separate Linux
-  namespace comparison, and slide 9 retains the separate loopback/RPC check.
-- Appendix slides 13 through 16 show the ten measured runs at 110 Mb/s with
-  eight flows, using K-means, t-SNE, Ward and DBSCAN. All six conditions appear
-  in the repository gallery. Slide 17 remains a labeled simulation example
-  because the measured Wi-Fi regression target is incomplete.
-- The eight native charts have embedded editable workbooks. The unchanged
-  namespace, loopback and simulation charts retain their original workbook
-  bytes. New Wi-Fi workbooks contain the reviewed values, with delay rounded to
-  0.001 ms and projection coordinates to six decimal places. Exact analysis
-  values remain in the reference CSV tables.
-- Presentation builders and rendering files remain local and are not tracked.
+- report.pdf is the compiled report. report.tex, sections, figures and
+  references.bib are its sources. Figures show all 70 trial outcomes, measured
+  prediction errors, four clustering views and separate toy-data checks.
+  The [reference audit](reference-checks.md) checks ten scholarly publications.
+- project-presentation-revised.pptx is the current presentation, with 13 main
+  slides and eight hidden supporting slides. Main slides 7 through 9 explain
+  prediction targets, measured Ridge/Lasso errors and all 70 held-out predictions.
+  Slide 10 shows t-SNE and DBSCAN. K-means, Ward, the toy regression and complete
+  trial tables remain in supporting slides.
+- Native charts have editable embedded workbooks. Their snapshots use twelve
+  significant digits; the source CSV tables retain full precision. Tables and
+  the topology diagram are editable. Supporting slides retain exact accounting,
+  clustering scores, RPC checks and sensitivity comparisons.
+- The resources slide and report include a concise ChatGPT disclosure. The
+  report has a four-part reflection on use, verification, limitations and
+  responsibility. The supplied template refers to four questions but does not
+  contain their wording; check any additional instructor guidance before submission.
+- The separate user-edited Keynote file and slide PDF remain local and unchanged.
+  Presentation builders and rendering files are not tracked. The older reviewed
+  presentation in Git is retained for history; use the revised file for this version.
+
+[Measured prediction methods](../docs/measured-prediction.md) give the exact
+rebuild command. The [published results](../data/reference/mac-wifi-prediction-2026-11-29/README.md)
+include every prediction, the full split membership, metrics and figures.
 
 ## Repeat collection
 
@@ -65,9 +72,9 @@ plot at full size. Preserve failures, unavailable estimates and older evidence.
 | Content | Pipeline source | Document location |
 |---|---|---|
 | Condition-level load effects and goodput | analysis/load_comparisons.csv and runs.csv | Report findings and slide 5 |
-| On-time, missed-deadline and unsent counts | analysis/runs.csv | Introduction, findings, conclusion and slide 7 |
-| Clusters and projections | analysis/run_clusters.csv and report.json | Report model table and slides 13 through 16 |
-| Model availability and held-out errors | analysis/report.json and regression_predictions.csv | Findings, slide 8 and the labeled appendix |
+| On-time, missed-deadline and unsent counts | analysis/runs.csv | Introduction, findings, conclusion and slides 4, 5 and 15 |
+| Clusters and projections | analysis/run_clusters.csv and report.json | Report model table and figure, slides 10, 16 and 18 |
+| Model availability and held-out errors | analysis/report.json and regression_predictions.csv | Measured prediction findings and slides 7 through 9; toy check on slide 19 |
 | Source, design and versions | plan.json, retained bundles and report.json | Methods, captions and speaker notes |
 | Separate RPC outcomes | rpc-analysis/rpc-summary.csv | Companion-workload discussion |
 
@@ -87,19 +94,20 @@ Auxiliary files stay in .local/report-build. The script rejects unresolved
 citations and overfull content, and CI compiles the same source. Inspect the
 resulting PDF after changing text, numbers or figures.
 
-The suggested speaking plan totals ten minutes, leaving room under the
+The suggested speaking plan totals ten minutes and ten seconds, leaving room under the
 twelve-minute cap. Speaker notes include sources and timing.
 
 | Speaker | Main slides | Suggested time |
 |---|---|---|
-| Saif Ryan Gangaram | 1 through 3 | 2 minutes 30 seconds |
-| Christopher Ong | 4 through 6 | 2 minutes 30 seconds |
-| Jonathan Lloyd | 7 through 9 | 2 minutes 30 seconds |
-| Alejandro Magana Guillen | 10 through 12 | 2 minutes 30 seconds |
+| Saif Ryan Gangaram | 1 through 3 | 2 minutes 10 seconds |
+| Christopher Ong | 4 through 6 | 2 minutes 40 seconds |
+| Jonathan Lloyd | 7 through 9 | 2 minutes 35 seconds |
+| Alejandro Magana Guillen | 10 through 13 | 2 minutes 45 seconds |
 
-Jonathan's employer is Sandia National Laboratories; his title remains pending
-confirmation. Confirm everyone's
-program of study and review the final documents with the team. Slides are due
+The cover retains the affiliations in the locally edited presentation, including
+Jonathan's Scientist role at Sandia National Laboratories. All four members are
+listed as Ph.D. students in Computer Science at UNM. Review the final documents
+with the team. Slides are due
 December 1 at 10:59am, with presentations December 1 or 3. The final report is
 due December 8 at 11:59pm. Rehearsal and the instructor's complete submission
 checklist remain team responsibilities.

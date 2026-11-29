@@ -1,0 +1,374 @@
+{
+  "alphas": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "chronological": "fit blocks 1 through 5; test blocks 6 through 10",
+  "features": [
+    "requested_mbps",
+    "flows"
+  ],
+  "inner_validation": "three_GroupKFold_training_splits",
+  "input_sha256": {
+    "analysis/runs.csv": "d480562025e5a8d2005717e343fef775a1f7fd623828b324d052ce3bfbdded2d",
+    "export/batch-001/requests.csv.gz": "98fe768d5f51c40194a97d82c6ff85b4be4ce9bb33bf674e8f32bd2dac01ffb7",
+    "export/batch-002/requests.csv.gz": "249232772ce0faef32592fc45b7b266e409c2eb7897ed660d9c56c344cbc1809",
+    "export/batch-003/requests.csv.gz": "d75ce48e54d64f14f83c1c326e47aa813ba6fb5dd963f46d31ef5a494d58ab5c",
+    "export/batch-004/requests.csv.gz": "7abe0ea2113be844846150f704c7378062b9df7d74a6d4a56be60214d4134e17",
+    "export/batch-005/requests.csv.gz": "5577f7ffcd6f8bd93357125ddd8ed0a84c75f17a2359aede8b29aebdde376f45",
+    "export/batch-006/requests.csv.gz": "d3745a4aa71193912f617fd8e85f8f38bb79c3b823c8c52e7ef4bf4bc643c7ff"
+  },
+  "interval": "2000 paired block bootstrap draws of held-out absolute-error differences",
+  "limits": [
+    "one_household_session",
+    "ten_second_trials",
+    "block_10_crosses_restart",
+    "no_complete_tail_above_one_second",
+    "no_causal_or_cross_network_validation",
+    "post_hoc_targets_and_models",
+    "intervals_not_adjusted_for_multiple_comparisons"
+  ],
+  "module_sha256": {
+    "observed_plots.py": "9543e15b558ef3997a096437009436f366172a6f61b1c71d0b10d0734b26887c",
+    "observed_prediction.py": "3edb6b199133cc13e45d2c8785032d8d7231e963c03f745d955a99c909c2fad5",
+    "observed_report.py": "4a2c645bbbcb1046a9dc8ed3f698101980782661d587a0882b8fc3cf94903790",
+    "observed_targets.py": "936fd3fe0840e34f560cbebb020d04867083eed07a150a82871e2ea3ec2609c7"
+  },
+  "outer_validation": "leave_one_recorded_block_out",
+  "runs": 70,
+  "scheduled": 350000,
+  "seed": 561,
+  "splits": {
+    "all_blocks": [
+      {
+        "test_blocks": [
+          1
+        ],
+        "train_blocks": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          2
+        ],
+        "train_blocks": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          3
+        ],
+        "train_blocks": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          4
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          5
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          6
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          7
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          8
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          9
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ]
+      },
+      {
+        "test_blocks": [
+          10
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "chronological": [
+      {
+        "test_blocks": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "uninterrupted": [
+      {
+        "test_blocks": [
+          1
+        ],
+        "train_blocks": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          2
+        ],
+        "train_blocks": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          3
+        ],
+        "train_blocks": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          4
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          5
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          6
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          7
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          8
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "test_blocks": [
+          9
+        ],
+        "train_blocks": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  "status": "post_hoc_exploratory_prediction",
+  "targets_and_upper_bounds": {
+    "capped_p99_ms": 1000.0,
+    "miss_percent": 100.0,
+    "on_time_p99_ms": 1000.0
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "seaborn": "0.13.2"
+  }
+}

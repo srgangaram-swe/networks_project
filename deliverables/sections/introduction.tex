@@ -19,6 +19,12 @@ Those failures change how we can interpret the latency results: 40 runs
 had more than 1\% of sent requests miss the deadline, and the complete paired
 p99 comparisons were unavailable under our analysis rule.
 
+A separate post hoc study uses all 70 trials to predict observable latency
+and deadline outcomes. Ridge and Lasso improve on an overall-mean baseline,
+but neither outperforms the mean for the same experiment condition. This result
+helps define what our measurements can support: repeated settings carry
+predictive information, while the unobserved tail still limits the claim.
+
 We therefore report a working collection and analysis path, with direct
 physical Wi-Fi observations and visible limits on the conclusion. The study
 does not establish a best Linux policy for the home router. Its clearest lesson

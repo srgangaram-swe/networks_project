@@ -18,7 +18,7 @@ results remain unavailable for the same censoring reason. The interruption
 limits exchangeability within block 10 and prevents treating the whole session
 as one continuous observation window.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[H]\centering\small
 \caption{Measured home Wi-Fi, ten runs per row. Goodput and on-time p99 are
 means of per-run values. Miss rate pools sent requests within the condition.
 The last column counts runs with more than 1\% deadline misses.}
@@ -42,15 +42,9 @@ the analyzer withholds all six complete paired added-p99 estimates and their
 intervals. A censored unloaded baseline also makes its loaded comparisons
 unavailable. We kept those observations rather than calculating a cleaner-looking
 answer from a selected subset. More blocks alone would not repair this missing
-tail information.
-
-\begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../data/reference/mac-wifi-2026-11-28/analysis/plots/outcomes_and_tails.png}
-\caption{All 70 Wi-Fi trials in recorded order. The left panel retains every
-scheduled outcome; the right shows percentiles of on-time replies only.
-Randomized conditions and trial-level records are retained in the reference tables.}
-\label{fig:wifi}
-\end{figure}
+tail information. Figures~\ref{fig:wifi-delivery} and~\ref{fig:wifi-tails}
+show the individual trials by condition, so the small failure rates and their
+variation remain visible at page size.
 
 The conditional delay did not rise monotonically with the requested load.
 With one background flow, mean on-time p99 was 305.72 ms at 10 Mb/s and
@@ -59,6 +53,23 @@ With one background flow, mean on-time p99 was 305.72 ms at 10 Mb/s and
 it does not establish that adding traffic improves latency. Different missed
 responses and unmeasured power or radio behavior complicate that interpretation.
 
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/wifi-delivery-rates.pdf}
+\caption{Measured delivery outcomes by condition. Each circle is one of ten
+trials; diamonds pool counts within a condition. Separate horizontal scales
+keep both deadline misses and the smaller unsent rates readable. All 70 trials
+remain included.}
+\label{fig:wifi-delivery}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/wifi-conditional-tails.pdf}
+\caption{Measured on-time p99 for all 70 trials. Red crosses identify the 40
+trials with more than 1\% deadline misses. These are conditional response tails,
+not estimates of the unobserved complete latency distribution.}
+\label{fig:wifi-tails}
+\end{figure}
+\clearpage
 Requested background traffic and receiver goodput answer separate questions.
 The achieved rates show that the computers exchanged real traffic, but a
 110 Mb/s target is not proof that the wireless link saturated. We did not measure
@@ -67,14 +78,29 @@ endpoint scheduling remain possible contributors to the observed variation;
 the current records do not isolate their effects. The separately timed bulk
 window also limits claims about simultaneous goodput and foreground latency.
 
-\subsection{Exploratory models and failed attempts}
+\subsection{Unsuccessful starts}
+We also retained two unsuccessful starts. The first Wi-Fi pilot completed four
+trials before a forecast service failed during the fifth. Its raw timestamps
+showed 501 valid sends within one observed second, exposing a boundary assumption
+that allowed only the nominal 500. We corrected that defect, tested the 501 and
+502 boundaries and reran the matrix from a new directory. The original service
+stderr was unavailable, so we cannot identify that defect as a recovered
+original error message. A later launch stopped at preflight while the server
+was asleep and generated no trial traffic. Neither partial campaign is pooled
+with the 70 completed trials.
+
+\subsection{Exploratory machine learning}
 K-means, Ward and DBSCAN describe run profiles separately within each of the
 six loaded conditions. Each fit has only ten observations. Table~\ref{tab:clusters}
 summarizes their internal geometry and agreement. These scores do not validate
 distinct network regimes, and DBSCAN noise labels never remove a trial.
 The retained PCA and t-SNE views display the same runs with fixed settings.
+Figure~\ref{fig:wifi-clustering} gives a readable four-panel view of the
+110 Mb/s, eight-flow condition. We selected the highest requested rate with
+eight flows for this illustration; the repository gallery retains all six
+conditions. These are ten run-level observations, not 50,000 independent samples.
 
-\begin{table}[htbp]\centering\small
+\begin{table}[H]\centering\small
 \caption{Exploratory Wi-Fi clustering. Ward agreement is the adjusted Rand
 index against K-means. DBSCAN uses eps 1.5 and at least three samples.}
 \label{tab:clusters}
@@ -90,30 +116,40 @@ Mb/s & & silhouette & agreement & clusters & runs / 10\\\midrule
 \bottomrule\end{tabular}
 \end{table}
 
-Ridge and Lasso remain unavailable on this Wi-Fi dataset because the paired
-added-p99 target is incomplete. We retain the missing-fit plots and the reason
-instead of substituting predictions from successful replies. The online shadow
+The original paired added-p99 regression remains unavailable because that
+target is incomplete. The following study evaluates different, observable
+targets and keeps the original missing-fit result intact. The online shadow
 process completed with 0 reported producer-event drops. Its forecasts
 were advisory and changed no traffic or router settings. Execution of that path
 does not establish useful prediction accuracy.
 
-We also retained two unsuccessful starts. The first Wi-Fi pilot completed four
-trials before a forecast service failed during the fifth. Its raw timestamps
-showed 501 valid sends within one observed second, exposing a boundary assumption
-that allowed only the nominal 500. We corrected that defect, tested the 501 and
-502 boundaries and reran the matrix from a new directory. The original service
-stderr was unavailable, so we cannot identify that defect as a recovered
-original error message. A later launch stopped at preflight while the server
-was asleep and generated no trial traffic. Neither partial campaign is pooled
-with the 70 completed trials.
-
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/wifi-clustering.pdf}
+\caption{Measured clustering and projection results for the same ten Wi-Fi
+trials at 110 Mb/s with eight background flows. K-means and Ward form two
+requested groups; t-SNE displays the saved K-means labels in another coordinate
+system. DBSCAN finds one group and labels five runs as noise. All ten runs stay
+in the analysis. Distances across these projections do not establish distinct
+network states or a causal effect.}
+\label{fig:wifi-clustering}
+\end{figure}
+The clustering uses on-time p99, delivered goodput, jitter, send lag, deadline-miss
+rate and unsent rate. Features are standardized within the condition. The
+K-means silhouette is 0.328, and Ward agrees with its assignments in this small
+sample. DBSCAN uses eps 1.5 and a minimum of three samples. t-SNE uses seed 561
+and perplexity 3. These choices make the figure reproducible; they do not turn
+its visual separation into independent validation.
+\clearpage
+\input{sections/measured-prediction}
+\clearpage
 \subsection{Earlier Linux namespace evidence}
 The November 11 namespace pilot used two blocks, 16 trials and 80,000 measured
 slots on one hosted Linux kernel. It retained 3,192 unsent slots (3.99\%) and
 no recorded timeout or late outcomes. Source e3ddaff and the original exported
 records remain in the repository. Two blocks are below our interval threshold.
 
-\begin{table}[htbp]\centering
+\begin{table}[H]\centering
 \caption{Observed namespace pilot, two paired blocks. These queue treatments
 were not applied to the Wi-Fi router.}\label{tab:namespace}
 \begin{tabular}{lrr}\toprule
@@ -147,10 +183,28 @@ retransmissions and no call timeouts. We retain this partial pilot separately
 from both the loopback check and the 70-trial foreground matrix. Its worker
 capacity omissions are a workload limit, not measured network packet loss.
 
+\clearpage
+\subsection{Regression on the simulated validation data}
 The separately labeled simulation has six blocks, 48 trials and 240,000 slots.
 Its policy effects are assumptions in the generator. Added on-time p99 at the
 modeled 110 Mb/s condition ranges from 15.942 ms for FIFO to 2.550 ms for bounded
 CAKE. Grouped Ridge and Lasso have MAE 0.0358 and 0.0426 ms, compared with
 4.659 ms for the training-mean baseline. Those small errors reflect the toy
 model's structure. They demonstrate the analysis path and do not replace the
-unavailable regression result for measured Wi-Fi.
+unavailable complete-tail regression or the measured prediction results above.
+The simulated regression uses 24 loaded runs, with policy, requested rate and
+flow count as predictors. We hold out whole blocks and fit the scaler and
+penalty only on training blocks. Ridge shrinks coefficients with an L2 penalty;
+Lasso uses an L1 penalty and can set coefficients to zero. Their small difference
+in error on this simple generator does not establish which model would work
+better on a new physical network.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/simulation-regression.pdf}
+\caption{Simulated validation only. Each point is a held-out run from the
+published six-block toy dataset. The dashed line shows perfect prediction.
+The small errors reflect that generator's simple structure. We show this
+regression check separately from the measured Wi-Fi prediction study;
+these predictions are not physical Wi-Fi results.}
+\label{fig:simulation-regression}
+\end{figure}

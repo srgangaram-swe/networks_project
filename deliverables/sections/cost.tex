@@ -14,10 +14,35 @@ would contain 4 hours 40 minutes of measurement alone. The shorter Wi-Fi
 design trades observation duration and environmental control for a feasible
 run with the equipment and time available.
 
-The software has no project-specific license purchase. Installation, code
-integration, verification, analysis and report preparation still take time;
-we have not kept a verified person-hour ledger. In the earlier three-repeat
+The software has no project-specific license purchase. We estimate 96 to 165
+team-hours for the work represented in the repository, including integration
+and the course deliverables. This is a retrospective task-based estimate, not
+a time log. The repository contains 50 non-merge commits across 13 dates from
+September 14 through November 28; commits document activity but cannot measure
+hours or capture all work outside Git. Table~\ref{tab:cost} states the assumptions
+behind the range rather than assigning hours to individual teammates.
+
+\begin{table}[H]\centering\small
+\caption{Estimated team effort. Ranges reflect uncertainty and are not audited
+labor records. Existing laptops and router required no additional purchase for
+the Wi-Fi run.}\label{tab:cost}
+\begin{tabular}{lr}\toprule
+Work represented in the project & Estimated team-hours\\\midrule
+Study design, literature and proposal & 12 to 20\\
+Workloads, orchestration, integration and tests & 40 to 70\\
+Setup, collection, debugging and recovery & 18 to 30\\
+Analysis, figures and report & 20 to 35\\
+Slide preparation & 6 to 10\\\midrule
+Total & 96 to 165\\\bottomrule
+\end{tabular}
+\end{table}
+
+In the earlier three-repeat
 toy-data benchmark, four workers reduced median collection time from 0.822 s
 to 0.273 s for the same 240,000 slots, a 3.01-fold speedup. That result concerns
 simulation only. Parallel computation cannot shorten the physical observation
 windows while preserving this serial experimental design.
+The new prediction study fits at most 70 run summaries with two predictors.
+Its three validation designs require 1,560 small linear fits, including inner
+validation and refitting. Request-level quantiles require more storage than
+these models; all 350,000 scheduled observations remain available for checking.

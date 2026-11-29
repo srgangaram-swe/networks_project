@@ -71,3 +71,13 @@ execute on the client so request timestamps share one monotonic clock. Remote
 controller profiles use SSH aliases for every role, with source checks before
 traffic. See [the UML source](pipeline.mmd), [MacBook setup](macos-testbed.md)
 and [RPC integration decision](decisions/0004-rpc-companion.md).
+
+## Prediction from the measured Wi-Fi campaign
+
+The optional post hoc entry point analysis.observed_report reads the approved
+70-trial export without configuring endpoints or changing earlier results.
+observed_targets verifies hashes and reconciles requests with run counts.
+observed_prediction fits design-only models with nested block splits and two
+training-data baselines. observed_plots renders the errors and all trial targets.
+Each output directory contains predictions, split membership and a manifest.
+See [the method and reproduction command](measured-prediction.md).
