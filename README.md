@@ -55,15 +55,16 @@ queue-policy performance.
 
 The [MacBook setup guide](docs/macos-testbed.md) covers wired links, SSH,
 read-only preflight and the exact run command. The
-[course deliverables](deliverables/README.md) contain the preliminary report,
-LaTeX sources and editable PowerPoint, with simulated results marked for replacement.
+[course deliverables](deliverables/README.md) contain the report PDF,
+LaTeX sources and editable PowerPoint with measured Wi-Fi results.
+Earlier simulation, loopback and namespace examples remain separately labeled.
 
     sh scripts/run_pipeline.sh --topology local --transport udp \
       --workers 4 --output runs/local-check-01
 
 This local check generates 48 trials and 240,000 slots from a clearly labeled
 toy model, then exports, analyzes and plots them. These simulated rows exercise
-the software; the measured preliminary results below still come from Linux.
+the software; the Wi-Fi and Linux measurements below are separate evidence.
 
 [Run the pipeline](#run-the-analysis-on-macos-or-linux) |
 [NucBox collection](#collect-on-the-nucbox) |
@@ -72,7 +73,51 @@ the software; the measured preliminary results below still come from Linux.
 [Analysis definitions](analysis/README.md) |
 [Remaining work](docs/project-completion.md)
 
-## Analysis: preliminary namespace results
+## Measured Wi-Fi results, November 28
+
+We completed 70 ten-second trials between two MacBook Air computers through
+the home Wi-Fi router. Ten randomized blocks cover an unloaded baseline and
+10, 50 and 110 Mb/s of requested background TCP, with one or eight flows.
+The router's settings stayed unchanged. Collector source c2247fa was clean
+and identical on both Macs.
+
+The client restarted during trial 66 warmup. We validated and preserved the
+first 65 completed bundles byte for byte, kept the interrupted attempt, and
+collected only the five missing trials. Block 10 spans the restart. A separate
+sensitivity analysis uses the 63 trials in nine uninterrupted blocks and still
+withholds paired-tail estimates and regression because of censoring. Absolute
+monotonic timestamps from the two client boots must not be compared.
+
+All 350,000 measured foreground slots are retained: 341,749 on-time
+replies, 7,848 one-second deadline misses and 403
+unsent slots. 40 of 70 runs had more than 1% of sent requests
+miss the deadline. The complete paired added-p99 estimates and Ridge/Lasso
+fits therefore remain unavailable. We keep the failures instead of selecting
+only the successful replies to claim a complete latency improvement.
+
+![Every measured Wi-Fi request outcome and on-time RTT tails](data/reference/mac-wifi-2026-11-28/analysis/plots/outcomes_and_tails.png)
+
+![Delivered Wi-Fi background traffic and unavailable censored tail comparisons](data/reference/mac-wifi-2026-11-28/analysis/plots/load_response.png)
+
+The [Wi-Fi reference and gallery](data/reference/mac-wifi-2026-11-28/README.md)
+contains per-run and per-request exports, K-means, t-SNE, Ward and DBSCAN plots,
+model availability, source hashes and the retained failure history. The
+[report and presentation](deliverables/README.md) use these results. Private
+endpoint records and SSH profiles stay local. Requested load is not measured
+wireless capacity, and this dataset does not compare Linux queue policies.
+
+To repeat the 70-trial schedule in about 30 minutes after setup:
+
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --shadow-forecast --authorized-local-network --diagnostic-matrix \
+      --measurement-seconds 10 --output runs/wifi-next-01
+
+Use a fresh output directory. Keep both Macs plugged in with their lids open.
+Collection is serial; analysis follows automatically. See the
+[single-file setup and recovery instructions](docs/wifi-setup.txt).
+
+## Earlier analysis: namespace results
 
 This preview comes from [Linux workflow 43111991762](https://github.com/srgangaram-swe/networks_project/actions/runs/43111991762),
 source e3ddaff. It contains 16 randomized namespace trials and 80,000 measured
@@ -172,18 +217,18 @@ establish stable population structure, causal mechanisms, or predictive accuracy
 
 ## Conclusions and next experiment
 
-The diagnostic workflow has been exercised from Linux collection through
-checked export, statistical analysis, clustering, and figures. This gives us
-a reproducible starting point for the hardware campaign and the final report.
-It does not establish the result on the NucBox or its Ethernet adapters.
+The native Wi-Fi matrix completed collection, validation and analysis on two
+physical Macs. Its deadline failures limit the complete tail comparison even
+though the pipeline retained every scheduled slot. Longer trials, a separate
+TCP campaign and another collection day would help test stability. Measuring
+wireless airtime and endpoint scheduling would help explain the delays.
 
-Next, set up the NucBox, inspect its interfaces and queue support, investigate
-generator omissions, and resolve the collection-window and calibration checks
-in [the completion checklist](docs/project-completion.md). Freeze the reviewed
-protocol before primary collection, then repeat the paired comparisons with
-the planned independent blocks. The report and presentation should use that
-evidence, including any missed targets, rather than treating this preview as
-the final experiment.
+The earlier namespace pilot suggests a latency/goodput tradeoff between Linux
+policies, but its two blocks and generator omissions limit that conclusion.
+A controlled Linux router is still needed for a physical policy comparison.
+Keep the original timing, calibration and team-review gaps in
+[the completion checklist](docs/project-completion.md) separate from the
+completed Wi-Fi software and collection work.
 
 ## Run the analysis on macOS or Linux
 

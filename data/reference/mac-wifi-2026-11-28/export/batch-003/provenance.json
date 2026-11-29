@@ -1,0 +1,9 @@
+{
+  "eligible_for_primary": false,
+  "purpose": "development_diagnostics",
+  "request_count": 60000,
+  "requests_sha256": "186968c7e3559b3dc26e1b07cc53291aaea3da5a8ba9143da45927f7cc3275eb",
+  "run_count": 12,
+  "schema_version": 1,
+  "summary_sha256": "eb0c67a6521fc2349ee41c4f601d1051c4162d2aa40ba5026c148f02fbc9e5b3"
+}

@@ -1,0 +1,50 @@
+{
+  "eligible_for_primary": false,
+  "inputs": [
+    {
+      "manifest_sha256": "b28711a4000e67d7b074728af4c4fda0d1b0eae7ca53b4f2f518e5f09c169303",
+      "rpc_sha256": "497add342935c6e9ce2517948bb0cd3e808439c33b2e779b4afae7affbecbafa",
+      "trial": 1
+    },
+    {
+      "manifest_sha256": "83643baf499b383bc9c45a0a9c7cf66347d8a652e3c3df771c91ee135617782f",
+      "rpc_sha256": "4f364fefde0cf0837394ff8154475e2b75c3cec2998207bb7f2d2a51e0bf4628",
+      "trial": 2
+    },
+    {
+      "manifest_sha256": "92cc79718d73faae791b9e4eb12977cd6b2c6111c7841f82499bcd5e1d558be4",
+      "rpc_sha256": "13b3cd2b04e6168a1a18e6f948152033a8ee620f3e8b1889b6f3da33b61a9a1e",
+      "trial": 3
+    },
+    {
+      "manifest_sha256": "a11d9a204d43d8525ef77f0a7bc448f97bf660bdc69c8a3ba9b30405bd3f3196",
+      "rpc_sha256": "b7da81650bb972ea8f6577aa8038a32d833fbf41eadf1e875e1a1ce866b313b0",
+      "trial": 4
+    }
+  ],
+  "layout": {
+    "data_panels": 2,
+    "height_px": 525,
+    "legend_overlap_count": 0,
+    "legends": 1,
+    "text_overflow_count": 0,
+    "width_px": 1200
+  },
+  "outputs": {
+    "findings.txt": "4ad0d4a82fea1313a1457c907c3d59518fa56765702c67a73750db71caac7ed3",
+    "rpc-diagnostics.png": "b1037bb91f5de134b0893ff785c294d9ff7e0256799dbeae8a2142c07334a0cd",
+    "rpc-diagnostics.svg": "3b6b66bbfdef1826f35cdfefe6c3794e4bfd2230714fca020b52d8bbd54096af",
+    "rpc-summary.csv": "11440adbde2d8df6cf805dc65085d22bf7599552089c5f1fd0a67b1896d8e3b4"
+  },
+  "schema_version": 1,
+  "totals": {
+    "admitted_calls": 19528,
+    "cancelled": 0,
+    "completed": 19528,
+    "io_error": 0,
+    "retransmissions": 51,
+    "scheduled_calls": 20000,
+    "skipped_capacity": 472,
+    "timeout": 0
+  }
+}
