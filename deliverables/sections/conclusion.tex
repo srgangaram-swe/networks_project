@@ -7,6 +7,16 @@ comparison: 7,848 requests missed the deadline and 403 scheduled slots
 were not sent. Our analysis therefore leaves the complete paired tail effects
 and their regression models unavailable.
 
+All 70 trials still contribute to a separate prediction study. Ridge and Lasso
+predict observable latency and deadline outcomes more accurately than an
+overall training mean, but neither beats the average for the same condition.
+For on-time p99, held-out MAE is 58.75 ms for Ridge, 58.88 ms for Lasso and
+48.34 ms for the condition mean. The same ordering holds when training on the
+first five blocks and testing on the last five. In this dataset, knowing the
+condition is useful; these linear models add no demonstrated advantage over
+its repeated measurements. They also cannot identify the unobserved tail
+beyond the one-second deadline.
+
 The original Linux queue-policy question remains open on physical equipment.
 Our namespace pilot showed lower observed latency for FQ-CoDel and CAKE, but
 both CAKE configurations missed the goodput target. The Wi-Fi experiment

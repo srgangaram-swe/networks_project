@@ -16,6 +16,18 @@ documented in the findings. The retained endpoint snapshots
 record operating-system and tool versions. Private addresses and host identities
 remain in the local raw bundles rather than the public results.
 
+\begin{table}[H]\centering\small
+\caption{Recorded environment for the 70-trial Wi-Fi matrix.}
+\begin{tabular}{lll}\toprule
+Component & Client & Server\\\midrule
+Hardware & Apple Silicon MacBook Air & Apple Silicon MacBook Air\\
+Operating-system kernel & Darwin 24.5 & Darwin 24.5\\
+Python & 3.12.13 & 3.12.16\\
+iperf3 & 3.22 & 3.22.1\\
+Collector source & c2247fa & c2247fa\\\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Workload and design}
 The foreground sent 512-byte UDP requests at 500 scheduled requests per second,
 with a client-side monotonic clock for RTT. Each trial had two seconds of warmup,
@@ -49,6 +61,7 @@ loopback mode checks real sockets on one computer. Local mode generates a
 clearly labeled toy simulation with six blocks, 48 trials and 240,000 slots,
 using bounded multiprocessing with up to eight workers.
 
+\Needspace{10\baselineskip}
 Chris's RPC implementation runs as an optional phase after the foreground
 workload. It uses UDP CALL, RESULT and ACK messages, bounded retries and a
 reply cache. The runner schedules 500 calls per second with 32 workers and
@@ -87,9 +100,11 @@ unsent rate. K-means and Ward request two groups; DBSCAN can label noise.
 PCA and seeded t-SNE display the same observations. All runs remain in the
 results. Ridge and Lasso use requested load and flow count with entire blocks
 held out, training-only scaling and nested penalty selection. The models remain
-unavailable when any paired target is missing. These procedures describe the
-recorded design and cannot establish a causal network mechanism.
+unavailable when any paired added-p99 target is missing. A separate post hoc
+study uses observable targets from all 70 runs, described below. These procedures
+describe the recorded design and cannot establish a causal network mechanism.
 
+\Needspace{10\baselineskip}
 For $N$ requests, per-run statistics cost $O(N\log N)$ time and $O(N)$ auxiliary
 memory. Wi-Fi exports contain at most 12 trials or 180,000 request rows per
 batch, and offline models use at most 70 run summaries. Ward, DBSCAN and
@@ -99,3 +114,31 @@ coverage separately for core and analysis, plus a McCabe complexity limit of
 10 per function. Tests exercise malformed records, real sockets, subprocess
 failure and cleanup. These checks support review but do not certify every
 possible execution or the scientific validity of a dataset.
+
+\subsection{Reproduction}
+The public repository retains the approved request exports, run tables,
+source identities and SHA-256 manifests. The Wi-Fi setup guide documents the
+private peer profile and SSH preparation. With both Macs on the same clean
+revision, the collection command is:
+\begin{quote}\small
+\begin{verbatim}
+caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+  --profile .local/wifi-profile.json --transport udp \
+  --shadow-forecast --authorized-local-network \
+  --diagnostic-matrix --measurement-seconds 10 \
+  --output runs/wifi-next-01
+\end{verbatim}
+\end{quote}
+Use a new output directory for every campaign. To reproduce the post hoc
+prediction analysis without collecting new traffic, install the pinned
+analysis dependencies and run:
+\begin{quote}\small
+\begin{verbatim}
+.venv/bin/python -m analysis.observed_report \
+  data/reference/mac-wifi-2026-11-28 \
+  --output .local/measured-prediction-rebuild
+\end{verbatim}
+\end{quote}
+This command verifies input hashes and reconciles all request counts before
+fitting. It writes predictions, split membership, error tables and figures
+to the unused destination. It does not replace the original analysis or raw data.

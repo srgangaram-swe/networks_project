@@ -1,0 +1,107 @@
+\subsection{Prediction with incomplete latency observations}
+The 70 trials support a different prediction question from the original paired
+tail comparison: can the requested load and flow count predict an observable
+outcome for another trial at those settings? We evaluated this question after
+collection, so the following is a post hoc study. All 70 trials participate,
+including censored runs and block 10. The raw request records reconcile exactly
+with the original summaries before any model is fitted.
+
+We define three targets. On-time p99 is the nearest-rank percentile among replies
+within one second. Deadline-capped p99 is the same percentile of
+$Y=\min(T,1000\,\mathrm{ms})$ over sent requests, where $T$ is the response time.
+A deadline miss contributes the known capped value of 1000 ms, even though its
+actual response time remains unknown. This is a bounded metric, not an imputed
+complete response time. The third target is the percentage of sent requests
+that miss the deadline. Unsent slots remain separate because they have no
+network RTT. Forty capped p99 values equal 1000 ms.
+
+Ridge and Lasso use only requested Mb/s and flow count. We exclude same-trial
+RTT, jitter, goodput, send lag and outcome rates from the predictors because
+they would be unavailable before the trial. Each outer fold holds out one
+whole block. Three grouped folds within the other nine blocks choose a penalty
+from 0.01, 0.1, 1 and 10 by mean absolute error (MAE). Scaling is fitted within
+training folds, and predictions are bounded to the target's possible range.
+We use scikit-learn~\cite{sklearn} and separate model selection from evaluation
+to reduce the selection bias discussed by Cawley and Talbot~\cite{selection}.
+
+Two baselines use the training-wide mean and the training mean for the same
+load and flow condition. The latter is a stronger comparison because each
+condition has repeated observations. Every trial receives one held-out prediction
+per model and target. This evaluates another block from the same session at
+known settings, not a new network or an unseen load.
+
+\begin{table}[H]\centering\small
+\caption{Measured-data MAE with one entire block held out at a time. All 70
+trials contribute to each row. Lower values are better. Miss-rate error is in
+percentage points, not relative percent.}\label{tab:measured-ml}
+\begin{tabular}{lrrr}\toprule
+Predictor & On-time p99 & Capped p99 & Miss rate\\
+ & (ms) & (ms) & (percentage points)\\\midrule
+Global mean & 73.97 & 431.92 & 1.68\\
+Condition mean & 48.34 & 215.79 & 0.79\\
+Ridge & 58.75 & 234.10 & 1.03\\
+Lasso & 58.88 & 234.08 & 1.05\\\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+Neither linear model beats the condition mean. Ridge's on-time p99 MAE is
+10.41 ms higher, with an exploratory paired block-bootstrap 95\% interval of
+1.32 to 20.25 ms for that difference. Its capped-p99 error is 18.31 ms higher
+(0.83 to 33.91 ms), and its miss-rate error is 0.237 percentage points higher
+(0.092 to 0.373). These intervals use 2,000 resamples of block-level error
+differences, condition on the fitted predictions, and are not adjusted for
+multiple comparisons. Ten blocks and overlapping training folds limit their
+precision; they are not population guarantees.
+
+The pattern also appears in the chronological check. Training on blocks 1
+through 5 and predicting blocks 6 through 10 gives on-time p99 MAE of 51.23 ms
+for the condition mean, 63.15 ms for Ridge and 63.52 ms for Lasso. Capped-p99
+MAE is 229.01, 260.54 and 260.37 ms, respectively; miss-rate MAE is 0.887,
+1.079 and 1.217 percentage points. This check uses only earlier trials for
+training, but the split was chosen after collection and is still from one session.
+
+Removing block 10 leaves 63 trials and preserves the same MAE ordering between
+the condition mean and both models for every target. On-time p99 MAE is
+49.40 ms for the condition mean and 58.50 ms for Ridge. The corresponding
+Ridge error-difference interval crosses zero ($-0.70$ to 18.87 ms), as does
+the capped-p99 interval. This sensitivity weakens any claim of a reliably
+positive performance gap. It does not provide evidence that Ridge improves
+over the condition mean.
+
+The requested settings carry useful predictive information, but the two-feature
+linear response is too restrictive to improve on the repeated-condition
+average here. The scatter plots show large errors on unusually slow trials.
+We therefore do not claim a useful deployed tail predictor. Endpoint scheduling,
+radio state or genuinely earlier telemetry may add information, but they would
+need another evaluation with the prediction time and target fixed in advance.
+
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/measured-predictions.pdf}
+\caption{Measured held-out predictions for all 70 trials. Each panel contains
+one prediction per trial; overlapping points can hide individual marks. The
+dotted diagonal indicates exact prediction. Red points identify block 10.
+The 1000 ms capped values mark the deadline bound, not observed replies at
+1000 ms. Both models miss substantial within-condition variation.}
+\label{fig:measured-predictions}
+\end{figure}
+
+Incomplete data does not prevent every prediction task. We can evaluate the
+observable conditional tail, deadline-capped cost and failure rate. We cannot
+identify the full response-time distribution beyond the common deadline from
+these observations alone. A model that supplies that tail would add assumptions
+that this dataset cannot independently check. More sophisticated fitting does
+not remove that information limit.
+
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/all-trial-targets.pdf}
+\caption{Every measured trial, arranged by condition and recorded block.
+Values are rounded for reading; the retained CSV contains full precision.
+Each panel has its own scale. Forty capped tails reach the one-second bound.
+The low-load conditions repeatedly have worse observed outcomes, but these
+uncontrolled wireless measurements do not identify the cause. Block 10 includes
+the restart and is also evaluated separately through the sensitivity check.}
+\label{fig:all-trials}
+\end{figure}
