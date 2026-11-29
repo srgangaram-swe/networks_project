@@ -97,7 +97,8 @@ twelve-minute cap. Speaker notes include sources and timing.
 | Jonathan Lloyd | 7 through 9 | 2 minutes 30 seconds |
 | Alejandro Magana Guillen | 10 through 12 | 2 minutes 30 seconds |
 
-Jonathan's title and employer remain pending confirmation. Confirm everyone's
+Jonathan's employer is Sandia National Laboratories; his title remains pending
+confirmation. Confirm everyone's
 program of study and review the final documents with the team. Slides are due
 December 1 at 10:59am, with presentations December 1 or 3. The final report is
 due December 8 at 11:59pm. Rehearsal and the instructor's complete submission
