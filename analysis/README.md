@@ -210,3 +210,15 @@ treatment. RPC call durations include retries and local processing, so they
 never enter the foreground RTT estimator or its policy comparisons. Both
 reports keep omitted and failed work visible beside successful-call latency.
 See [the RPC guide](../docs/rpc-diagnostics.md) for files and reproduction.
+
+## Observable targets in the measured Wi-Fi campaign
+
+The original paired added-p99 fit remains unavailable when a baseline or loaded
+trial is censored. A separate post hoc command evaluates on-time p99,
+deadline-capped p99 and deadline misses across all 70 measured trials. It uses
+only the requested settings, holds out entire blocks and compares Ridge and
+Lasso with both global and condition-specific training means. See the
+[method and command](../docs/measured-prediction.md) and the
+[published measured results](../data/reference/mac-wifi-prediction-2026-11-29/README.md).
+This analysis preserves the original records and does not claim the full tail
+beyond one second is observed.

@@ -106,6 +106,21 @@ model availability, source hashes and the retained failure history. The
 endpoint records and SSH profiles stay local. Requested load is not measured
 wireless capacity, and this dataset does not compare Linux queue policies.
 
+The [post hoc prediction study](data/reference/mac-wifi-prediction-2026-11-29/README.md)
+uses all 70 trials to evaluate three observable targets. Ridge and Lasso use
+only requested rate and flow count, with whole blocks held out and nested
+training-only penalty selection. Both beat the global mean, but the mean for
+the same condition has lower error for every target. On-time p99 MAE is
+48.34 ms for the condition mean, 58.75 ms for Ridge and 58.88 ms for Lasso.
+The chronological and nine-block checks retain that ordering. These results
+cannot recover the unobserved full tail beyond the one-second deadline.
+
+![Prediction errors across all 70 measured trials](data/reference/mac-wifi-prediction-2026-11-29/prediction-errors.png)
+
+[Every prediction and all trial outcomes](data/reference/mac-wifi-prediction-2026-11-29/README.md)
+are retained with hashes and split membership. The [method guide](docs/measured-prediction.md)
+explains target definitions, baseline comparisons, uncertainty and reproduction.
+
 To repeat the 70-trial schedule in about 30 minutes after setup:
 
     caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
@@ -466,6 +481,15 @@ sequenceDiagram
         Pipeline-->>User: Inspect retained evidence before another attempt
     end
     Note over Pipeline,Files: No overwritten runs or automatic retries. Primary eligibility remains false.
+    opt Post hoc prediction from the approved 70-trial export
+        User->>Analysis: Select observed_report and an unused output directory
+        Files->>Analysis: Published request batches, run table and input hashes
+        Analysis->>Analysis: Reconcile all 350000 slots and define observable targets
+        Analysis->>Analysis: Nested block Ridge and Lasso against global and condition means
+        Analysis->>Analysis: Chronological validation and nine-block sensitivity
+        Analysis->>Files: Every prediction, errors, readable figures and separate manifest
+        Analysis-->>User: Measured prediction results with censoring limits
+    end
 ~~~
 
 ## Checks and project scope
