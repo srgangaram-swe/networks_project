@@ -69,3 +69,12 @@ sequenceDiagram
         Pipeline-->>User: Inspect retained evidence before another attempt
     end
     Note over Pipeline,Files: No overwritten runs or automatic retries. Primary eligibility remains false.
+    opt Post hoc prediction from the approved 70-trial export
+        User->>Analysis: Select observed_report and an unused output directory
+        Files->>Analysis: Published request batches, run table and input hashes
+        Analysis->>Analysis: Reconcile all 350000 slots and define observable targets
+        Analysis->>Analysis: Nested block Ridge and Lasso against global and condition means
+        Analysis->>Analysis: Chronological validation and nine-block sensitivity
+        Analysis->>Files: Every prediction, errors, readable figures and separate manifest
+        Analysis-->>User: Measured prediction results with censoring limits
+    end
