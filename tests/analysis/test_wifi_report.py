@@ -173,8 +173,11 @@ class WifiAnalysisTests(unittest.TestCase):
         censored.loc[censored.flows > 0, "p99_censored"] = True
         censored.loc[censored.flows > 0, "timeout_rate"] = np.nan
         with patch.object(report, "load_runs", return_value=censored):
-            result = report.analyze_wifi([], [], self.root / "missing", plots=False)
+            result = report.analyze_wifi([], [], self.root / "missing")
         self.assertIn("unavailable", (self.root / "missing/insights.txt").read_text())
+        missing_plot = (self.root / "missing/plots/load_response.svg").read_text()
+        self.assertIn("Paired p99 estimates unavailable", missing_plot)
+        self.assertIn("Missing or censored response tails", missing_plot)
 
     def test_reanalysis_cli_rejects_other_topology_and_path_escape(self):
         atomic_json(self.root / "plan.json", {"kind": "simulation", "seed": 561})

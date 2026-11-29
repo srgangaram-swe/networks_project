@@ -31,6 +31,16 @@ def load_plot(frame, effects, output, report):
         )
     axes[0].axhline(0, color="#818A96", linewidth=1)
     axes[0].set(xlabel="Requested background rate (Mb/s)", ylabel="Mean added p99 RTT (ms)")
+    if effects.mean_added_p99_ms.isna().all():
+        axes[0].set_axis_off()
+        axes[0].text(
+            0.5,
+            0.5,
+            "Paired p99 estimates unavailable\nMissing or censored response tails",
+            ha="center",
+            transform=axes[0].transAxes,
+            fontsize=11,
+        )
     axes[1].set(xlabel="Requested background rate (Mb/s)", ylabel="Delivered goodput (Mb/s)")
     handles = [
         Line2D([], [], marker=marker, color=color, linestyle="", label=f"{flow} TCP flow(s)")
@@ -149,10 +159,11 @@ def regression_plot(predictions, model, output, report, *, coefficients=False):
         axis.set_title(name.title())
         if model["status"] != "exploratory_fit":
             axis.set_axis_off()
+            reason = model["status"].removeprefix("unavailable_").replace("_", " ")
             axis.text(
                 0.5,
                 0.5,
-                "Fit unavailable\n" + model["status"].replace("_", " "),
+                "Fit unavailable\n" + reason,
                 ha="center",
                 transform=axis.transAxes,
                 fontsize=10,
@@ -182,7 +193,7 @@ def regression_plot(predictions, model, output, report, *, coefficients=False):
             axis.set(xlabel="Observed added p99 (ms)", ylabel="Held-out prediction (ms)")
     footer(
         key,
-        f"{model['blocks']} independent blocks; at least six required.\n"
+        f"{model['blocks']} recorded blocks; at least six required.\n"
         "Features: requested background rate and flow count. Router policy is not a feature.\n"
         "Coefficients describe full-data fits. Tuning and scaling use training blocks only.",
     )
