@@ -28,7 +28,7 @@ PREDICTION_COLUMNS = [
 ]
 
 
-def _search(name, groups):
+def _search(name, groups, include_policy=True):
     design = ColumnTransformer(
         [
             (
@@ -44,6 +44,8 @@ def _search(name, groups):
             ("numeric", "passthrough", ["requested_mbps", "flows"]),
         ]
     )
+    if not include_policy:
+        design = ColumnTransformer([("numeric", "passthrough", ["requested_mbps", "flows"])])
     estimator = (
         Ridge(solver="svd")
         if name == "ridge"
@@ -60,12 +62,12 @@ def _search(name, groups):
     )
 
 
-def regress_runs(matched: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def regress_runs(matched: pd.DataFrame, *, include_policy=True) -> tuple[pd.DataFrame, dict]:
     rows = matched.sort_values("run_id").copy()
     blocks = rows.block.nunique()
     base = {
         "target": "added_p99_ms",
-        "features": FEATURES,
+        "features": FEATURES if include_policy else ["requested_mbps", "flows"],
         "minimum_blocks": 6,
         "blocks": int(blocks),
         "purpose": "exploratory_design_interpolation",
@@ -88,7 +90,7 @@ def regress_runs(matched: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     with threadpool_limits(limits=1), warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
         for name in ("ridge", "lasso"):
-            results, metadata = _fit_model(name, rows)
+            results, metadata = _fit_model(name, rows, include_policy=include_policy)
             predictions.extend(results)
             models[name] = metadata
     return pd.DataFrame(predictions, columns=PREDICTION_COLUMNS), {
@@ -98,18 +100,19 @@ def regress_runs(matched: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     }
 
 
-def _fit_model(name, rows):
+def _fit_model(name, rows, *, include_policy=True):
     features, target, groups = rows[FEATURES], rows.added_p99_ms.to_numpy(), rows.block.to_numpy()
     prediction, baseline = np.zeros(len(rows)), np.zeros(len(rows))
     records = []
     folds = GroupKFold(n_splits=min(5, rows.block.nunique()))
     partitions = []
     for fold, (train, test) in enumerate(folds.split(features, target, groups)):
-        search = _search(name, len(set(groups[train])))
+        search = _search(name, len(set(groups[train])), include_policy)
         search.fit(features.iloc[train], target[train], groups=groups[train])
         prediction[test] = search.predict(features.iloc[test])
         baseline[test] = target[train].mean()
-        train_blocks, test_blocks = sorted(set(groups[train])), sorted(set(groups[test]))
+        train_blocks = sorted(set(groups[train].tolist()))
+        test_blocks = sorted(set(groups[test].tolist()))
         partitions.append({"train_blocks": train_blocks, "test_blocks": test_blocks})
         for index in test:
             records.append(
@@ -125,7 +128,7 @@ def _fit_model(name, rows):
                     "selected_alpha": float(search.best_params_["model__alpha"]),
                 }
             )
-    final = _search(name, rows.block.nunique())
+    final = _search(name, rows.block.nunique(), include_policy)
     final.fit(features, target, groups=groups)
     names = final.best_estimator_.named_steps["design"].get_feature_names_out()
     coefficients = final.best_estimator_.named_steps["model"].coef_

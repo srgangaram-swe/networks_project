@@ -9,6 +9,15 @@ proves it is isolated. Record ownership before changing state. Cleanup must
 remove only resources created by the current run and tolerate interruption.
 Never flush host-wide firewall or routing tables.
 
+Native Wi-Fi collection is a separate read-only network adapter. It may use the
+existing Wi-Fi management interface for explicitly authorized local traffic,
+but it never changes that interface, the router, routes or firewall rules.
+Both endpoint addresses must be usable private addresses on the same subnet.
+SSH keeps strict host-key checks and noninteractive authentication. The helpers
+run as the checkout owner, allow only the reviewed workload commands and hold
+owned leases while children run. Cleanup waits for those children and refuses
+another attempt's lease. The guide explains recovery after a lost connection.
+
 Traffic must remain between authorized endpoints. Cap rate, runtime, child
 process count, and output size. Do not use public targets or replay personal,
 campus, employer, or production traffic. A borrowed machine needs its owner's

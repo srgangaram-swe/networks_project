@@ -5,6 +5,27 @@ recorded run, and carries successful collection through checked export, analysis
 plots, and insights. It creates the pinned Python environment if .venv is missing.
 Run it from the repository checkout. Python 3.12 or newer is required.
 
+## Two MacBooks on home Wi-Fi
+
+Follow [the complete text instructions](wifi-setup.txt) to prepare both Macs,
+set up SSH and save the private profile. Native --topology wifi collection
+needs no Linux machine or Ethernet adapter. From the client checkout:
+
+    sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --preflight
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --rpc-diagnostics --shadow-forecast --authorized-local-network \
+      --output runs/wifi-pilot-01
+
+The 14-trial pilot has two randomized blocks. Add --diagnostic-matrix for ten
+blocks and 70 trials after inspecting the pilot. Each block includes an unloaded
+baseline and 10, 50 and 110 Mb/s requested background traffic with one and eight
+TCP flows. The router's queues and both Macs' network settings stay unchanged.
+The analysis compares loaded runs with their block's unloaded baseline and
+retains its own macos_wifi measurement kind. It does not pool these results
+with controlled queue treatments. See [the design decision](decisions/0005-native-wifi.md).
+
 ## Local software check on the Mac
 
     sh scripts/run_pipeline.sh --topology local --transport udp \

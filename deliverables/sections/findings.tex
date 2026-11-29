@@ -1,48 +1,121 @@
 \section{Findings}
-\subsection{Simulated analysis example}
-\simlabel{} The current example has six blocks, 48 trials and 240,000 scheduled
-slots. Its policy factors are assumptions built into the model. Table~\ref{tab:sim}
-shows the 110 Mb/s, one-flow condition. The results demonstrate the reporting
-path; they do not validate Linux queue behavior. We reran the full example on
-November 26 with four worker processes at clean source e0d8dc8. Its counts and
-policy estimates reproduce the retained simulation example.
+\subsection{Physical Wi-Fi measurements}
+The November 28 matrix used clean source c2247fa on both computers.
+It contains 70 completed trials. Each condition has ten trials, and every trial has
+5,000 measured slots. The totals reconcile to 341,749 on-time replies,
+7,848 deadline misses and 403 unsent slots. Deadline misses account
+for 2.245\% of sent requests; unsent slots account for
+0.115\% of the schedule. These have different denominators and
+different meanings.
 
-\begin{table}[htbp]\centering
-\caption{Simulated example. Six paired blocks per policy.}\label{tab:sim}
-\begin{tabular}{lrr}\toprule
-Policy & Added on-time p99 (ms) & FIFO goodput retained (\%)\\\midrule
-FIFO & 15.942 & 100.00\\
-FQ-CoDel & 4.769 & 98.75\\
-CAKE best-effort & 3.228 & 94.31\\
-CAKE bounded & 2.550 & 95.77\\\bottomrule
-\end{tabular}
+The client restarted during trial 66's warmup. We independently validated and
+preserved the first 65 completed bundles byte for byte, retained the interrupted
+attempt separately, and collected only the five missing trials with the same
+source and recorded conditions. Block 10 therefore crosses a restart. The main
+tables retain all 70 trials, and a separate sensitivity analysis uses only the
+63 trials in the nine uninterrupted blocks. Its paired tail and regression
+results remain unavailable for the same censoring reason. The interruption
+limits exchangeability within block 10 and prevents treating the whole session
+as one continuous observation window.
+
+\begin{table}[htbp]\centering\small
+\caption{Measured home Wi-Fi, ten runs per row. Goodput and on-time p99 are
+means of per-run values. Miss rate pools sent requests within the condition.
+The last column counts runs with more than 1\% deadline misses.}
+\label{tab:wifi}
+\begin{tabular}{lrrrrrr}\toprule
+Requested & TCP & Goodput & On-time & Misses & Unsent & Censored\\
+Mb/s & flows & Mb/s & p99 (ms) & (\%) & slots & runs / 10\\\midrule
+Unloaded & 0 & 0.00 & 153.76 & 3.78 & 65 & 9 \\
+10 & 1 & 9.91 & 305.72 & 4.11 & 41 & 10 \\
+10 & 8 & 10.07 & 191.84 & 4.31 & 13 & 10 \\
+50 & 1 & 49.94 & 76.34 & 0.92 & 48 & 3 \\
+50 & 8 & 50.31 & 104.18 & 0.99 & 55 & 5 \\
+110 & 1 & 110.00 & 58.55 & 0.69 & 156 & 0 \\
+110 & 8 & 110.05 & 82.89 & 0.90 & 25 & 3 \\
+\bottomrule\end{tabular}
 \end{table}
 
-The model includes 967 unsent slots and 108 timeout or late outcomes. Its
-K-means and Ward fits have silhouette 0.212; DBSCAN finds one dense group and
-labels 19 of the 24 loaded runs as noise. This disagreement is a useful warning
-against treating a two-dimensional cluster picture as proof of distinct network
-regimes. We keep every run. Ridge and Lasso have held-out-block MAE of 0.0358
-and 0.0426 ms, respectively, compared with 4.659 ms for the training-mean
-baseline. The small errors reflect a simple, deliberately structured toy
-generator. They are not evidence of prediction accuracy on real traffic.
+The on-time p99 values in Table~\ref{tab:wifi} describe the replies that arrived
+within one second. They exclude deadline misses. With 40 censored runs,
+the analyzer withholds all six complete paired added-p99 estimates and their
+intervals. A censored unloaded baseline also makes its loaded comparisons
+unavailable. We kept those observations rather than calculating a cleaner-looking
+answer from a selected subset. More blocks alone would not repair this missing
+tail information.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=\linewidth]{../analysis/plots/simulation/policy_comparisons.png}
-\caption{Simulated policy comparison from the recorded six-block example.
-Intervals describe variation in the toy model, not uncertainty about hardware.}
+\includegraphics[width=\linewidth]{../data/reference/mac-wifi-2026-11-28/analysis/plots/outcomes_and_tails.png}
+\caption{All 70 Wi-Fi trials in recorded order. The left panel retains every
+scheduled outcome; the right shows percentiles of on-time replies only.
+Randomized conditions and trial-level records are retained in the reference tables.}
+\label{fig:wifi}
 \end{figure}
 
-\subsection{Existing namespace measurements}
-The separate November 11 namespace pilot contains 16 completed trials and
-80,000 scheduled measurement slots. It retained 3,192 unsent slots (3.99\%),
-with no recorded timeout or late outcomes. Table~\ref{tab:pilot} reports the
-two-block means. The analysis withholds confidence intervals because there
-are too few blocks. The source is the retained e3ddaff export from hosted
-Linux workflow 43111991762, available in the repository's reference directory.
+The conditional delay did not rise monotonically with the requested load.
+With one background flow, mean on-time p99 was 305.72 ms at 10 Mb/s and
+58.55 ms at 110 Mb/s. The corresponding deadline-miss rates were 4.11\% and
+0.69\%. This pattern gives us a useful question for the next experiment, but
+it does not establish that adding traffic improves latency. Different missed
+responses and unmeasured power or radio behavior complicate that interpretation.
+
+Requested background traffic and receiver goodput answer separate questions.
+The achieved rates show that the computers exchanged real traffic, but a
+110 Mb/s target is not proof that the wireless link saturated. We did not measure
+channel airtime or router queues. Background activity, radio scheduling and
+endpoint scheduling remain possible contributors to the observed variation;
+the current records do not isolate their effects. The separately timed bulk
+window also limits claims about simultaneous goodput and foreground latency.
+
+\subsection{Exploratory models and failed attempts}
+K-means, Ward and DBSCAN describe run profiles separately within each of the
+six loaded conditions. Each fit has only ten observations. Table~\ref{tab:clusters}
+summarizes their internal geometry and agreement. These scores do not validate
+distinct network regimes, and DBSCAN noise labels never remove a trial.
+The retained PCA and t-SNE views display the same runs with fixed settings.
+
+\begin{table}[htbp]\centering\small
+\caption{Exploratory Wi-Fi clustering. Ward agreement is the adjusted Rand
+index against K-means. DBSCAN uses eps 1.5 and at least three samples.}
+\label{tab:clusters}
+\begin{tabular}{rrrrrr}\toprule
+Requested & Flows & K-means & Ward & DBSCAN & Noise\\
+Mb/s & & silhouette & agreement & clusters & runs / 10\\\midrule
+10 & 1 & 0.368 & 1.000 & 0 & 10 \\
+10 & 8 & 0.302 & 1.000 & 0 & 10 \\
+50 & 1 & 0.250 & 1.000 & 0 & 10 \\
+50 & 8 & 0.510 & 1.000 & 2 & 4 \\
+110 & 1 & 0.320 & 1.000 & 1 & 6 \\
+110 & 8 & 0.328 & 1.000 & 1 & 5 \\
+\bottomrule\end{tabular}
+\end{table}
+
+Ridge and Lasso remain unavailable on this Wi-Fi dataset because the paired
+added-p99 target is incomplete. We retain the missing-fit plots and the reason
+instead of substituting predictions from successful replies. The online shadow
+process completed with 0 reported producer-event drops. Its forecasts
+were advisory and changed no traffic or router settings. Execution of that path
+does not establish useful prediction accuracy.
+
+We also retained two unsuccessful starts. The first Wi-Fi pilot completed four
+trials before a forecast service failed during the fifth. Its raw timestamps
+showed 501 valid sends within one observed second, exposing a boundary assumption
+that allowed only the nominal 500. We corrected that defect, tested the 501 and
+502 boundaries and reran the matrix from a new directory. The original service
+stderr was unavailable, so we cannot identify that defect as a recovered
+original error message. A later launch stopped at preflight while the server
+was asleep and generated no trial traffic. Neither partial campaign is pooled
+with the 70 completed trials.
+
+\subsection{Earlier Linux namespace evidence}
+The November 11 namespace pilot used two blocks, 16 trials and 80,000 measured
+slots on one hosted Linux kernel. It retained 3,192 unsent slots (3.99\%) and
+no recorded timeout or late outcomes. Source e3ddaff and the original exported
+records remain in the repository. Two blocks are below our interval threshold.
 
 \begin{table}[htbp]\centering
-\caption{Observed namespace pilot, two paired blocks. No physical NucBox measurements.}\label{tab:pilot}
+\caption{Observed namespace pilot, two paired blocks. These queue treatments
+were not applied to the Wi-Fi router.}\label{tab:namespace}
 \begin{tabular}{lrr}\toprule
 Policy & Added on-time p99 (ms) & FIFO goodput retained (\%)\\\midrule
 FIFO & 18.977 & 100.00\\
@@ -52,59 +125,32 @@ CAKE bounded & 0.094 & 89.18\\\bottomrule
 \end{tabular}
 \end{table}
 
-Both CAKE variants miss the 90\% goodput target in this pilot despite the
-lower observed on-time p99. FQ-CoDel meets both point-estimate targets here,
-but the small sample, omitted sends and shared-host environment prevent a
-strong recommendation. We cannot infer that a missing request would have
-experienced the same latency as a request that was sent.
+Both CAKE variants missed the 90\% goodput target despite the lower observed
+on-time p99. FQ-CoDel met both point-estimate targets in this pilot. The small
+sample, omitted sends and shared-host environment prevent a physical deployment
+recommendation. The wireless data cannot fill that gap because it uses no
+controlled queue treatment.
 
-\subsection{Real Mac loopback and RPC measurements}
-On November 26, clean source e0d8dc8 completed four ten-second UDP foreground
-trials on 127.0.0.1: two unloaded and two with a 110 Mb/s requested TCP
-background transfer. Each trial also ran a separate ten-second RPC phase.
-The foreground phases scheduled 20,000 slots and recorded 19,947 on-time
-replies, 53 unsent slots (0.265\%) and no timeout or late outcomes.
-Loaded foreground-phase receiver goodput was about 109.995 Mb/s.
+\subsection{Loopback, RPC and simulation checks}
+The November 26 Mac loopback run at source e0d8dc8 retained 20,000 foreground
+slots across four trials: 19,947 on-time replies, 53 unsent slots and no timeout
+or late outcomes. The separate RPC phases completed all 20,000 calls without
+recorded retransmissions or capacity omissions. Successful-call p99 ranged
+from 0.736 to 1.093 ms and included local RPC processing. Maximum start lag
+reached 12.855 ms. Completion therefore does not imply perfect pacing, and
+loopback cannot establish a wireless or queue-policy effect.
 
-\begin{table}[htbp]\centering
-\caption{Real Mac loopback diagnostics. Each row has 5,000 foreground slots and
-5,000 separate RPC calls. No shaped bottleneck.}\label{tab:loopback}
-\begin{tabular}{lrrrr}\toprule
-Trial & Background target & Foreground p99 & Unsent & RPC p99\\
- & (Mb/s) & (ms) & slots & (ms)\\\midrule
-1 & 110 & 0.240 & 2 & 0.736\\
-2 & 0 & 0.296 & 6 & 0.916\\
-3 & 110 & 0.306 & 33 & 1.093\\
-4 & 0 & 0.269 & 12 & 0.941\\\bottomrule
-\end{tabular}
-\end{table}
+The four completed trials in the earlier November 28 Wi-Fi pilot also retained
+20,000 scheduled RPC calls in separate phases. Of these, 19,528 completed and
+472 were omitted because all workers were busy; the clients recorded 51
+retransmissions and no call timeouts. We retain this partial pilot separately
+from both the loopback check and the 70-trial foreground matrix. Its worker
+capacity omissions are a workload limit, not measured network packet loss.
 
-All 20,000 RPC calls completed without recorded retransmissions, capacity
-omissions or I/O failures. Successful-call p99 ranged from 0.736 to 1.093 ms.
-Those durations include local RPC processing and use a different measurement
-boundary from foreground RTT. The maximum RPC start delay ranged from
-9.058 to 12.855 ms across the four trials, so completion alone does not prove
-perfect pacing. The collector retains these delays alongside every call.
-
-The larger lesson is that scheduling omissions can occur even when traffic
-never leaves the computer. We cannot attribute the earlier namespace
-omissions entirely to a network queue. These two loopback blocks verify
-execution and accounting, but they provide no physical NIC comparison or
-queue-policy effect. The reviewed tables and figures are retained under
-\path{data/reference/mac-loopback-2026-11-26}.
-
-\subsection{What the physical run must establish}
-The NucBox/MacBook run must first establish the actual link path, base RTT,
-queue attachment, offered and achieved load, and generator behavior. We will
-replace the simulated comparison with the measured per-condition results,
-paired intervals and outcome counts while retaining the reference example
-separately. A treatment will count as feasible only if both stated targets
-are supported by valid evidence, with uncertainty reported.
-
-Exact foreground and bulk measurement-window alignment remains unresolved.
-The retained iperf3 receiver interval is checked against its byte totals but
-does not prove alignment with the foreground window. Router CPU is also
-unavailable in the mixed endpoint collector. Native Mac TCP behavior, USB
-adapter effects and the changed delay placement limit comparison with the
-Linux-only pilot. We will report these limitations and any failed runs rather
-than turn successful pipeline execution into a scientific success claim.
+The separately labeled simulation has six blocks, 48 trials and 240,000 slots.
+Its policy effects are assumptions in the generator. Added on-time p99 at the
+modeled 110 Mb/s condition ranges from 15.942 ms for FIFO to 2.550 ms for bounded
+CAKE. Grouped Ridge and Lasso have MAE 0.0358 and 0.0426 ms, compared with
+4.659 ms for the training-mean baseline. Those small errors reflect the toy
+model's structure. They demonstrate the analysis path and do not replace the
+unavailable regression result for measured Wi-Fi.

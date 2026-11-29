@@ -7,9 +7,12 @@ adapter and cable. Keep Wi-Fi for management on all three machines. The NucBox
 needs two dedicated Ethernet ports plus a separate management connection.
 Adapter compatibility and actual interface names still need equipment checks.
 
-If wired links are unavailable, run the namespace experiment on the NucBox.
-It collects real traffic on a virtual Linux testbed. Local mode produces toy
-simulation data and cannot substitute for hardware or namespace evidence.
+For two MacBooks using their existing home Wi-Fi, follow the
+[native Wi-Fi instructions](wifi-setup.txt) and select --topology wifi. That
+path needs no NucBox or wired links and measures contention with the router's
+existing settings. The wired setup below is for controlled Linux queue policies.
+Namespace mode also remains available on Linux. Local mode produces toy
+simulation data and cannot substitute for measured traffic.
 
 ## Prepare the computers once
 

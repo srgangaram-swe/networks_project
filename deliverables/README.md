@@ -1,107 +1,94 @@
 # Course deliverables
 
-The report and presentation are working drafts for CS 585. They contain a
-clearly labeled toy simulation, the earlier Linux namespace pilot and the
-November 26 real Mac loopback and RPC measurements. The
-NucBox and MacBook experiment has not yet been collected. A successful pipeline
-run does not by itself settle calibration, workload timing or the study's targets.
+The report and presentation include the November 28 measurements between two
+MacBooks over home Wi-Fi. They keep the earlier namespace, loopback and toy
+simulation results separate. The Wi-Fi run completed 70 trials and retained
+350,000 measured foreground slots. Deadline misses leave the complete paired
+p99 comparisons and Ridge/Lasso fits unavailable; the documents state that
+limit alongside the observed counts and goodput.
+
+The client restarted during trial 66 warmup. We validated and preserved the
+first 65 completed bundles byte for byte, kept the interrupted attempt, and
+collected only the five missing trials. Block 10 spans the restart. A separate
+sensitivity analysis uses the 63 trials in nine uninterrupted blocks and still
+withholds paired-tail estimates and regression because of censoring. Absolute
+monotonic timestamps from the two client boots must not be compared.
 
 - report.pdf is the compiled report. report.tex, sections and references.bib
-  are its sources. The figure is linked to the existing simulation gallery.
-- project-presentation-reviewed.pptx has 12 main slides and five hidden analysis slides.
-  Charts, tables and the topology diagram are editable. The appendix includes
-  K-means, t-SNE, Ward, DBSCAN, Ridge and Lasso views.
-  Slide 9 shows measured loopback foreground RTT and separate RPC call duration.
-  Eight native charts retain embedded editable workbooks. The original seven
-  workbooks are preserved. Chart workbooks store values to six decimal places; the reference CSV files
-  retain the original precision.
-- The presentation's build files are local and are not tracked.
+  are its sources. Its measured figure comes from the reviewed Wi-Fi reference.
+  The [reference audit](reference-checks.md) checks all eight publications,
+  their DOI destinations and the claims they support.
+- project-presentation-reviewed.pptx has 12 main slides and five hidden appendix
+  slides. Charts, the evidence table and the topology diagram are editable.
+  Slides 5 and 7 show measured Wi-Fi results. Slide 6 retains the separate Linux
+  namespace comparison, and slide 9 retains the separate loopback/RPC check.
+- Appendix slides 13 through 16 show the ten measured runs at 110 Mb/s with
+  eight flows, using K-means, t-SNE, Ward and DBSCAN. All six conditions appear
+  in the repository gallery. Slide 17 remains a labeled simulation example
+  because the measured Wi-Fi regression target is incomplete.
+- The eight native charts have embedded editable workbooks. The unchanged
+  namespace, loopback and simulation charts retain their original workbook
+  bytes. New Wi-Fi workbooks contain the reviewed values, with delay rounded to
+  0.001 ms and projection coordinates to six decimal places. Exact analysis
+  values remain in the reference CSV tables.
+- Presentation builders and rendering files remain local and are not tracked.
 
-## Before the physical run
+## Repeat collection
 
-Follow [the MacBook and NucBox guide](../docs/macos-testbed.md). Confirm wired
-adapters, the separate management connection, interface names and SSH access.
-Use the same tested commit on all three computers. The example profile contains
-placeholders; keep the completed profile under .local and out of Git.
-For a NucBox controller, start with configs/macos-remote-profile.example.json.
-Every role must have an SSH alias that resolves from both the controller and
-the client Mac. The trial clock remains on the client.
+Follow [the complete plaintext instructions](../docs/wifi-setup.txt). Both Macs
+need the same clean revision, a private profile and authenticated SSH. Keep them
+plugged in with their lids open. After preflight, the approximately 30-minute
+matrix command is:
 
-    sh scripts/run_pipeline.sh --topology macos --transport udp \
-      --profile .local/macos-profile.json --preflight
-    sh scripts/run_pipeline.sh --topology macos --transport udp \
-      --profile .local/macos-profile.json --authorized-isolated-host --rpc-diagnostics \
-      --output runs/macos-udp-pilot-01
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --transport udp \
+      --shadow-forecast --authorized-local-network --diagnostic-matrix \
+      --measurement-seconds 10 --output runs/wifi-next-01
 
-The second command collects, validates, exports, analyzes and plots the pilot.
-It retains source identity, failed-run evidence and request accounting. A
-16-trial pilot has two blocks, so Ridge/Lasso appropriately reports that there
-are too few independent blocks. The larger diagnostic matrix has ten blocks
-and can support grouped regression if its evidence is valid. Add
---diagnostic-matrix only after reviewing the pilot, its runtime and its limits.
-Keep UDP and TCP experiments separate.
+The pipeline retains raw records, validates each bundle, exports the data and
+runs the analysis automatically. Use a new output name each time. Add RPC in
+a separate pilot if time is limited. Keep UDP/TCP, durations and software
+revisions in separate campaigns. No Linux router is needed for Wi-Fi mode.
 
-For a real local socket check before connecting the hardware:
+The [Wi-Fi reference](../data/reference/mac-wifi-2026-11-28/README.md) includes
+reviewed exports, figures, exact source and hashes. Raw endpoint bundles stay
+local. Back up the complete run directory before moving or changing a checkout.
+The [wired MacBook guide](../docs/macos-testbed.md) still documents the optional
+Linux-router experiment; its queue-policy claims do not apply to Wi-Fi.
 
-    sh scripts/run_pipeline.sh --topology loopback --transport udp \
-      --rpc-diagnostics --output runs/loopback-rpc-01
+## Update after another experiment
 
-This collects four trials and automatically writes separate foreground and
-RPC tables and figures. Keep the complete output directory, including raw
-bundles, manifests and failed attempts. The November 26 reference is in
-[the loopback evidence directory](../data/reference/mac-loopback-2026-11-26/README.md).
+Read status.json, analysis/report.json and analysis/insights.txt. Reconcile the
+attempt ledger and outcome counts before changing the documents. Review every
+plot at full size. Preserve failures, unavailable estimates and older evidence.
 
-For the reproducible toy example, run:
-
-    sh scripts/run_pipeline.sh --topology local --workers 4 \
-      --output runs/local-example-01
-
-This produces 48 trials and 240,000 measured slots, three times the earlier
-16-trial pilot, using bounded multiprocessing. It does not exercise Ethernet.
-
-## Replace preliminary examples after collection
-
-Read status.json, analysis/report.json, analysis/diagnostic_summary.txt and
-analysis/insights.txt first. Investigate omissions, timeouts, achieved load,
-queue attachments and cleanup. Preserve unfavorable results and failed runs.
-Inspect every plot at full size before choosing figures for the report.
-
-| Content to update | Pipeline output | Location in deliverables |
+| Content | Pipeline source | Document location |
 |---|---|---|
-| Policy effects and block counts | analysis/policy_comparisons.csv | Report findings; presentation slides 5 and 6 |
-| Scheduled, unsent, timed-out and late requests | analysis/diagnostic_summary.txt and run summaries | Report findings; slide 7 |
-| Cluster labels and coordinates | analysis/run_clusters.csv and cluster_diagnostics.csv | Hidden slides 13 through 16 |
-| Loopback and RPC outcomes | analysis/runs.csv and rpc-analysis/rpc-summary.csv | Report loopback subsection; slide 9 |
-| Held-out predictions and errors | analysis/regression_predictions.csv and report.json | Hidden slide 17; report findings |
-| Environment, versions and source | plan.json, collection bundles and report.json | Report technical section and figure captions |
-| Costs and equipment | Actual receipts and recorded setup details | Report cost section |
+| Condition-level load effects and goodput | analysis/load_comparisons.csv and runs.csv | Report findings and slide 5 |
+| On-time, missed-deadline and unsent counts | analysis/runs.csv | Introduction, findings, conclusion and slide 7 |
+| Clusters and projections | analysis/run_clusters.csv and report.json | Report model table and slides 13 through 16 |
+| Model availability and held-out errors | analysis/report.json and regression_predictions.csv | Findings, slide 8 and the labeled appendix |
+| Source, design and versions | plan.json, retained bundles and report.json | Methods, captions and speaker notes |
+| Separate RPC outcomes | rpc-analysis/rpc-summary.csv | Companion-workload discussion |
 
-In PowerPoint, use Edit Data on each chart and paste the corresponding reviewed
-values. Preserve series/category order, units and noise labels. For tables,
-replace the numbers and the evidence label together. Do not relabel an existing
-simulation chart as measured. The simulation appendix can remain as a separate
-software example if clearly labeled.
-
-Update findings, introduction and conclusion together so their claims agree.
-Record the physical topology's different delay placement and native Mac TCP.
-Add actual equipment, tool versions, tested workload, costs and limitations.
-The report's eight scholarly citations point to published versions; verify
-any added references before submission.
+Use PowerPoint's Edit Data command to update the corresponding chart workbook.
+Preserve units and series order. Change the evidence label and notes together
+with the values. Never relabel a simulated chart as measured. Update the
+introduction and conclusion whenever the findings change. Verify any new
+references against their published versions.
 
 ## Compile and rehearse
 
-Install a TeX distribution with the IEEEtran bibliography style, Latin Modern,
-microtype, enumitem, booktabs, geometry, graphicx, xcolor, parskip, hyperref and
-tabularx. Then run from the repository root:
+With a TeX distribution and the packages listed in report.tex installed, run:
 
     sh scripts/build_report.sh
 
-Auxiliary files stay in .local/report-build. The script rejects missing
-citations and overfull content. CI recompiles the same source on Linux.
-Review the resulting PDF visually after changing prose, numbers or figures.
+Auxiliary files stay in .local/report-build. The script rejects unresolved
+citations and overfull content, and CI compiles the same source. Inspect the
+resulting PDF after changing text, numbers or figures.
 
-The suggested speaking plan totals ten minutes. Notes carry timing and source
-details. Each person should rehearse their section and adjust the handoffs:
+The suggested speaking plan totals ten minutes, leaving room under the
+twelve-minute cap. Speaker notes include sources and timing.
 
 | Speaker | Main slides | Suggested time |
 |---|---|---|
@@ -110,8 +97,9 @@ details. Each person should rehearse their section and adjust the handoffs:
 | Jonathan Lloyd | 7 through 9 | 2 minutes 30 seconds |
 | Alejandro Magana Guillen | 10 through 12 | 2 minutes 30 seconds |
 
-Jonathan's title and employer remain pending confirmation. Confirm everyone's
-program of study for the report. Submit the presentation by December 1 at
-10:59am and be ready to present December 1 or December 3. The final report is
-due December 8 at 11:59pm. Check the instructor's complete submission checklist
-and review the final documents with the team before submitting.
+Jonathan's employer is Sandia National Laboratories; his title remains pending
+confirmation. Confirm everyone's
+program of study and review the final documents with the team. Slides are due
+December 1 at 10:59am, with presentations December 1 or 3. The final report is
+due December 8 at 11:59pm. Rehearsal and the instructor's complete submission
+checklist remain team responsibilities.

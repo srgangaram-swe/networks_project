@@ -20,10 +20,11 @@ class ServiceTests(unittest.TestCase):
 
     def test_already_failed_service_is_reported_at_shutdown(self):
         service = Service((sys.executable,), b"READY")
-        service.result.set_result(CommandResult(4, b"", b""))
+        service.result.set_result(CommandResult(4, b"", b"cohort limit exceeded\n" + b"x" * 2000))
         with patch.object(service.thread, "join"):
-            with self.assertRaisesRegex(CommandError, "unsuccessfully"):
+            with self.assertRaisesRegex(CommandError, "status 4: cohort limit exceeded") as error:
                 service.close()
+            self.assertLess(len(str(error.exception)), 1200)
         with self.assertRaisesRegex(CommandError, "unexpectedly"):
             service.check_running()
 

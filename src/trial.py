@@ -51,10 +51,10 @@ class TrialConfig:
         elif type(self.flows) is not int or type(self.aggregate_bps) is not int:
             raise ValueError("unloaded trials require integer zero flows and demand")
         self.foreground_plan()
-        if self.mode not in {"loopback", "namespace", "physical", "macos"}:
-            raise ValueError("mode must be loopback, namespace, physical, or macos")
-        if self.mode == "loopback" and self.policy != "none":
-            raise ValueError("loopback measurements have no queue policy")
+        if self.mode not in {"loopback", "namespace", "physical", "macos", "wifi"}:
+            raise ValueError("mode must be loopback, namespace, physical, macos, or wifi")
+        if self.mode in {"loopback", "wifi"} and self.policy != "none":
+            raise ValueError("loopback and Wi-Fi measurements have no configured queue policy")
         if self.mode != "loopback" and self.foreground_port != 42000:
             raise ValueError("the namespace classification contract requires foreground port 42000")
         for port in (self.foreground_port, self.bulk_port):
@@ -158,7 +158,9 @@ def _collect_workloads(
 ) -> None:
     with ExitStack() as services, ThreadPoolExecutor(max_workers=2) as pool:
         responder = _start_services(services, config, backend)
-        start = time.monotonic_ns() + (3_000_000_000 if config.mode == "macos" else 250_000_000)
+        start = time.monotonic_ns() + (
+            3_000_000_000 if config.mode in {"macos", "wifi"} else 250_000_000
+        )
         measurement = start + config.warmup_seconds * 1_000_000_000
         drain = measurement + config.measurement_seconds * 1_000_000_000
         end = drain + 2_000_000_000
@@ -216,7 +218,7 @@ def _submit_bulk(pool, config: TrialConfig, backend: Backend, deadline: int, can
             backend.client_address,
             backend.server_address,
             config.bulk_port,
-            linux=isolated and config.mode != "macos",
+            linux=isolated and config.mode not in {"macos", "wifi"},
             allow_isolated=isolated,
         ),
     )
@@ -261,7 +263,7 @@ def run_trial(
     primary_error = None
     try:
         bundle.transition("preflight")
-        if config.flows and config.mode != "macos":
+        if config.flows and config.mode not in {"macos", "wifi"}:
             run_command(("iperf3", "--version"), limit=16384)
         bundle.transition("setup")
         backend.setup()
@@ -278,8 +280,12 @@ def run_trial(
         bundle.manifest["validity"]["reasons"].append("hardware_calibration_pending")
         if config.flows:
             bundle.manifest["validity"]["reasons"].append("bulk_window_alignment_pending")
-        if config.mode == "loopback":
-            bundle.manifest["validity"]["reasons"].append("loopback_diagnostic")
+        reason = {
+            "loopback": "loopback_diagnostic",
+            "wifi": "uncontrolled_home_wifi_no_queue_treatment",
+        }.get(config.mode)
+        if reason:
+            bundle.manifest["validity"]["reasons"].append(reason)
         bundle.transition("teardown")
         backend.close()
         bundle.transition("completed")
