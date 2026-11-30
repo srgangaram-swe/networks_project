@@ -1,0 +1,9 @@
+requested_mbps,metric,direction,paired_blocks,total_blocks,mean_difference,lower_95,upper_95
+0,completion_percent,tcp_minus_udp_rpc,10,10,3.4440000000000013,2.505950000000003,4.7681000000000004
+0,capacity_percent,tcp_minus_udp_rpc,10,10,-3.444,-4.80205,-2.50395
+0,successful_p99_ms,tcp_minus_udp_rpc,10,10,-96.6357002,-138.59589258999998,-60.184979095
+0,bulk_goodput_mbps,tcp_minus_udp_rpc,10,10,0.0,0.0,0.0
+110,completion_percent,tcp_minus_udp_rpc,10,10,-1.4,-2.7002,-0.49999999999999994
+110,capacity_percent,tcp_minus_udp_rpc,10,10,1.4,0.4698499999999999,2.6785999999999968
+110,successful_p99_ms,tcp_minus_udp_rpc,10,10,56.1149042,17.784419619999994,114.9298642375
+110,bulk_goodput_mbps,tcp_minus_udp_rpc,10,10,-0.02171430646666437,-0.08369491211178218,0.031294625465667775

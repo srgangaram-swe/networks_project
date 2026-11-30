@@ -166,3 +166,7 @@ reason remains available through the [campaign commands](namespace-pilot.md).
 See [TCP measurements](tcp-measurements.md) for framing, ACK definitions,
 counter scope, future-window predictions and their limits. Shadow forecasts
 are advisory. They never change the fixed policy, pacing or offered load.
+
+## Matched call transports
+
+The separate --protocol-comparison path supports Wi-Fi and loopback. It runs both TCP and UDP RPC calls in each block, retains the original UDP behavior, and performs paired analysis after all phases validate. An explicit --resume-comparison copies a validated completed prefix into a new output and records the continuation. See [the comparison guide](tcp-rpc-comparison.md).

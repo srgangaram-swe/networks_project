@@ -253,3 +253,36 @@ Label the topology and collection revision. Keep the existing simulated,
 loopback and namespace results clearly distinguished. The Wi-Fi experiment
 answers how latency changes under background demand on this network; it cannot
 establish which Linux queue policy works best.
+
+
+10. SEPARATE TCP VERSUS UDP RPC COMPARISON
+
+Experiment C reuses the same two Macs and private profile. Both hosts need the
+same clean tested revision. Keep their lids open and use a new output name.
+
+    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
+      --profile .local/wifi-profile.json --protocol-comparison \
+      --comparison-blocks 10 --measurement-seconds 10 \
+      --authorized-local-network --output runs/tcp-rpc-next
+
+This runs 40 phases in ten blocks, with both transports at unloaded and
+110 Mb/s background settings. It retains 200,000 scheduled calls, including
+counts of slots omitted when all workers are busy. TCP uses a fresh connection
+per call. UDP RPC retains Chris's retries. Analysis runs after collection.
+
+If this comparison stops, inspect its status and failed bundle. Complete the
+recorded cleanup in section 8 first, after verifying the prior processes have
+stopped. Then repeat the comparison command with both of these changes:
+
+    --resume-comparison runs/tcp-rpc-next
+    --output runs/tcp-rpc-next-continued
+
+This explicit continuation applies only to --protocol-comparison. It checks
+the same schedule, copies completed phases byte for byte and collects only
+unfinished phases. It preserves the original failed directory. It does not
+resume the ordinary 70-trial Wi-Fi matrix. Document any interruption and
+source revision change before interpreting the comparison.
+
+Read docs/tcp-rpc-comparison.md for exact metrics and output files. The report,
+slides and script use Experiment A for the earlier 70-trial study and
+Experiment C for this matched call comparison.

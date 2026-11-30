@@ -1,0 +1,401 @@
+Presentation script and rehearsal guide
+Protecting tail latency under contention
+CS 585, University of New Mexico
+
+Use project-presentation-revised.pptx. Slides 1 through 15 are the talk.
+Slides 16 through 25 are hidden supporting material for questions. The old
+slide PDF has different numbering and should not be used with this script.
+
+Aim for 11 minutes 30 seconds, including handoffs. The limit is 12 minutes,
+followed by 3 minutes of questions. These are rehearsal targets, not a timed
+recording. Read the SAY paragraphs aloud while practicing. Their quotation
+marks identify our own spoken lines, not quotations from published sources.
+MEMORIZE gives a short reminder, not an extra sentence to repeat afterward.
+The presenter assignments describe speaking roles, not sole authorship.
+
+Saif: slides 1 through 4, about 2 minutes 45 seconds.
+Christopher: slides 5 through 8, about 3 minutes.
+Jonathan: slides 9 through 11, about 2 minutes 35 seconds.
+Alejandro: slides 12 through 15, about 2 minutes 50 seconds.
+All four: up to 3 minutes of questions.
+
+Before presenting, check that the ten supporting slides are hidden. Practice
+with one person controlling the deck and a timer that includes handoffs.
+
+Slide 01: Protecting tail latency under contention
+Presenter: Saif. Budget: 25 seconds.
+
+SAY:
+"Hi, I'm Saif Ryan Gangaram. Our team is Jonathan Lloyd, Christopher Ong,
+Alejandro Magana Guillen, and me. We're all Ph.D. students in Computer Science
+at UNM. We studied small network requests under contention. I'll introduce
+our experiments, then we'll cover missing replies, prediction, and a matched
+comparison of TCP calls with Chris's UDP RPC implementation."
+
+MEMORIZE: "We read latency alongside completion."
+
+Slide 02: Our question changed with the available equipment
+Presenter: Saif. Budget: 40 seconds.
+
+SAY:
+"Our proposal asked whether queue management could protect small requests
+without sacrificing bulk throughput. We planned to compare FIFO, FQ-CoDel
+and two CAKE configurations. Our targets were at least 50 percent less added
+p99 delay and at least 90 percent of FIFO goodput.
+
+We could run a Linux pilot, but our available physical setup was two MacBooks
+and a home Wi-Fi router. We left the router unchanged. That gave us a narrower
+physical question: how do delay and completion vary with background demand?"
+
+MEMORIZE: "The physical experiment answers a narrower question."
+
+Slide 03: Experiments and the questions they answer
+Presenter: Saif. Budget: 50 seconds.
+
+SAY:
+"These labels tell you which evidence each slide uses. Experiment A is the
+70-trial Wi-Fi study, including our prediction analysis. B is the earlier
+Linux queue-policy pilot. C compares matched TCP and UDP RPC calls on the
+Wi-Fi path. Each has its own design and conclusion.
+
+D checks real sockets on one Mac. E is simulated data that checks our analysis
+software. F is the earlier, partial Wi-Fi RPC pilot. We keep those checks
+separate from the main results. In particular, a simulated result never
+becomes evidence about the physical router."
+
+MEMORIZE: "A measures Wi-Fi, B tests policies, C compares call transports."
+
+Slide 04: Two Macs, ten randomized blocks
+Presenter: Saif. Budget: 50 seconds.
+
+SAY:
+"In Experiment A, this Mac scheduled requests and kept the records. The other
+Mac replied and sent background TCP traffic through the same home router.
+We scheduled 500 requests per second, each 512 bytes, with a one-second
+application deadline. Each measured window lasted ten seconds.
+
+Every block had an unloaded baseline and six combinations of requested rate
+and flow count. We randomized their order. Ten blocks gave us 70 trials and
+350,000 scheduled slots. Requested rate is a pacing target, not a measured
+fraction of Wi-Fi capacity. Chris will explain what happened to those slots."
+
+MEMORIZE: "Ten repetitions of each setting, with every slot accounted for."
+
+Slide 05: Deadline misses and unsent work need separate scales
+Presenter: Christopher. Budget: 45 seconds.
+
+SAY:
+"These two plots show different outcomes in Experiment A. On the left, the
+client sent a request but did not receive a valid reply within one second.
+On the right, the client never sent the scheduled request. We use separate
+scales because the omission rates are much smaller.
+
+Across the study, 7,848 requests missed the deadline and 403 slots were never
+sent. These are application outcomes. They don't tell us exactly how many
+packets the network dropped, or whether the endpoint or radio caused a delay."
+
+MEMORIZE: "A deadline miss and an unsent request are different outcomes."
+
+Slide 06: A response percentile can hide unfinished work
+Presenter: Christopher. Budget: 50 seconds.
+
+SAY:
+"This is still Experiment A. The bars summarize p99 among replies that met
+the deadline. They leave unfinished requests out of the latency calculation.
+Forty of our 70 trials had more than one percent deadline misses. Those
+successful replies cannot tell us where the full response tail ends.
+
+Some higher-demand settings have lower conditional p99. We cannot conclude
+that adding traffic improved the network. The missing outcomes and changing
+conditions matter. This is the main measurement lesson: a reassuring latency
+number needs a completion rate beside it."
+
+MEMORIZE: "A good percentile among successful replies can hide unfinished work."
+
+Slide 07: The four queue policies in Experiment B
+Presenter: Christopher. Budget: 40 seconds.
+
+SAY:
+"Now we're switching to Experiment B, the Linux pilot. FIFO puts traffic in
+one queue and serves it in arrival order. FQ-CoDel separates flows and reacts
+to persistent queue delay.
+
+CAKE combines shaping, flow isolation and queue management. Our best-effort
+configuration puts all traffic in one service class. The bounded configuration
+uses three classes. Our filter gives identified small replies priority up to
+five megabits per second, then excess traffic falls back to best effort.
+None of these policies was installed on the home Wi-Fi router."
+
+MEMORIZE: "The policies differ in flow isolation, queue control and classification."
+
+Slide 08: The Linux pilot shows why throughput still matters
+Presenter: Christopher. Budget: 45 seconds.
+
+SAY:
+"Experiment B has only two paired blocks. FQ-CoDel and both CAKE variants
+showed lower added on-time p99 than FIFO. But the two CAKE configurations
+retained about 89 percent of FIFO goodput, below our 90 percent target.
+
+FQ-CoDel met both point-estimate targets in this pilot. Two blocks on a shared
+Linux host are too little evidence for a physical deployment recommendation.
+We also retained the unsent work. Jonathan will return to Experiment A and
+show what we could predict from all 70 measured trials."
+
+MEMORIZE: "The latency result has to satisfy the throughput goal too."
+
+Slide 09: What can we predict when some replies are missing?
+Presenter: Jonathan. Budget: 50 seconds.
+
+SAY:
+"Experiment A still supports prediction if we define an observable target.
+We used on-time p99, deadline-miss rate, and a deadline-capped p99. For the
+capped metric, a missed deadline contributes a cost of one thousand
+milliseconds. That doesn't invent its eventual arrival time.
+
+Our only predictors are requested rate and flow count. We hold out an entire
+block, and choose the Ridge or Lasso penalty using only the training blocks.
+We don't use the test trial's measured delay or throughput as a predictor.
+Every trial contributes, including the ones with missing replies."
+
+MEMORIZE: "Predict what we observe, and keep the test block out of training."
+
+Slide 10: The same-condition average beats Ridge and Lasso
+Presenter: Jonathan. Budget: 50 seconds.
+
+SAY:
+"These are held-out errors from Experiment A. Smaller is better. Ridge and
+Lasso improve on one global training mean, so the experiment settings contain
+useful information. But the mean from other trials at the same setting does
+better than either linear model.
+
+For on-time p99, that condition mean has about 48 milliseconds of error,
+compared with about 59 for Ridge and Lasso. We get the same ordering for the
+capped tail and deadline misses. A more complicated model did not earn its
+place just by being a machine-learning model."
+
+MEMORIZE: "The repeated-condition average is the strongest baseline here."
+
+Slide 11: Load and flow count miss the slowest trials
+Presenter: Jonathan. Budget: 55 seconds.
+
+SAY:
+"Each panel contains 70 held-out predictions from Experiment A. A point near
+the diagonal is accurate. The models miss several of the slowest trials,
+which is plausible because rate and flow count don't describe radio activity
+or endpoint scheduling.
+
+Training on the first five blocks and testing on the last five still favors
+the condition mean. This is evidence about our session, not proof of performance
+on another day. We also explored clustering, but the supporting plots don't
+identify a physical cause. Alejandro will show the separate transport comparison."
+
+MEMORIZE: "Two settings cannot explain every changing condition on Wi-Fi."
+
+Slide 12: Matched TCP and UDP RPC calls
+Presenter: Alejandro. Budget: 45 seconds.
+
+SAY:
+"Experiment C uses the same messages, payload, offered call rate and worker
+limit for both transports. Every block compares both without background load
+and with one background flow requesting 110 megabits per second. We alternate
+which transport runs first across blocks.
+
+TCP opens a connection for each call, and the timer includes that setup.
+Chris's UDP RPC keeps its existing retries. TCP uses its normal kernel flow
+and congestion control. Our 32-worker limit is an application limit, not a
+new congestion-control algorithm. This is a comparison of these application paths."
+
+MEMORIZE: "Match the application, and state the remaining transport differences."
+
+Slide 13: TCP and UDP RPC: the ordering changes with load
+Presenter: Alejandro. Budget: 65 seconds.
+
+SAY:
+"The ordering changes with load in Experiment C. Without background traffic,
+TCP completed about 98.8 percent of scheduled calls, versus 95.4 percent for
+UDP RPC. TCP also had lower mean successful-call p99: about 64 versus 161
+milliseconds.
+
+With background traffic, UDP RPC completed about 98.3 percent, versus 96.9
+percent for TCP, and had lower mean p99: about 71 versus 127 milliseconds.
+Every admitted call completed. The unfinished scheduled work consists of
+worker-capacity omissions.
+
+The paired differences keep the same direction after excluding the interrupted
+block. This doesn't identify one transport as universally better. Connection
+setup, retries, the admission limit and this network session are all part of
+what we measured."
+
+MEMORIZE: "Successful-call latency needs the scheduled-call completion rate beside it."
+
+Slide 14: Completion and throughput change the latency story
+Presenter: Alejandro. Budget: 45 seconds.
+
+SAY:
+"Across these experiments, we learned to ask what a latency number leaves
+out. In A, missing replies limited the tail claim, and a condition average
+beat our linear models. In B, a latency improvement still missed a throughput
+target. In C, admission limits and connection setup belong in the comparison.
+
+Our next checks are longer windows, another day of measurement, and persistent
+TCP connections. We'd also like synchronized traffic windows and endpoint or
+radio measurements. What would you measure next to separate Wi-Fi scheduling
+from delay inside the client?"
+
+MEMORIZE: "Completion, throughput and the workload design change the interpretation."
+
+Slide 15: Resources and disclosure
+Presenter: Alejandro. Budget: 15 seconds.
+
+SAY:
+"These are our main published sources and software resources. The figures
+use our retained measurements or explicitly labeled simulation. We used
+ChatGPT to help with implementation, analysis, writing and presentation
+preparation, and checked the results against the records and sources."
+
+MEMORIZE: "The references and data support the claims we have shown."
+
+QUESTIONS WE MAY GET
+
+Q: Why did UDP RPC look slower without background traffic?
+A: We observed that pattern, but did not measure the endpoint or radio state
+needed to explain it. We should repeat the experiment on another day and
+record those states before assigning a cause. Lower conditional delay under
+load does not by itself show that adding traffic improves the network.
+
+
+Q: Does TCP beat UDP RPC?
+A: Our answer is limited to Experiment C's connection-per-call workload and
+this Wi-Fi session. Read the completion and latency results together. A
+persistent TCP session, another deadline or another offered rate could change
+the comparison. We did not isolate the effect of congestion control alone.
+
+Q: Are RPC and UDP competing transport protocols?
+A: RPC is our application protocol. Chris's implementation carries its CALL,
+RESULT and ACK messages over UDP. We added TCP carriage of the same messages
+for this comparison. We call it TCP versus UDP RPC to keep that distinction clear.
+
+Q: Did you add flow control to Chris's algorithm?
+A: No. We retained his retry behavior. The shared scheduler admits at most
+32 concurrent calls. That bounds application work but does not adapt to
+network congestion. TCP's kernel stack supplies its normal flow control and
+congestion control.
+
+Q: Why does TCP open a new connection for every call?
+A: The existing UDP connector creates one socket per call. We matched that
+lifecycle and included TCP setup in the timer. This is a first application
+comparison. Connection reuse is a separate experiment we would run next.
+
+Q: Is the two-second deadline exactly equivalent for both transports?
+A: It is the same maximum, but UDP RPC can finish its three-retry budget
+sooner. TCP waits for its result within the total ceiling. We record that
+remaining difference and don't attribute every outcome to transport alone.
+
+Q: Where are the 70 trials in the TCP comparison?
+A: They belong to Experiment A, the earlier UDP request study. Experiment C
+adds 40 separate call phases in ten blocks. We do not pool them or treat the
+older RPC pilot as one of the new TCP baselines.
+
+Q: What is the experimental unit?
+A: One phase records a workload under one setting. For uncertainty in C,
+we resample paired differences across ten blocks, not individual calls. A
+large request count does not turn one network session into many independent
+networks.
+
+Q: Did you test all of this with real packets?
+A: A and C used both physical Macs over Wi-Fi. D used real sockets on one
+Mac. B used Linux namespaces on one hosted kernel. E is explicitly simulated.
+F is the earlier physical RPC pilot. Each slide identifies its evidence.
+
+Q: What happens to calls that never start?
+A: If all 32 workers are busy, the scheduler records a capacity omission.
+That slot stays in the completion denominator. It has no call latency and
+is not counted as network packet loss.
+
+Q: Are the retransmission counts comparable?
+A: UDP RPC records application retries. The TCP adapter does not retry at
+the application layer, but the kernel may retransmit segments. We did not
+capture those TCP segment counts, so zero application retries does not mean
+zero wire retransmissions.
+
+Q: Can machine learning recover the missing tail?
+A: These models cannot recover an unobserved response time. We can predict
+observable quantities, such as the miss rate or a deadline-capped cost, and
+validate those predictions on held-out blocks. Calling that a complete-tail
+prediction would overstate the evidence.
+
+Q: Why not train on individual requests?
+A: Requests within a trial share conditions and are correlated. Splitting
+them randomly would make the evaluation look stronger than it is. We use
+whole blocks for model evaluation and report the small number of repeats.
+
+Q: Why use Ridge and Lasso?
+A: They give us simple regularized linear baselines. Ridge shrinks coefficients;
+Lasso can set some to zero. They are easy to compare with a global mean and
+the average for the same condition. Here the condition average wins.
+
+Q: What does DBSCAN noise mean?
+A: It means a point has too few nearby points under the chosen density
+settings. It does not prove a bad measurement. We retained every run.
+
+Q: Is t-SNE another clustering algorithm?
+A: Here it is a visualization. We plot the saved K-means labels in its
+coordinates. Distances or separate-looking groups in that view do not
+establish a physical network state.
+
+Q: What is Ward clustering, and how does it relate to Lance-Williams?
+A: Ward merges the pair that adds the least within-cluster squared variation.
+Lance-Williams is a general recurrence for updating hierarchical linkage
+distances, including Ward. Adding the recurrence would not create a new
+independent source of evidence about this network.
+
+Q: Why did the original campaign restart?
+A: The client computer restarted during trial 66 warmup. We preserved the
+65 completed trials and collected only the missing five. Block 10 spans the
+restart. A separate analysis excludes that block and retains the main
+limitations. We cannot identify the restart's root cause from these records.
+
+Q: What do you mean by goodput?
+A: Useful application bytes delivered per unit time. In B, the retention
+column compares bulk goodput with FIFO. In C, the reverse bulk measurement
+provides context, but its window is separately timed from the call window.
+
+Q: Does the Linux pilot identify the best home-router policy?
+A: No. It gives preliminary observations under a controlled virtual setup.
+The physical Wi-Fi router was unchanged. We need a controlled physical
+policy experiment before making that deployment recommendation.
+
+Q: Where can we inspect the data?
+A: The repository has the experiment registry, reviewed tables, retained
+request exports and analysis manifests. Experiment C has all 40 phase
+summaries and a compressed call table. The complete raw bundles remain in
+the local collection directory and its separate backup archive.
+
+Q: What was the hardest part?
+A: Keeping the available hardware, experiment claims and retained evidence
+consistent. We adapted to two native Macs, integrated the RPC workload,
+handled an interrupted collection and kept failed or omitted work visible.
+The experiment labels make those boundaries easier to follow.
+
+Q: What help do you want from the class?
+A: We'd like suggestions for the next observation that would distinguish
+radio scheduling from endpoint delay, and whether persistent TCP connections
+or repeating the study on another day would be the more useful next step.
+
+SUPPORTING SLIDES
+
+16: Experiment A, t-SNE and DBSCAN views of ten runs at one setting.
+17: Experiment A, restart recovery and the nine-block sensitivity check.
+18: Experiment A, every observed on-time p99 by recorded block.
+19: Experiment A, exact outcome accounting across all scheduled slots.
+20: Experiment A, clustering diagnostics for all six loaded conditions.
+21: Experiments D and F, the separate earlier RPC checks.
+22: Experiment A, K-means and Ward projections of the same ten runs.
+23: Experiment E, simulated Ridge and Lasso validation only.
+24: Experiment A, held-out, chronological and restart-sensitivity errors.
+25: Experiment A, all 70 deadline-capped p99 values.
+
+When an answer needs a supporting slide, name its experiment before reading
+its numbers. If the evidence cannot resolve a question, say what additional
+measurement would help. Keep answers short enough for another teammate to
+add one relevant detail within the three-minute discussion.

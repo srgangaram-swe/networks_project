@@ -53,3 +53,15 @@ For example, after fixing a stopped collection:
     sh scripts/run_pipeline.sh --topology wifi --profile .local/wifi-profile.json --protocol-comparison --comparison-blocks 10 --measurement-seconds 10 --authorized-local-network --resume-comparison runs/tcp-rpc-wifi --output runs/tcp-rpc-wifi-continued
 
 A rejected bulk report is saved before validation so its original interval and end totals remain available for diagnosis. No inconsistent report is accepted or rewritten.
+
+## Rebuild the analysis
+
+After a complete collection, rerun validation and analysis into a new directory:
+
+    .venv/bin/python - <<'PY'
+    from pathlib import Path
+    from analysis.call_comparison import analyze_comparison
+    analyze_comparison(Path('runs/tcp-rpc-next'), Path('runs/tcp-rpc-next/analysis-rebuilt'))
+    PY
+
+If a stopped connection retains an endpoint lease, follow the recorded cleanup in section 8 of docs/wifi-setup.txt before continuing. Confirm the previous workload has exited; never delete lease files to force a new attempt.

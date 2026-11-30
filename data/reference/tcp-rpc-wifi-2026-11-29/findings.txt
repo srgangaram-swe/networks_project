@@ -1,0 +1,8 @@
+TCP and UDP RPC comparison: 40 phases in 10 blocks.
+Each condition contains both protocols. Completion uses all scheduled calls.
+Latency percentiles describe successful admitted calls only.
+TCP opens a connection per call; handshake time is included.
+UDP RPC retains its existing retries and may exhaust them before the maximum deadline.
+Application retry counts are not TCP segment retransmission counts.
+The background and call windows are separately timed.
+Differences are TCP minus UDP RPC. See paired-comparisons.csv for units and intervals.
