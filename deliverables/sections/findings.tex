@@ -1,5 +1,5 @@
 \section{Findings}
-\subsection{Physical Wi-Fi measurements}
+\subsection{Experiment A: physical Wi-Fi measurements}
 The November 28 matrix used clean source c2247fa on both computers.
 It contains 70 completed trials. Each condition has ten trials, and every trial has
 5,000 measured slots. The totals reconcile to 341,749 on-time replies,
@@ -143,7 +143,9 @@ its visual separation into independent validation.
 \clearpage
 \input{sections/measured-prediction}
 \clearpage
-\subsection{Earlier Linux namespace evidence}
+\input{sections/call-comparison}
+\clearpage
+\subsection{Experiment B: earlier Linux namespace evidence}
 The November 11 namespace pilot used two blocks, 16 trials and 80,000 measured
 slots on one hosted Linux kernel. It retained 3,192 unsent slots (3.99\%) and
 no recorded timeout or late outcomes. Source e3ddaff and the original exported
@@ -167,7 +169,7 @@ sample, omitted sends and shared-host environment prevent a physical deployment
 recommendation. The wireless data cannot fill that gap because it uses no
 controlled queue treatment.
 
-\subsection{Loopback, RPC and simulation checks}
+\subsection{Experiments D and F: loopback and earlier RPC checks}
 The November 26 Mac loopback run at source e0d8dc8 retained 20,000 foreground
 slots across four trials: 19,947 on-time replies, 53 unsent slots and no timeout
 or late outcomes. The separate RPC phases completed all 20,000 calls without
@@ -184,7 +186,7 @@ from both the loopback check and the 70-trial foreground matrix. Its worker
 capacity omissions are a workload limit, not measured network packet loss.
 
 \clearpage
-\subsection{Regression on the simulated validation data}
+\subsection{Experiment E: regression on simulated validation data}
 The separately labeled simulation has six blocks, 48 trials and 240,000 slots.
 Its policy effects are assumptions in the generator. Added on-time p99 at the
 modeled 110 Mb/s condition ranges from 15.942 ms for FIFO to 2.550 ms for bounded

@@ -1,34 +1,27 @@
 \section{Introduction and motivation}
-We set out to test whether Linux queue management could keep small
-request-response traffic responsive while bulk TCP used the same bottleneck.
-Our proposal compared FIFO, FQ-CoDel, CAKE best-effort and CAKE with bounded
-classification. Its targets were at least a 50\% reduction in added foreground
-p99 relative to FIFO and at least 90\% of FIFO's bulk goodput.
+We studied whether small network requests can keep predictable response times
+while sharing a path with bulk traffic. Our proposal compared FIFO, FQ-CoDel
+and two CAKE configurations, with targets of at least 50\% less added p99
+latency and at least 90\% of FIFO goodput. The available physical setup was
+two MacBooks and a home Wi-Fi router. We left that router unchanged and kept
+our earlier Linux policy pilot separate.
 
-The available equipment changed the experiment. We could not establish the
-dedicated Linux router and Ethernet setup, so we measured two MacBooks through
-the existing home Wi-Fi router. This revised study asks how requested background
-demand and flow count relate to response delay and deadline completion on that
-network. Router settings stayed unchanged. The earlier Linux namespace pilot
-remains our separate evidence about the four queue policies.
+Experiment A completed 70 Wi-Fi trials in ten randomized blocks, retaining
+350,000 scheduled foreground slots: 341,749 on-time replies, 7,848 deadline
+misses and 403 unsent slots. Forty trials had more than 1\% deadline misses,
+so successful replies could not identify their complete response tails.
+A post hoc prediction study still uses all 70 trials with observable targets.
+Ridge and Lasso improve on a global training mean, but neither beats the mean
+from other trials at the same setting.
 
-On November 28 we completed 70 Wi-Fi trials in ten randomized blocks and retained
-350,000 measured foreground slots. Of these, 341,749 returned on time,
-7,848 missed the one-second deadline, and 403 were not sent.
-Those failures change how we can interpret the latency results: 40 runs
-had more than 1\% of sent requests miss the deadline, and the complete paired
-p99 comparisons were unavailable under our analysis rule.
+Experiment C adds 40 matched TCP and UDP RPC phases with 200,000 scheduled
+calls. TCP had higher completion and lower mean successful-call p99 when
+unloaded; UDP RPC had those advantages with background traffic. This result
+concerns our connection-per-call workload and session, including the existing
+UDP retries and application worker limit. It does not establish a universal
+transport ranking.
 
-A separate post hoc study uses all 70 trials to predict observable latency
-and deadline outcomes. Ridge and Lasso improve on an overall-mean baseline,
-but neither outperforms the mean for the same experiment condition. This result
-helps define what our measurements can support: repeated settings carry
-predictive information, while the unobserved tail still limits the claim.
-
-We therefore report a working collection and analysis path, with direct
-physical Wi-Fi observations and visible limits on the conclusion. The study
-does not establish a best Linux policy for the home router. Its clearest lesson
-is that response percentiles, deadline failures and delivered throughput must
-be read together. The namespace pilot reinforces this point: both CAKE
-configurations reduced the observed latency tail but missed the proposed
-goodput-retention target.
+Across these experiments, completion and throughput change the interpretation
+of latency. Both CAKE variants in the small Linux pilot reduced observed delay
+but missed the goodput target. The physical Wi-Fi data supports a measurement
+study, while the original controlled physical policy question remains open.

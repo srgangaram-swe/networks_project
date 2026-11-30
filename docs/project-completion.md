@@ -1,6 +1,6 @@
 # Project completion checklist
 
-Repository review: November 28, 2026. The two-Mac Wi-Fi matrix completed
+Repository review: November 29, 2026. The two-Mac Wi-Fi matrix completed
 70 trials in ten blocks. The report and presentation now include that measured
 evidence. The NucBox and dedicated Ethernet setup remain unverified, so the
 original physical Linux policy comparison is still open.
@@ -116,3 +116,7 @@ evidence ancestry. A failed feasibility target is still a reportable result.
 
 All diagnostic manifests and analysis reports remain ineligible for primary
 collection. No issue is complete merely because its code has been pushed.
+
+## Matched call comparison
+
+Experiment C adds 40 accepted physical Wi-Fi phases and 200,000 scheduled calls. It compares TCP carriage with Chris's existing UDP RPC workload at two background settings. The first ten phases were retained unchanged after an iperf3 consistency failure; explicit continuation collected unfinished phases. The failed traffic attempt and a subsequent setup stop remain local, with the interruption disclosed. The revised report and 15-slide talk use the same Experiment A through F labels. The original controlled physical Linux-policy question remains open.

@@ -46,3 +46,10 @@ The new prediction study fits at most 70 run summaries with two predictors.
 Its three validation designs require 1,560 small linear fits, including inner
 validation and refitting. Request-level quantiles require more storage than
 these models; all 350,000 scheduled observations remain available for checking.
+
+Experiment C adds 400 seconds of measured call windows across 40 phases.
+The configured server lifetime is 18 seconds per phase, including time to
+finish and retain counters. Preflight, SSH startup, validation and cleanup
+add wall time. This uses the same existing equipment. The effort range above
+is an estimate of the earlier semester work, not an audited total updated
+from the duration of this final integration session.

@@ -1,0 +1,894 @@
+{
+  "analysis_software": {
+    "files": {
+      "call_comparison.py": "bae1453f9eeba4cb3588c94d8a5a550dcd8cd87368dfd92d5f0ad9c048204959",
+      "call_comparison_plots.py": "1fa71996e465c814e217ad9812a158ff5a8a2aaa7b510c5d48bae761ee24f685"
+    },
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "seaborn": "0.13.2"
+    },
+    "python": "3.12.13"
+  },
+  "continuation": {
+    "receipt_sha256": "194ab4ed2f7c3f2b807059abc72a3318a2ced182844f8c924e4909a3603fe4be",
+    "retained_phases": 10
+  },
+  "differences": [
+    "TCP connection setup is timed and TCP_NODELAY is enabled",
+    "UDP RPC retains 250 ms retries and at most three retransmissions",
+    "UDP RPC may exhaust its retry budget before the two-second ceiling",
+    "TCP uses kernel flow and congestion control with no application retries",
+    "Bulk receiver and call windows are not exactly synchronized"
+  ],
+  "inputs": [
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk-raw.json": "3fbf9a9f3a2b4e14cc7686fa3822a1543a4de98f80eb29bbf949e5a56b9da8ff",
+        "rpc-bulk.json": "6bc74df23ae66526fae4919d2aee91c79abbc72e4371b7d7d96b3f927427d1c6",
+        "rpc-server.json": "b40ec3b5356b843116dad78cb09fb6f1e6b56c9ffa889cb5c29538c81252eb8c",
+        "rpc.json": "8514c5f6337e3673a4c61d1810353fadff178528dd991c3f18a464e528b913db"
+      },
+      "directory": "trial-001",
+      "manifest_sha256": "fb6df2f642cd71b4b63c9cf938f9c55b8d27a1cae468681a2afe04a13fad47c8"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk-raw.json": "47a71dd302a79f90d5efde6a10c6e54164d59afd9df8d1639d2baf5565211990",
+        "rpc-bulk.json": "337c8d640418714f023dad0cecf14afcb1968fb5c6f689ebdc4245be4ddcfc4b",
+        "rpc-server.json": "f6d1077fc500027f9cae1673647a324648dd4c04e97435447c84717ec74bf2cc",
+        "rpc.json": "c2702a8f7141bc5ba2b04d2e82a87fd83de18656acb106289b6e009ce92043a5"
+      },
+      "directory": "trial-002",
+      "manifest_sha256": "4d49860d425e6b015252d77d442283c18d1952fe7cf0d899121b0b8aa976b42e"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "21ca089bd2f8bf905bf25d17911a8f2738ee92d9b9cc12878003a150b0834483",
+        "rpc.json": "ba6f2f8f3e27ae6a57e1985035e09b5e04cbe6a208d982b7fc09a4f06a9f4b62"
+      },
+      "directory": "trial-003",
+      "manifest_sha256": "f864382dcfab43089c35a814361269ef16572fc00d318b95c343f5ec46ef7f4c"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "a4ecdf95262209034358836b16714fde13adde7e6c1da66ca71022052fbbf922",
+        "rpc.json": "78b21a1b34213737af9ead4ec32d58b1262340eded961658b0ca0a517185267a"
+      },
+      "directory": "trial-004",
+      "manifest_sha256": "80269a1845e89f30d10869de0b94d40612b2a14e679105b812655dd8f1977b9f"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk-raw.json": "60605c000568d283026a7b02b16e0d304762feaa970a32117a81641a986458eb",
+        "rpc-bulk.json": "1f370f9478eb63c627661a3f3c18c39bcc7e7b4d860bfc94b2dfbeb4cde7e212",
+        "rpc-server.json": "a1033c43eb3c989fd704ead5125aec6d15045cc6d386a971c5ee81cc3a18a604",
+        "rpc.json": "1658448ab7d1029c1c3433fea1ec993d5b9de0087012aa0dc2183c95475dbe82"
+      },
+      "directory": "trial-005",
+      "manifest_sha256": "df816f00234ba6ac9261566d1a894cde343dafdf45f96b85269dba16c7ca32fc"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk-raw.json": "dc7ff3d7a12770b2e81c299df567703afea8c3f28883c2c750c9b8dd607d0f2a",
+        "rpc-bulk.json": "81f280392547c296014c03f19ad0ee620cfc8ecff927f98d6965dbba6e0674f6",
+        "rpc-server.json": "6629f653da1f417ea47dfc68ec3026bceb5ebd2a0c91026dd2f1a093c747da20",
+        "rpc.json": "164a5e6e5239f06646bbf9b9dac04795c214e7ada2fb8fd0c0549c8039bc6436"
+      },
+      "directory": "trial-006",
+      "manifest_sha256": "e97210a412315a6f1f2787097a105fab379d5a4cf184cec393443691df8b0bc2"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "7929900b6c516a14821c9a6c49e6073288023ec68cb2d495b8e5f44955cf4e8b",
+        "rpc.json": "2ae7f024e6da3eb3d346b781364897e49bb22fa5bcdde28d8d7366e92381b92d"
+      },
+      "directory": "trial-007",
+      "manifest_sha256": "1b74182afc3e434f54a82307985838b2623a936834186d9d63c6bc64f951e0a1"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "6ec38a75f007dc39b9dc3ca45273d18cb72b1bce5dadb2cb434fc4f2ff6d01cc",
+        "rpc.json": "4a92dcbd54509dafeaf4c534a3f6d27399b7be1361727eddbe35bd7ccb3f5b11"
+      },
+      "directory": "trial-008",
+      "manifest_sha256": "cf019b8d2ead15249d79686be252b69a3faf615fbe2f195ecec04af35a684e9e"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "f06ba9c76d81ac84c3cc95b173aa11493dc7ffb6b3fb90b545a2b1e665acd4f9",
+        "rpc.json": "893967b6008850c15ec9f3f0828820aae186abb2a704605dcc6b76e2335f19c9"
+      },
+      "directory": "trial-009",
+      "manifest_sha256": "12855b65e27bb99774ce452fd421b7018082e95adbf5cf4e88787e694c9f1aab"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "queues-before.json": "a5b524beff5e0811079f6b975e684f7c2d429b0ae57d3b002a4d82fa2435d263",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "4e948693572ccbe6981456feefd705f1e7112b62c8409dd0dbda2c265b269340",
+        "rpc.json": "175604f4e70bc660e177a39d43dfbc808b2b38b74f371dbb8c8de69a8e788390"
+      },
+      "directory": "trial-010",
+      "manifest_sha256": "70d777bf9c05e24cdcf737551b996ab806c16214e59664017f3056c410ee96af"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "7abc7584023dac9ee2908b99dbf45e9a4c93b93cd89b2c46fba9bccd064114ff",
+        "rpc-bulk.json": "8620c072d9ef64448475686b16b6f635303ed306500816167374b8c0a282ad5e",
+        "rpc-server.json": "04292e184f8a7e2cded59e9cd5583413b511802a7db02c706b8453483e44af3e",
+        "rpc.json": "21b65e7061049d5537587513ee6c44eb6d3f37e64381a0401939bf3588588c56"
+      },
+      "directory": "trial-011",
+      "manifest_sha256": "f9d2d0d8cd26bfd4b635270c0e9b743fcaa42878e82e3dab304f050c143cc007"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "45098cdee519e3c60b9a124579a206cdb0a1a8fcf1c3211b18e3197910214301",
+        "rpc-bulk.json": "199656de964de70b9856ebd8d20254d6d82f5ba9f35c3cc443f228a72f2477e5",
+        "rpc-server.json": "adfef6182081119c4703ac2404531d29f939915bb976413c5f869da72f046ccb",
+        "rpc.json": "369d6857afdfa8ec00de86912f22b07e7b49c01a037a7109c492ab723b0aa4f8"
+      },
+      "directory": "trial-012",
+      "manifest_sha256": "715508e0eb66c47244426cd2eb858713282089562b367aa9796b33e63b419fdf"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "42ed001ac5bdee3627ded80568e376310dea5392530f08c6a67a6acd4233a265",
+        "rpc-bulk.json": "199656de964de70b9856ebd8d20254d6d82f5ba9f35c3cc443f228a72f2477e5",
+        "rpc-server.json": "e4025ad3f963a1be96ff87507a21c663adb25f05a3f72c20ec380c9e1318c491",
+        "rpc.json": "2106c9bfef29e866de9d5836dd98d01f472deb80d51f54a7b543963a8efef5fb"
+      },
+      "directory": "trial-013",
+      "manifest_sha256": "4a689c38f9c90071b6f43e29b5b93ec4ee39de6234d69a899bb86856799e2956"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "d8f3cb012bc451299c251830cd89f853e4dc3388c9a5fd2a6ce056e7e7643733",
+        "rpc-bulk.json": "4de086e8725aba44375d423bdf43472d2a8ab329791ee8f021c59af659d0e8ce",
+        "rpc-server.json": "37f9eba097697dfb299c1be3ed2e44fa65d08a77895a965f138c05e4556a60d9",
+        "rpc.json": "f4e6ae5adcff9b05b6ef6a58bad2e6f9f942e981d1ff0ebb9dfac6440ed92af4"
+      },
+      "directory": "trial-014",
+      "manifest_sha256": "b4592e5eb989cc6c74a8b9ecaa371d519356f7de78278c0de220a656be3589b7"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "b445b81f35909f575473d48fcbf3a72f2c0b3d3cc4da1931210e3349e4f1c08d",
+        "rpc.json": "bed727b21405a66a0de26b343ab829e626b67118ce70912901690966dc24c768"
+      },
+      "directory": "trial-015",
+      "manifest_sha256": "d6f8ce2415cf58546e51c432ff56feb64857a3f223e3a91b0739a2e956d9c6da"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "8c852a265118e6ffb44d5e9d9b4f6dffe5886fb416ea9516329283b27e0024c9",
+        "rpc.json": "3bca0a62dd0416b174645db5f4265a7aee1801e9db625fbbdec2940c38dfd12d"
+      },
+      "directory": "trial-016",
+      "manifest_sha256": "dcf2aac70c95120b6daffcda7dff5ef7678d41a8838fe36966d304a7bf7fb23d"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "2f71280a0d290c0e63fb57e109dcaff7b631c83aa1215595ed4716b405e7e8e7",
+        "rpc.json": "c9517aca6a5f5c0c8db54f00e9c1f082a60be6cd4c8831fcdf37c8252d0a28fd"
+      },
+      "directory": "trial-017",
+      "manifest_sha256": "6b59bf2ee412bb6cb43495c2de64783c2f7474aba17ac123f22c744bcbc41d2b"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "b0558e6040cc7727ef33c6ad5876c66e24dce53530a9cd578969e57ddbcba525",
+        "rpc.json": "8c7517dd1f7e5c851c02f6e986fb30aae2d4daca728d03d8a79d7ef3fdd8e0b6"
+      },
+      "directory": "trial-018",
+      "manifest_sha256": "de42a7829f15b930aa3c82c3c8ec08d5dcc66b85931fa16d04bed54481b266aa"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "a17e892ae77f14c8d2c74123ef5e4c3d81cbc5444ed768fe15dad9ac5ff46f3c",
+        "rpc-bulk.json": "d7683553061b078f4fc16f1eb96a6a59513041de8f18c0b1dea6e60434f246f2",
+        "rpc-server.json": "296bd898da1ccf73bd5db6713b257156639d037cd27b9e6e551199dcbd9eafe2",
+        "rpc.json": "a8617fcb0cc1a58345531c38091156317efbc2fa694587d8bad1d8bc94a4cadd"
+      },
+      "directory": "trial-019",
+      "manifest_sha256": "ead546177caa4a418db011d4e1e3ac142b240d6f27a51abae172d64cc2fdc872"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "eda33729247eca1f64606ac187103a5f10aaac6a0a9cb997d436ba787d029814",
+        "rpc-bulk.json": "bd3426acf1227673f792dcecda5629f79a72b26f72867a62697180f832886677",
+        "rpc-server.json": "1b4d9a97abc2ff04e831bf708278f39e6b17cd4a986eaeeca3fad6680f97cb51",
+        "rpc.json": "eccb221d1e939dbb3600d2cfb92f87d0cdd14dccdfeddd21d4e5ee4863971181"
+      },
+      "directory": "trial-020",
+      "manifest_sha256": "bc0e2f3afd94e6a3c9f9c018a6b7709014687104366edacf70b19c1bfb262eac"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "59d143f1ec970664dc0fd4e9490cd9445d8b1194121ad1b7f3758dcdc3101165",
+        "rpc-bulk.json": "639163046ca53f69d0d6fe1a3bdbc03a80a8c6573b90ce6e5b7dc3eeecfdb582",
+        "rpc-server.json": "bec82206d4ca1838a0791df3ed78e75f31d37908ddf3ebb506391b0149dd689d",
+        "rpc.json": "36ea601718eb176e837624a46fe57902affa79e340eb91caf04cfadf53b6789d"
+      },
+      "directory": "trial-021",
+      "manifest_sha256": "9b4ef5ba744b6f58b6f28e5fadd0ed4cfe3e5cb5dd6b004015e6d9e09aa6d6a1"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "873c127130ed73f178324f7a25b2b347d24e612e42d808ed53f4481c5b32182c",
+        "rpc-bulk.json": "6122a848469db1a0c23a404fb6d660e66a99e3df6ec42f56ae29013ece5cd3a6",
+        "rpc-server.json": "bdb93e846469c1d63b46491f653bc2738a6b985b24a36a4a9b15c3d65dda180a",
+        "rpc.json": "e33a12ec9301c3a88761429df2f48a8dbabc0786470980936a7851cf3dc46b64"
+      },
+      "directory": "trial-022",
+      "manifest_sha256": "a831583d2eaa45ddfce1c9b9a2a6f14571181ef9c004024f5d622b536a3adfb5"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "83675abac188d6029d101c56e340dc23ec2ea01189e0c273b1baf4f4fbd7c0a6",
+        "rpc.json": "4c6e52c7943b48e9f52252b2d4fe33b307332a5cfd2819555a63af70c143e3b0"
+      },
+      "directory": "trial-023",
+      "manifest_sha256": "5f2c8a0366c5a8fe46721082fc1174aa9130a8060d6d8f9998e41dd65a78e82c"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "472ebfb2c76a12b6d93532b632a50bd90bb3d8c06dde4fd5e26eb2b1ad795538",
+        "rpc.json": "7f0692515332d3f8e8ca5af2c5ded4929ab233a895b2878c15e27bd52509e8dd"
+      },
+      "directory": "trial-024",
+      "manifest_sha256": "3f57698513e3c342fb1544f37447401150f386bc1776602e3819ed214803aba9"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "e1136734f04f201a165b350d173163c7373b89227034f4b0c5be2ea445a4b512",
+        "rpc-bulk.json": "1822602d9f5fafb6b707a36db082f5d6d6d5bc5e88cee02db1352f3187dc2bc8",
+        "rpc-server.json": "824057e7795236a97e143491209f6744b41c30fcdcadcfc62f258d1ae2596d7e",
+        "rpc.json": "eac36753d5af6bc103194a8d10c847fc2e02a9244e72a5f7f384289406ca2070"
+      },
+      "directory": "trial-025",
+      "manifest_sha256": "13e09197ed5ba0cd1264b04e5de2136da4c586831ff05ccb5800a731c4e4f773"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "81d2eb04a2923edf20cbc72822c1ebabc2df94ebb5053e0415962d17ac995dd6",
+        "rpc-bulk.json": "98e3a07fdae1abd4b03fb4a135db2de5b00f192f19dee21d1e862ca1bee54acb",
+        "rpc-server.json": "3c60b6353e3b70176e4d974ffa7c77e48405670338fe9df5c7e42816e598db85",
+        "rpc.json": "5a813c8b1143f2e8f3ba12a17d59f57703c1e202245254f6082a014ba45d71db"
+      },
+      "directory": "trial-026",
+      "manifest_sha256": "f8623d22dfc1b522ccb966d914de3516bb5291b6c1b0458bb95bd481d203b06d"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "18a95802b98e083dae958a1709f414482505cfb65d3c525c66d60bef4297c692",
+        "rpc.json": "0e36752458895b72ad961606ebbe552efa25230d6784b9bc30bea11066c5bb0f"
+      },
+      "directory": "trial-027",
+      "manifest_sha256": "27971fba680d82bc0df04010d04882fc2cdf00ffc5ff46e5d3d5b35e72c7b688"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "322168b1e146d508e147a68a264e5dd82be2c6e74d988abdb211a5c6b79c25be",
+        "rpc.json": "462d7700121e847411b6f881268d3e860df2654670dc02f5800e745edcbcd54d"
+      },
+      "directory": "trial-028",
+      "manifest_sha256": "0ebecdcee9ebbeccde4e1ea1d6dc7e6d57024e678d30ce09ef878574fd1b9c90"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "11834e4c9a4c28386c2204932b5a4b6e3a7ed89b94b16c9ecf90bd00448cea1d",
+        "rpc-bulk.json": "1952f696669d509684044a940833edce9b270c59622e4cf8e880f9788b993222",
+        "rpc-server.json": "78ccbeb955d4bbad838fc5940a5d14e9fd581c894e6f6ac401e067e7b6d2186e",
+        "rpc.json": "f08312c45649b2e46bfb594942294c089bde5ad5f8180809de7dc6e2cb1dbb90"
+      },
+      "directory": "trial-029",
+      "manifest_sha256": "9e8d977125c79950f6777ffd60e6b686feab24c25709e334bf6589de44f6c6a2"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "b80958265c310e76128fd28a98c2eb3e7d44b0c6d6157e509a0b43b579a47e2c",
+        "rpc-bulk.json": "199656de964de70b9856ebd8d20254d6d82f5ba9f35c3cc443f228a72f2477e5",
+        "rpc-server.json": "4de10be0ca59b42f028b028dd5129723300b1c0f9b424cf9dc4a971cbedfd217",
+        "rpc.json": "e56fa111ffcf0eecf13533512be135f30f36e29f6719c4f49a1cef18cefd5e59"
+      },
+      "directory": "trial-030",
+      "manifest_sha256": "fc90a0bada60de8f97a4411afa1924d4b8b6df5f71caaf5edd068a9d04688008"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "7ffd5d0e4aa7d38f70fd814bfa69f8fea6ff670d663def86f6b211327d767019",
+        "rpc.json": "e3b118b4bdef7f92fffd4d30b0772dbd6048c14291d19ada5dbbab07cc23d233"
+      },
+      "directory": "trial-031",
+      "manifest_sha256": "27fcd6081378fe0b9ce3c4a0111dfa0ca6bfc64ced727df4fc98c4f37e089829"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "09c6abfab4b9161d86d12cf6aae6cab48afa2183f8751a3856e9ffd9494fb5c8",
+        "rpc.json": "27068a453dc7a2acd912c248a3d32bcec7ae629002e6cfa495a628addc033ba4"
+      },
+      "directory": "trial-032",
+      "manifest_sha256": "7d46d139aae65a4968f60fa3c38f9c29c6ae0c095f74f0f89ae57f875447a122"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "d08a800f1256bef8d6781970e8d5f428b90652f44fd4e8804c123eb53228b938",
+        "rpc.json": "01fd4b9ed0f2a08a7219891111ef7749d13e2f4a525cb96fb53c2936e6ee89ab"
+      },
+      "directory": "trial-033",
+      "manifest_sha256": "86ffe7e2d7621783461e6e50cc211bf242557c7facf85762def70ab96674c894"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "97ddf1f169944dd4413ac62f43024827d9bfe0ff7d4a38621217b232325ac129",
+        "rpc.json": "4e9ab9349da29aec9ca0a79064c1c3a1a5f1c3fe18591a1478a67f2bdfd27850"
+      },
+      "directory": "trial-034",
+      "manifest_sha256": "4159a6690daed38aaeb84d1bb2bd9e0a95807afa1176cd89baf2290cd66991b3"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "c14b33246b9b5d1cc1a818066be62b4e2b0f302d00c9ab3ca79d67cf10ca0690",
+        "rpc-bulk.json": "6c8229f406aaea3ba10d5cb18d11b4ea7a075d2fe8c1048cdd8435d1febf3a57",
+        "rpc-server.json": "4d0fa314b3673baa76afc76f008f3470e349f6493704aba25fee96c0cee55c82",
+        "rpc.json": "ccad660e4756f95c70949e3bfd43765235c1e4928ed3d070d5dc62a492d012e8"
+      },
+      "directory": "trial-035",
+      "manifest_sha256": "3777a4f089edbebf891b1c75d7b12f277c049c727e9ec414f6d083aed989f44d"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "de004fdb522d0ea9f75b606665ecd5230012ab0b13da744b065605bbacc6bad0",
+        "rpc-bulk.json": "2bbc2d45aff143777c8da8198e98c7b44564cb5fdef2eacaa583de5d0d02519d",
+        "rpc-server.json": "bc08a4fe98c28accad3cf511d4fe92c79587cd568bd3d52fdfd29a6a5118d314",
+        "rpc.json": "19058b507a94a62d27cf9799dce8c541d9877f1ebe7830aae80c98d5adac4d1c"
+      },
+      "directory": "trial-036",
+      "manifest_sha256": "955d73f9985c59236aa453dc40103e1650a61e7729627d554611ab3f273493e1"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "bc5361b689a652b92ad44705c1d68e42dbdcab886665c66d854eecef872e2121",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "58a603f4905adb782dfeaf6af39b0b68cccc4b26d40184925cba431fd0789947",
+        "rpc-bulk.json": "6ac9bc3f72fb7933691343c65fc22fc5638c0154b59f25272c393863d60f6d80",
+        "rpc-server.json": "226001400deb064ef5de99ed5580eb32619267080046144a1698841ba9932f41",
+        "rpc.json": "abce080b066c2db89cfcf3370718dedb36c28e25b50770cb9faa9b4eea406741"
+      },
+      "directory": "trial-037",
+      "manifest_sha256": "84a3f6cf9c7777f13916fcb84a29938098700e18203f9b50ed357fd45de76924"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "123f30bc7031bf0f60be286bcc5cb44add914929ba32ae50865e2b668fe4f699",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk-raw.json": "2e1559d32576e926ba2a90d75a11828b76b9c5e7f45f07fed75c5c0ba6f4821c",
+        "rpc-bulk.json": "78ac17657016fd6289df635d90dce81713ce105b7369cc7fdfebc3b3ea17ce35",
+        "rpc-server.json": "b3312af8adb68904a6fcfda572c2eb62bed8cb6b53517d3eb0912a72a61569b5",
+        "rpc.json": "e842d1edaa9714ce5505d71bd84713c1cfc87fecdb1cde44be55049f3dc1af42"
+      },
+      "directory": "trial-038",
+      "manifest_sha256": "b42638de5bc616d5a02ca33a66c9d4a81b8ad80849dda4896fdb9e212ba09e98"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "32fb9389f47dbda0433f8763ce56dbedcabf047c64d91db3ce694d6653c44f86",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "ff3375dd05b4c4aff4f97b8789504b3bb19b74c918a44fc929a79eed77ef8555",
+        "rpc.json": "e366b6e489352111c5f8b17b40dfe77098bc5b969cbd5c8d181f94bd8eb53e74"
+      },
+      "directory": "trial-039",
+      "manifest_sha256": "00b49770f6246ec9b11fa5a760142d5b691db62a70aaaf71ab8a1fb2c3f354e6"
+    },
+    {
+      "artifacts": {
+        "configuration.json": "b395ebbeeb4c1ad051e0696e030b79c8eb02e9c0192c0fe8386ca872bab2e63a",
+        "environment.json": "db53fabeacb98b7804155e43a8efc345c280e3d34efc59196dac38d5e0659844",
+        "queues-after.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "queues-before.json": "d946c7f9d83ec445442ff78e0d0b2d05a0a0944f0359e99630b084c08513eeac",
+        "rpc-bulk.json": "1dca6638b002cc28a1d5ce68137c28f0e99370ae9cca08f93ca468eab33d6574",
+        "rpc-server.json": "d21a6a11d510a5b05cd6b377e2cf6c6c346546ad8f44e7d8e671647ec19e5904",
+        "rpc.json": "34c0008f8d001c90a26cbc619636c10fde8c993630e6409beb87d45375288c75"
+      },
+      "directory": "trial-040",
+      "manifest_sha256": "8fb6a311efa19ca5dc864434206024372933603fe998d2b1b3ef598b3185f57b"
+    }
+  ],
+  "interpretation": "Exploratory application comparison within one session. Successful-call percentiles exclude failed and omitted calls. Paired bootstrap intervals are conditional on these blocks and unadjusted for multiple comparisons.",
+  "kind": "tcp_rpc_comparison",
+  "matching": {
+    "ack_bytes": 30,
+    "call_bytes": 512,
+    "payload_bytes": 482,
+    "requests_per_second": 500,
+    "result_bytes": 512,
+    "socket_lifecycle": "one_socket_per_call",
+    "total_timeout_ms": 2000,
+    "warmup_seconds": 0,
+    "workers": 32
+  },
+  "paired": [
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": 2.505950000000003,
+      "mean_difference": 3.4440000000000013,
+      "metric": "completion_percent",
+      "paired_blocks": 10,
+      "requested_mbps": 0,
+      "total_blocks": 10,
+      "upper_95": 4.7681000000000004
+    },
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": -4.80205,
+      "mean_difference": -3.444,
+      "metric": "capacity_percent",
+      "paired_blocks": 10,
+      "requested_mbps": 0,
+      "total_blocks": 10,
+      "upper_95": -2.50395
+    },
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": -138.59589258999998,
+      "mean_difference": -96.6357002,
+      "metric": "successful_p99_ms",
+      "paired_blocks": 10,
+      "requested_mbps": 0,
+      "total_blocks": 10,
+      "upper_95": -60.184979095
+    },
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": 0.0,
+      "mean_difference": 0.0,
+      "metric": "bulk_goodput_mbps",
+      "paired_blocks": 10,
+      "requested_mbps": 0,
+      "total_blocks": 10,
+      "upper_95": 0.0
+    },
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": -2.7002,
+      "mean_difference": -1.4,
+      "metric": "completion_percent",
+      "paired_blocks": 10,
+      "requested_mbps": 110,
+      "total_blocks": 10,
+      "upper_95": -0.49999999999999994
+    },
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": 0.4698499999999999,
+      "mean_difference": 1.4,
+      "metric": "capacity_percent",
+      "paired_blocks": 10,
+      "requested_mbps": 110,
+      "total_blocks": 10,
+      "upper_95": 2.6785999999999968
+    },
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": 17.784419619999994,
+      "mean_difference": 56.1149042,
+      "metric": "successful_p99_ms",
+      "paired_blocks": 10,
+      "requested_mbps": 110,
+      "total_blocks": 10,
+      "upper_95": 114.9298642375
+    },
+    {
+      "direction": "tcp_minus_udp_rpc",
+      "lower_95": -0.08369491211178218,
+      "mean_difference": -0.02171430646666437,
+      "metric": "bulk_goodput_mbps",
+      "paired_blocks": 10,
+      "requested_mbps": 110,
+      "total_blocks": 10,
+      "upper_95": 0.031294625465667775
+    }
+  ],
+  "phase_sources": [
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "08fbb6617b470043ad06c93a71e6e8b145ae4ef2",
+      "dirty": false,
+      "tree_sha256": "d027ec910ba9017ce05170aae4dd09c386e4f8d6545ee3c4cd15f5437345c1b7"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    },
+    {
+      "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+      "dirty": false,
+      "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+    }
+  ],
+  "phases": 40,
+  "plan_sha256": "53b9165de6558f683e334916aae4c0008fb23cda22d37b1bdaf6944c60a8773c",
+  "schema_version": 1,
+  "seed": 561,
+  "source": {
+    "commit": "00de18f8e0d2c4d7801606d325fac61edeebf283",
+    "dirty": false,
+    "tree_sha256": "4b7f1910abd4088f2277be371f2557c6b5626b44b3bf4f5d704c363caf30be2a"
+  },
+  "topology": "wifi",
+  "totals": {
+    "tcp": {
+      "admitted": 97889,
+      "application_retransmissions": 0,
+      "capacity_omissions": 2111,
+      "completed": 97889,
+      "io_error": 0,
+      "scheduled": 100000,
+      "timeout": 0
+    },
+    "udp": {
+      "admitted": 96867,
+      "application_retransmissions": 377,
+      "capacity_omissions": 3133,
+      "completed": 96867,
+      "io_error": 0,
+      "scheduled": 100000,
+      "timeout": 0
+    }
+  }
+}

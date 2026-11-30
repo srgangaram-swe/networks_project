@@ -97,3 +97,7 @@ on time and 53 were not sent; no timeout or late outcome occurred. All 20,000
 separate RPC calls completed without retries or worker-capacity omissions.
 RPC start lag still reached 12.855 ms. These are local execution checks, and
 they do not settle pacing accuracy or physical queue performance.
+
+## Separate matched transport comparison
+
+Experiment C uses --protocol-comparison instead of adding a companion phase. It compares the unchanged UDP RPC workload with the same messages carried over TCP. The scheduler, payload and worker count match. TCP setup is timed and UDP keeps its retry budget. The [comparison guide](tcp-rpc-comparison.md) gives the matrix, commands, continuation behavior and interpretation limits. Earlier RPC loopback and Wi-Fi pilot results remain Experiments D and F.

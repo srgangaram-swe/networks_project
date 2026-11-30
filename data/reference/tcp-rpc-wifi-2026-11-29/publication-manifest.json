@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "README.md": "ee5b21316bfac45202d4aa6f8351c0a31cbdbc4c76b37bb82c1f3b87126e0959",
+    "admitted-calls.csv.gz": "14e03721028b9940b264818e2f8a8834080cd7287988205b217296329e9b2760",
+    "analysis-manifest.json": "79fd281f12830ad850da305a97bab40f23bff1c065940de4db3a425bd55344a1",
+    "failed-attempts.csv": "0ed2495bdcf97ead1f3f079b5d30f580c45ab53ce61275a8083bfd61bbee28cc",
+    "findings.txt": "80ea4187d8a1f9d98ba74d34adf68fc627ada757f4d3220ee99a2dec94aafbb8",
+    "paired-comparisons.csv": "0359e00465226ac9bc1b7d7e0d5b57630bea5382e6e49a662dad776875c99844",
+    "protocol-comparison.pdf": "2840aff42651ce4b5416b68219293a0394eb0b06c92a183eae395e672aa72897",
+    "protocol-comparison.png": "0ab2553057c774f978990256af4f620f8926168f98ebf37a026674f9a42bf954",
+    "protocol-comparison.svg": "94543efeb3a0164e98f48a5af428c3d3062f950180b934a71f849a71484794ac",
+    "publication-notes.json": "336109136ec4f4151319c4739adcbbfe26f100b08e5714028eeec625a21b849c",
+    "report.json": "20c6e370b79ef5fad148b81819f74986344942f90631ceb4c81cb0542fa70e70",
+    "runs.csv": "f6a10d235f627b610d976cfef892568785cb61ad54ebbda3666dd76ef2aa8db6",
+    "without-interrupted-block.csv": "960b7dd002359b95fa8b10764fbaed1ebb1c743afb11ccee5bb0534b6f1e4aee"
+  }
+}
