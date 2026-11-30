@@ -25,7 +25,20 @@ def plan(
     shadow_forecast=False,
     rpc_diagnostics=False,
     measurement_seconds=None,
+    protocol_comparison=False,
+    comparison_blocks=10,
 ):
+    if protocol_comparison:
+        from src.call_comparison import comparison_plan
+
+        _comparison_options(diagnostic_matrix, shadow_forecast, rpc_diagnostics, transport)
+        return comparison_plan(
+            topology,
+            profile,
+            seed=seed,
+            seconds=_comparison_seconds(measurement_seconds),
+            blocks=comparison_blocks,
+        )
     if measurement_seconds is not None and topology != "wifi":
         raise ValueError("--measurement-seconds is supported only for native Wi-Fi")
     if topology == "loopback":
@@ -66,6 +79,15 @@ def plan(
     )
 
 
+def _comparison_options(matrix, shadow, rpc, transport):
+    if matrix or shadow or rpc or transport != "udp":
+        raise ValueError("comparison selects both call transports and cannot mix other diagnostics")
+
+
+def _comparison_seconds(seconds):
+    return 10 if seconds is None else seconds
+
+
 def _physical_plan(
     topology, profile, diagnostic_matrix, transport, shadow_forecast, rpc_diagnostics
 ):
@@ -101,7 +123,12 @@ def run(
     shadow_forecast=False,
     rpc_diagnostics=False,
     measurement_seconds=None,
+    protocol_comparison=False,
+    comparison_blocks=10,
+    resume_comparison=None,
 ):
+    if resume_comparison is not None and not protocol_comparison:
+        raise ValueError("resume requires --protocol-comparison")
     bounded_integer(workers, "workers", 1, 8)
     resolved = plan(
         topology,
@@ -113,6 +140,8 @@ def run(
         shadow_forecast=shadow_forecast,
         rpc_diagnostics=rpc_diagnostics,
         measurement_seconds=measurement_seconds,
+        protocol_comparison=protocol_comparison,
+        comparison_blocks=comparison_blocks,
     )
     if topology not in {"local", "loopback"} and not authorized:
         raise PermissionError(
@@ -139,6 +168,7 @@ def run(
             diagnostic_matrix,
             cancel,
             trace,
+            resume_comparison,
         )
         if cancel.is_set():
             raise InterruptedError("pipeline cancelled after its last completed stage")
@@ -162,7 +192,23 @@ def run(
     return status
 
 
-def _execute(output, topology, resolved, profile, workers, authorized, matrix, cancel, trace):
+def _execute(
+    output,
+    topology,
+    resolved,
+    profile,
+    workers,
+    authorized,
+    matrix,
+    cancel,
+    trace,
+    resume_comparison=None,
+):
+    if resolved.get("kind") == "tcp_rpc_comparison":
+        from src.call_comparison import collect_comparison
+
+        collect_comparison(output, resolved, profile, cancel, trace, previous=resume_comparison)
+        return
     if topology == "wifi":
         from src.wifi_campaign import collect_wifi
 

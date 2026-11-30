@@ -1,0 +1,24 @@
+\subsection{Experiment labels}
+We use the same labels in the report and presentation. These datasets answer
+different questions, so we do not pool their trials or compare their numerical
+latencies as though they came from one design. Experiments A and C used the
+same two-Mac Wi-Fi path on different dates. The other experiments check
+particular software paths or the original Linux policy question.
+
+\begin{table}[H]\centering\small
+\caption{Experiments retained in this report. A phase is one workload at one
+setting. Repeated phases do not represent independent networks.}\label{tab:experiments}
+\begin{tabularx}{\linewidth}{l p{2.25in} X}\toprule
+ID & Evidence & Main question\\\midrule
+A & 70 physical Wi-Fi trials & How do delay, completion and prediction change with demand?\\
+B & 16 Linux namespace trials & How do FIFO, FQ-CoDel and two CAKE policies compare?\\
+C & 40 matched Wi-Fi call phases & How do TCP calls compare with Chris's UDP RPC workload?\\
+D & Four Mac loopback trials & Do local sockets and RPC accounting work together?\\
+E & 48 simulated trials & Does the analysis recover the toy generator's effects?\\
+F & Four completed Wi-Fi pilot trials & Does the RPC companion run between the Macs?\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Experiment C also passed a separate eight-phase, one-second loopback smoke
+check before physical collection. That short software check is not part of
+Experiment C's Wi-Fi estimates or Experiment D's older dataset.
