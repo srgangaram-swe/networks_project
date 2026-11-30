@@ -28,6 +28,17 @@ def main():
     parser.add_argument("--transport", choices=("udp", "tcp"), default="udp")
     parser.add_argument("--shadow-forecast", action="store_true")
     parser.add_argument("--rpc-diagnostics", action="store_true")
+    parser.add_argument(
+        "--protocol-comparison",
+        action="store_true",
+        help="separate matched TCP versus UDP RPC call experiment",
+    )
+    parser.add_argument(
+        "--comparison-blocks",
+        type=int,
+        default=10,
+        help="comparison only: 2 to 10 blocks, four call phases per block",
+    )
     parser.add_argument("--output", type=Path)
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--workers", type=int, default=default_workers())
@@ -37,7 +48,7 @@ def main():
     parser.add_argument(
         "--measurement-seconds",
         type=int,
-        help="Wi-Fi only: 5 to 30 seconds per foreground trial; defaults to 10 pilot or 30 matrix",
+        help="Wi-Fi: 5 to 30 seconds; call comparison: 1 to 30 seconds, default 10",
     )
     parser.add_argument(
         "--authorized-isolated-host",
@@ -66,6 +77,8 @@ def main():
                 shadow_forecast=args.shadow_forecast,
                 rpc_diagnostics=args.rpc_diagnostics,
                 measurement_seconds=args.measurement_seconds,
+                protocol_comparison=args.protocol_comparison,
+                comparison_blocks=args.comparison_blocks,
             )
             if args.preflight:
                 if args.topology not in {"physical", "macos", "wifi"}:
@@ -94,6 +107,8 @@ def main():
                 shadow_forecast=args.shadow_forecast,
                 rpc_diagnostics=args.rpc_diagnostics,
                 measurement_seconds=args.measurement_seconds,
+                protocol_comparison=args.protocol_comparison,
+                comparison_blocks=args.comparison_blocks,
             )
         print(json.dumps(result, sort_keys=True, indent=2))
         return 0

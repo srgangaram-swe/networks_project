@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--peer", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=5300)
     parser.add_argument("--seconds", type=int, default=10)
+    parser.add_argument("--transport", choices=("udp", "tcp"), default="udp")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--allow-isolated", action="store_true")
     args = parser.parse_args()
@@ -41,8 +42,12 @@ def main():
 
 
 def _execute(args, stop):
+    transport = getattr(args, "transport", "udp")
     if args.action == "server":
-        return run_server(
+        from src.rpc_tcp_server import run_server as tcp_server
+
+        serve = tcp_server if transport == "tcp" else run_server
+        return serve(
             RpcServer(lambda payload: payload),
             (args.bind, args.port),
             args.peer,
@@ -59,6 +64,6 @@ def _execute(args, stop):
         measurement_seconds=args.seconds,
         allow_isolated=args.allow_isolated,
     )
-    result = run_rpc_workload(config, stop=stop)
+    result = run_rpc_workload(config, stop=stop, transport=transport)
     atomic_json(args.output, result)
     return {"status": result["status"], "admitted_calls": result["admitted_calls"]}

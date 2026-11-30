@@ -11,7 +11,7 @@ from src.processes import run_command
 from src.services import Service
 
 
-def collect_rpc(bundle, config, backend, cancel):
+def collect_rpc(bundle, config, backend, cancel, *, transport="udp"):
     """Run RPC after the foreground phase, with a fresh background transfer.
 
     RPC uses ephemeral client ports and port 5300. It remains best effort in
@@ -24,7 +24,15 @@ def collect_rpc(bundle, config, backend, cancel):
     seconds = min(config.measurement_seconds, 60)
     bulk_config = replace(config, measurement_seconds=seconds, warmup_seconds=0)
     isolated = config.mode != "loopback"
-    common = ("--port", "5300", *(("--allow-isolated",) if isolated else ()))
+    if transport not in {"udp", "tcp"}:
+        raise ValueError("RPC phase transport must be udp or tcp")
+    common = (
+        "--port",
+        "5300",
+        "--transport",
+        transport,
+        *(("--allow-isolated",) if isolated else ()),
+    )
     script = str(Path(__file__).resolve().parents[1] / "scripts/rpc.py")
     server_args = (
         sys.executable,

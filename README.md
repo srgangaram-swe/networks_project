@@ -422,6 +422,13 @@ sequenceDiagram
     participant Analysis as Export and analysis
     participant Files as Artifacts
     User->>Pipeline: Select topology, UDP or TCP, output, forecasts and optional RPC
+    opt Separate TCP versus UDP RPC comparison
+        Pipeline->>Campaign: Ten blocks, two loads and both call transports
+        Campaign->>Macs: Match payload, scheduler, workers and call accounting
+        Macs->>Files: Fresh socket per call, retries, outcomes and responder counters
+        Files->>Analysis: Validate all phases and pair TCP minus UDP RPC by block
+        Analysis->>Files: Completion, omissions, successful latency and bulk goodput
+    end
     alt Local software check
         Pipeline->>Pipeline: Collect 48 seeded toy trials in bounded worker pool
     else Measured traffic
@@ -526,3 +533,7 @@ explains its separate loopback TCP measurement.
 
 This is a course project using synthetic traffic on equipment we control.
 It contains no employer data and implies no employer endorsement.
+
+## Matched TCP and UDP RPC calls
+
+Experiment C compares Chris's existing UDP RPC workload with the same CALL, RESULT and ACK messages over TCP. The separate comparison mode runs both transports at the same two background settings and retains all call outcomes. See [the comparison guide](docs/tcp-rpc-comparison.md) for the exact contract, commands and limits.
