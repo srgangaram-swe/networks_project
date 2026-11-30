@@ -34,7 +34,7 @@ The comparison supports Wi-Fi and loopback. Do not combine it with the ordinary 
 
 ## Evidence and analysis
 
-The output contains the plan, source identity, host checks, attempt ledger and a manifest for every phase. Each phase retains per-call durations and outcomes, omissions, retry counts, RPC responder statistics, queue snapshots and background throughput. A failed phase stops collection and keeps its partial evidence. This mode does not automatically resume or rerun failed phases.
+The output contains the plan, source identity, host checks, attempt ledger and a manifest for every phase. Each phase retains per-call durations and outcomes, omissions, retry counts, RPC responder statistics, queue snapshots and background throughput. A failed phase stops collection and keeps its partial evidence. This mode does not automatically rerun failed phases. After reviewing the failure, explicitly continue into a fresh directory with --resume-comparison pointing to the stopped campaign. The design and schedule must remain identical. Completed phases are copied byte for byte, and the continuation receipt binds their original source and manifest hashes. The failed attempt remains in the original directory. A source change is recorded for later phases and must be considered when interpreting the results.
 
 The analysis directory contains runs.csv, paired-comparisons.csv, report.json, findings.txt and readable comparison plots in PNG, PDF and SVG. Analysis verifies the recorded plan, attempt order, artifact hashes and the call contract before computing results. report.json records the software versions and analysis source hashes. Differences are TCP minus UDP RPC within the same block and load. Completion and omission differences use percentage points, latency uses milliseconds, and bulk goodput uses Mb/s.
 
@@ -47,3 +47,9 @@ Both transports share the bounded scheduler, packet encoding, echo state machine
 Frame memory is bounded by the 512-byte packet budget per connection. Scheduling retains O(n) call records for n offered calls. The comparison plan and paired statistics use O(b) storage for at most ten blocks, apart from the fixed 2,000 bootstrap draws. Tests cover real sockets, fragmented results, mismatched replies, early closure, deadlines, capacity omissions, cancellation, cleanup, corrupt artifacts and incomplete ledgers.
 
 TCP behavior follows [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html). Queue-policy definitions belong to Experiment B and follow [RFC 8290](https://www.rfc-editor.org/rfc/rfc8290.html) and the [CAKE paper](https://doi.org/10.1109/LANMAN.2018.8475045).
+
+For example, after fixing a stopped collection:
+
+    sh scripts/run_pipeline.sh --topology wifi --profile .local/wifi-profile.json --protocol-comparison --comparison-blocks 10 --measurement-seconds 10 --authorized-local-network --resume-comparison runs/tcp-rpc-wifi --output runs/tcp-rpc-wifi-continued
+
+A rejected bulk report is saved before validation so its original interval and end totals remain available for diagnosis. No inconsistent report is accepted or rewritten.

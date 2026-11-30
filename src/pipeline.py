@@ -125,7 +125,10 @@ def run(
     measurement_seconds=None,
     protocol_comparison=False,
     comparison_blocks=10,
+    resume_comparison=None,
 ):
+    if resume_comparison is not None and not protocol_comparison:
+        raise ValueError("resume requires --protocol-comparison")
     bounded_integer(workers, "workers", 1, 8)
     resolved = plan(
         topology,
@@ -165,6 +168,7 @@ def run(
             diagnostic_matrix,
             cancel,
             trace,
+            resume_comparison,
         )
         if cancel.is_set():
             raise InterruptedError("pipeline cancelled after its last completed stage")
@@ -188,11 +192,22 @@ def run(
     return status
 
 
-def _execute(output, topology, resolved, profile, workers, authorized, matrix, cancel, trace):
+def _execute(
+    output,
+    topology,
+    resolved,
+    profile,
+    workers,
+    authorized,
+    matrix,
+    cancel,
+    trace,
+    resume_comparison=None,
+):
     if resolved.get("kind") == "tcp_rpc_comparison":
         from src.call_comparison import collect_comparison
 
-        collect_comparison(output, resolved, profile, cancel, trace)
+        collect_comparison(output, resolved, profile, cancel, trace, previous=resume_comparison)
         return
     if topology == "wifi":
         from src.wifi_campaign import collect_wifi

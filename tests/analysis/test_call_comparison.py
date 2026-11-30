@@ -137,3 +137,41 @@ class ComparisonAnalysisTests(unittest.TestCase):
         atomic_json(self.root / "plan.json", plan)
         with self.assertRaises(ValueError):
             report._rows(self.root)
+
+
+class ContinuationTests(unittest.TestCase):
+    def test_receipt_hash_prefix_count_and_sources_are_checked(self):
+        from analysis.call_comparison import _validate_continuation
+        from src.artifacts import atomic_json, digest
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = {"cells": [{"retained_source": {}}, {}]}
+            inputs = [{"manifest_sha256": "a"}, {"manifest_sha256": "b"}]
+            with self.assertRaises(ValueError):
+                _validate_continuation(root, plan, inputs)
+            atomic_json(
+                root / "continuation.json",
+                {
+                    "retained_phases": 1,
+                    "previous_progress": {"attempts": [{"manifest_sha256": "a"}]},
+                },
+            )
+            plan["continuation"] = {
+                "retained_phases": 1,
+                "receipt_sha256": digest(root / "continuation.json"),
+            }
+            _validate_continuation(root, plan, inputs)
+            for key, value in [("retained_phases", 0), ("receipt_sha256", "x")]:
+                old = plan["continuation"][key]
+                plan["continuation"][key] = value
+                with self.assertRaises(ValueError):
+                    _validate_continuation(root, plan, inputs)
+                plan["continuation"][key] = old
+            inputs[0]["manifest_sha256"] = "changed"
+            with self.assertRaises(ValueError):
+                _validate_continuation(root, plan, inputs)
+            inputs[0]["manifest_sha256"] = "a"
+            plan["cells"][1]["retained_source"] = {}
+            with self.assertRaises(ValueError):
+                _validate_continuation(root, plan, inputs)

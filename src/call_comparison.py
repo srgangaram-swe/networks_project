@@ -166,13 +166,22 @@ def run_comparison_trial(directory, config, backend, cancel):
             primary_error.add_note(f"comparison cleanup also failed: {cleanup}")
 
 
-def collect_comparison(output, plan, profile, cancel, trace):
+def collect_comparison(output, plan, profile, cancel, trace, *, previous=None):
     if plan["topology"] == "wifi":
         atomic_json(output / "host-sources.json", preflight(profile))
     collection = output / "collection"
-    collection.mkdir(mode=0o700)
-    attempts = []
+    if previous is None:
+        collection.mkdir(mode=0o700)
+        attempts = []
+    else:
+        from src.call_comparison_resume import prepare_resume
+
+        attempts = prepare_resume(previous, output, plan)
+        atomic_json(output / "plan.json", plan)
+    retained = len(attempts)
     for index, cell in enumerate(plan["cells"], 1):
+        if index <= retained:
+            continue
         if cancel.is_set():
             raise InterruptedError("comparison cancelled before its next phase")
         token = uuid.uuid4().hex[:12]

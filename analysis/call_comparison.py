@@ -33,14 +33,37 @@ def _rows(root):
         if sha != attempt["manifest_sha256"]:
             raise ValueError("comparison manifest differs from the retained ledger")
         manifest, config, artifacts = validate_trial(directory, cell["configuration"])
-        if manifest["state"] != "completed" or manifest["source"] != plan["source"]:
+        if manifest["state"] != "completed" or manifest["source"] != cell.get(
+            "retained_source", plan["source"]
+        ):
             raise ValueError("comparison phase has incomplete state or a different source")
         rows.append(_row(index, cell["block"], config, artifacts))
         inputs.append(
             {"directory": name, "manifest_sha256": sha, "artifacts": manifest["artifacts"]}
         )
+    _validate_continuation(root, plan, inputs)
     _design(rows)
     return plan, rows, inputs
+
+
+def _validate_continuation(root, plan, inputs):
+    if "continuation" not in plan:
+        if any("retained_source" in cell for cell in plan["cells"]):
+            raise ValueError("retained source requires a continuation receipt")
+        return
+    record = plan["continuation"]
+    if digest(root / "continuation.json") != record["receipt_sha256"]:
+        raise ValueError("continuation receipt hash mismatch")
+    receipt = read_json(root / "continuation.json")
+    count = record["retained_phases"]
+    if count != receipt["retained_phases"] or not 0 <= count < len(inputs):
+        raise ValueError("continuation retained count mismatch")
+    prior = receipt["previous_progress"]["attempts"]
+    for i, cell in enumerate(plan["cells"]):
+        if ("retained_source" in cell) != (i < count):
+            raise ValueError("retained sources must match the completed prefix")
+        if i < count and inputs[i]["manifest_sha256"] != prior[i]["manifest_sha256"]:
+            raise ValueError("retained manifest changed during continuation")
 
 
 def _row(index, block, config, artifacts):
@@ -144,6 +167,8 @@ def analyze_comparison(root: Path, output: Path):
         "topology": plan["topology"],
         "source": plan["source"],
         "seed": plan["seed"],
+        "continuation": plan.get("continuation"),
+        "phase_sources": [cell.get("retained_source", plan["source"]) for cell in plan["cells"]],
         "inputs": inputs,
         "plan_sha256": digest(root / "plan.json"),
         "analysis_software": {

@@ -95,17 +95,16 @@ def collect_rpc(bundle, config, backend, cancel, *, transport="udp"):
             responder.check_running()
             bundle.register("rpc.json")
             result = bulk.result(timeout=3) if bulk is not None else None
+            raw_bulk = parse_json(result.stdout) if result else None
+            if raw_bulk is not None:
+                # Retain the original report even when consistency checks fail.
+                bundle.artifact("rpc-bulk-raw.json", raw_bulk)
             bundle.artifact(
                 "rpc-bulk.json",
-                summarize_bulk(
-                    parse_json(result.stdout),
-                    bulk_config.bulk_plan(),
-                )
-                if result
+                summarize_bulk(raw_bulk, bulk_config.bulk_plan())
+                if raw_bulk is not None
                 else unloaded_summary(bulk_config),
             )
-            if result:
-                bundle.artifact("rpc-bulk-raw.json", parse_json(result.stdout))
             # Let the bounded server finish while SSH still forwards its output.
             # Closing the transport first can discard the final counters.
             responder.result.result(timeout=seconds + 12)

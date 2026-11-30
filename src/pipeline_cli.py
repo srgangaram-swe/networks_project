@@ -40,6 +40,9 @@ def main():
         help="comparison only: 2 to 10 blocks, four call phases per block",
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--resume-comparison", type=Path, help="continue a stopped comparison into a fresh output"
+    )
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--workers", type=int, default=default_workers())
     parser.add_argument("--simulation-multiplier", type=int, default=3)
@@ -109,6 +112,7 @@ def main():
                 measurement_seconds=args.measurement_seconds,
                 protocol_comparison=args.protocol_comparison,
                 comparison_blocks=args.comparison_blocks,
+                resume_comparison=args.resume_comparison,
             )
         print(json.dumps(result, sort_keys=True, indent=2))
         return 0

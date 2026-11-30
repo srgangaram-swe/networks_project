@@ -167,5 +167,32 @@ class TcpCallIntegrationTests(unittest.TestCase):
                 self.assertEqual(artifacts["rpc-bulk.json"]["actual_flows"], flows)
 
 
+class RawBulkRetentionTests(unittest.TestCase):
+    def test_invalid_bulk_report_is_retained_before_validation_rejects_it(self):
+        from unittest.mock import patch
+
+        from src.artifacts import digest, read_json
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary) / "failed"
+            config = TrialConfig(
+                measurement_seconds=1,
+                flows=1,
+                aggregate_bps=8000000,
+                rpc_diagnostics=True,
+                transport="tcp",
+            )
+            with patch("src.bulk.summarize_bulk", side_effect=ValueError("bad totals")):
+                with self.assertRaisesRegex(ValueError, "bad totals"):
+                    run_comparison_trial(
+                        directory, config, Backend("loopback", "none", directory), Event()
+                    )
+            manifest = read_json(directory / "manifest.json")
+            self.assertEqual(manifest["state"], "failed")
+            raw = directory / "rpc-bulk-raw.json"
+            self.assertIn("end", read_json(raw))
+            self.assertEqual(manifest["artifacts"][raw.name], digest(raw))
+
+
 if __name__ == "__main__":
     unittest.main()
