@@ -87,6 +87,7 @@ def run_rpc_workload(
     config: RpcWorkloadConfig,
     *,
     stop: Event | None = None,
+    transport: str = "udp",
 ) -> dict:
     """Issue rate-paced RPC echo calls and return per-call diagnostics.
 
@@ -100,13 +101,21 @@ def run_rpc_workload(
     """
     if not isinstance(config, RpcWorkloadConfig):
         raise TypeError("config must be an RpcWorkloadConfig")
+    if transport not in {"udp", "tcp"}:
+        raise ValueError("call transport must be udp or tcp")
     stop = stop if stop is not None else Event()
     machine_id = config.machine_id if config.machine_id is not None else secrets.randbits(64)
-    workers = _CallWorkers(config, stop, machine_id)
+    workers = _CallWorkers(config, stop, machine_id, transport)
     scheduled = config.requests_per_second * config.measurement_seconds
     start_ns = time.monotonic_ns()
     futures, skipped_capacity, status = _schedule(config, stop, workers, start_ns)
-    return _results(config, machine_id, scheduled, start_ns, futures, skipped_capacity, status)
+    result = _results(config, machine_id, scheduled, start_ns, futures, skipped_capacity, status)
+    result["transport"] = transport
+    result["deadline_ms"] = config.total_timeout_ms
+    result["retry_interval_ms"] = config.retry_timeout_ms if transport == "udp" else None
+    result["max_application_retries"] = config.max_retries if transport == "udp" else 0
+    result["socket_lifecycle"] = "one_socket_per_call"
+    return result
 
 
 def _schedule(config, stop, workers, start_ns):
@@ -191,11 +200,12 @@ def _results(config, machine_id, scheduled, start_ns, futures, skipped_capacity,
 class _CallWorkers:
     """Own one activity per worker and rotate abandoned client state."""
 
-    def __init__(self, config, stop, machine_id):
+    def __init__(self, config, stop, machine_id, transport="udp"):
         self.config, self.stop, self.machine_id = config, stop, machine_id
         self.activities = count(1)
         self.activity_lock = Lock()
         self.thread_state = local()
+        self.transport = transport
 
     def new_client(self) -> RpcClient:
         """Assign a fresh activity when a worker starts or abandons a call."""
@@ -226,7 +236,10 @@ class _CallWorkers:
         rotate = False
 
         try:
-            response = run_client(
+            from src.rpc_tcp import run_client as run_tcp_client
+
+            runner = run_tcp_client if self.transport == "tcp" else run_client
+            response = runner(
                 client,
                 config.payload,
                 config.bind,

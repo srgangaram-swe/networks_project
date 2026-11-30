@@ -1,5 +1,6 @@
 \section{Technical implementation}
-\subsection{The measured Wi-Fi topology}
+\input{sections/experiments}
+\subsection{Experiment A: the measured Wi-Fi topology}
 We used two Apple Silicon MacBook Air computers on the same home Wi-Fi network.
 The client coordinated trials and retained the data. The server ran the responder
 and background sender through SSH. Both endpoints used their native macOS
@@ -78,6 +79,44 @@ application events in a separate process. They use past windows and delayed
 labels, retain dropped-event counts, and never alter the experiment's traffic
 or queue settings.
 
+
+\subsection{Experiment C: matching application calls}
+We added a separate comparison rather than changing Chris's UDP algorithm.
+Both transports carry the same 482-byte payload in 512-byte CALL and RESULT
+messages, followed by a 30-byte application ACK. The shared scheduler offers
+500 calls per second through 32 workers, with one outstanding call per worker.
+Each ten-second phase therefore has 5,000 scheduled calls. Both transports
+open a fresh socket per call. There is no warmup in this comparison.
+
+The TCP adapter includes connection establishment in call duration and enables
+TCP\_NODELAY. TCP retains the operating system's flow control, congestion
+control and retransmissions~\cite{tcp}; there are no application retries.
+UDP RPC keeps its 250 ms retry interval and three-retransmission limit. Both
+have a two-second maximum duration, but UDP can exhaust its retry budget
+sooner. The 32-worker limit bounds admission and is not network congestion
+control. This compares these two application paths, including their connection
+and retry costs, rather than isolating the transport header or evaluating
+persistent TCP sessions.
+
+Ten blocks each contain both transports at two settings: unloaded and one
+reverse TCP flow requesting 110 Mb/s. Seed 561 randomizes condition order and
+counterbalances transport order within each condition. We retain all 40 accepted phases,
+all admitted-call outcomes, omission counts, server counters and background goodput. Completion divides
+successful calls by all scheduled slots. Successful-call p99 excludes failed
+and omitted calls. Paired differences are TCP minus UDP RPC within the same
+block and load. Exploratory 95\% intervals resample ten paired blocks 2,000
+times, without correction for multiple comparisons. Background and call
+windows remain separately timed.
+
+The TCP client handles partial stream reads and writes, validates the complete
+RESULT and checks cancellation and deadlines. Its selector-based server caps
+live connections at 64, closes connections after three seconds and limits the
+run to 200,000 frames. Per-connection frame storage is bounded by 512 bytes;
+retained outcome storage is $O(N)$ for $N$ offered calls. A call opens and closes
+its own socket, matching the existing UDP connector's lifecycle. Tests include
+real sockets, fragmented replies, early closure, malformed responses, worker
+exhaustion and cleanup failures.
+
 \subsection{Analysis and verification}
 The pipeline validates every raw bundle and manifest hash before export. It
 matches each loaded run to the unloaded run in the same block. Added p99 is
@@ -142,3 +181,14 @@ analysis dependencies and run:
 This command verifies input hashes and reconciles all request counts before
 fitting. It writes predictions, split membership, error tables and figures
 to the unused destination. It does not replace the original analysis or raw data.
+
+The separate comparison uses the same private profile and a fresh output directory:
+\begin{quote}\small
+\begin{verbatim}
+sh scripts/run_pipeline.sh --topology wifi \
+  --profile .local/wifi-profile.json --protocol-comparison \
+  --comparison-blocks 10 --measurement-seconds 10 \
+  --authorized-local-network --output runs/tcp-rpc-next
+\end{verbatim}
+\end{quote}
+The comparison guide documents the exact contract and output files.

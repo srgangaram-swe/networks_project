@@ -39,3 +39,5 @@ successfully and give the titles, authors, year, volume and pages used here.
 |---|---|---|
 | selection | Cawley and Talbot, JMLR 11, 2079 to 2107, 2010. [Journal record](https://jmlr.org/papers/v11/cawley10a.html). | Model selection can overfit an evaluation criterion; tuning and performance evaluation need separation. Our nested block validation addresses that issue without claiming prospective validation. |
 | sklearn | Pedregosa and colleagues, JMLR 12, 2825 to 2830, 2011. [Journal record](https://jmlr.org/papers/v12/pedregosa11a.html). | Scikit-learn provides the supervised and unsupervised implementations. The paper is a software reference, not evidence that our fitted models are accurate. |
+
+Experiment C adds RFC 9293, Transmission Control Protocol (TCP), edited by Wesley M. Eddy, August 2022, DOI 10.17487/RFC9293. The [RFC Editor version](https://www.rfc-editor.org/rfc/rfc9293.html) was reachable on November 29, 2026 and supports the transport semantics. This technical standard is additional to the ten scholarly publications, not a replacement for one.

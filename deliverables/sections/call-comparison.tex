@@ -1,0 +1,81 @@
+\subsection{Experiment C: matched TCP and UDP RPC calls}
+Experiment C retained 40 accepted Wi-Fi phases in ten blocks, with 200,000
+scheduled calls across the two transports. It uses the same physical path as
+Experiment A, but a different application workload and collection session.
+We therefore keep its observations separate. Table~\ref{tab:call-results}
+shows completion over all scheduled calls alongside the mean of ten
+successful-call p99 estimates for each setting.
+
+The observed ordering changed with background demand. Unloaded TCP completed
+98.84\% of scheduled calls, compared with 95.40\% for UDP RPC, and had lower
+mean successful-call p99. With background traffic, UDP RPC completed 98.33\%
+compared with TCP's 96.93\%, and its mean successful-call p99 was lower.
+All 194,756 admitted calls completed; the remaining 5,244 scheduled calls were
+worker-capacity omissions. We recorded no admitted-call timeouts or I/O errors.
+UDP RPC recorded 377 application retransmissions. TCP application retries
+were zero by construction; its kernel retransmissions were not measured.
+
+\begin{table}[H]\centering\small
+\caption{Experiment C. Each row contains ten phases and 50,000 scheduled calls.
+The p99 column is the mean of the ten successful-call p99 values; it is not
+a pooled percentile or a complete response-tail estimate.}\label{tab:call-results}
+\begin{tabular}{llrrr}\toprule
+Background & Transport & Completed (\%) & Omitted & Mean p99 (ms)\\\midrule
+Unloaded & UDP RPC & 95.40 & 2,300 & 160.96\\
+Unloaded & TCP & 98.84 & 578 & 64.32\\
+110 Mb/s & UDP RPC & 98.33 & 833 & 70.79\\
+110 Mb/s & TCP & 96.93 & 1,533 & 126.91\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Experiment C, TCP minus UDP RPC within each paired block. Intervals
+resample ten blocks 2,000 times and remain exploratory. Percentage-point
+changes use the scheduled-call denominator.}\label{tab:call-paired}
+\begin{tabular}{llrr}\toprule
+Background & Metric & Mean difference & 95\% interval\\\midrule
+Unloaded & Completion (pp) & +3.44 & [+2.51, +4.77]\\
+Unloaded & Successful p99 (ms) & -96.64 & [-138.60, -60.18]\\
+110 Mb/s & Completion (pp) & -1.40 & [-2.70, -0.50]\\
+110 Mb/s & Successful p99 (ms) & +56.11 & [+17.78, +114.93]\\
+\bottomrule\end{tabular}
+\end{table}
+
+One traffic attempt at phase 11 was rejected because iperf3's interval totals
+disagreed with its final receiver summary. Its 5,000 scheduled calls remain
+in the failed-attempt evidence and are outside the accepted pairs. The first
+ten valid phases, collected at source 08fbb66, were preserved byte for byte.
+Source 00de18f changed retention order and added explicit continuation without
+changing the workload or acceptance rule. A subsequent setup attempt stopped
+on a retained lease before traffic began. After recorded cleanup, collection
+continued at phase 11. The original directories remain intact; the earliest
+failed attempt lacks the raw bulk report because the parser raised before it
+was saved. New failures retain that report before validation.
+
+\clearpage
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/protocol-comparison.pdf}
+\caption{Experiment C, all 40 accepted phases. Each point summarizes one
+phase; lines join TCP and UDP RPC in the same recorded block and load.
+Completion and worker-capacity omissions use all scheduled calls. The p99
+panels contain successful calls only. These outcomes must be read together.}
+\label{fig:call-comparison}
+\end{figure}
+
+Excluding interrupted block 3 leaves nine pairs per load and the same direction
+of each difference. TCP's completion advantage without background traffic is
+3.56 percentage points, and its mean successful-call p99 is 99.60 ms lower.
+Under background traffic, TCP completion is 1.46 points lower and its mean p99
+is 58.50 ms higher. The loaded bulk goodput is nearly unchanged: 109.89 Mb/s
+with UDP RPC and 109.86 Mb/s with TCP calls. Its paired difference is
+$-0.022$ Mb/s, with an exploratory interval of $[-0.084, 0.031]$ Mb/s.
+
+The TCP path includes a new connection for each call. UDP RPC can exhaust its
+retry budget before the shared maximum deadline. The shared worker cap can
+omit work when calls last longer, so a completion difference also reflects
+application admission. We did not isolate the contribution of TCP congestion
+control, handshake cost or endpoint scheduling. Application retries in UDP
+cannot be compared directly with unobserved TCP segment retransmissions.
+Background receiver windows are separately timed, and requested 110 Mb/s is
+not measured Wi-Fi capacity. These results describe this workload during
+this session; a persistent-connection comparison remains a useful next step.

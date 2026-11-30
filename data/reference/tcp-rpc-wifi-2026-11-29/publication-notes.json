@@ -1,0 +1,9 @@
+{
+  "admitted_call_rows": 194756,
+  "failed_setup_attempts": 1,
+  "failed_traffic_attempts": 1,
+  "interrupted_block": 3,
+  "omissions_retained_in": "runs.csv",
+  "raw_addresses_published": false,
+  "retained_original_phases": 10
+}

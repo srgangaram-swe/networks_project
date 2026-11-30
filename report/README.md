@@ -14,5 +14,5 @@ Start with the [related-work comparison](../docs/related-work.md) and
 [course requirements checklist](../docs/course-requirements.md) separates our
 remaining evidence from the supplied final rubric and deadlines.
 
-The current compiled report, TeX sections and eight-source bibliography are in
+The current compiled report, TeX sections and ten scholarly references plus the TCP standard are in
 [deliverables](../deliverables/README.md). Use that directory for the course submission.

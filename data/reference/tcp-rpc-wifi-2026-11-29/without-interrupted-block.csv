@@ -1,0 +1,9 @@
+requested_mbps,metric,paired_blocks,mean_difference
+0,completion_percent,9,3.5644444444444456
+0,capacity_percent,9,-3.5644444444444443
+0,successful_p99_ms,9,-99.59756033333332
+0,bulk_goodput_mbps,9,0.0
+110,completion_percent,9,-1.4622222222222219
+110,capacity_percent,9,1.4622222222222223
+110,successful_p99_ms,9,58.504018555555554
+110,bulk_goodput_mbps,9,-0.02411968880242436

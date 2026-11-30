@@ -1,113 +1,51 @@
 # Course deliverables
 
-The report and presentation include the November 28 measurements between two
-MacBooks over home Wi-Fi. They keep the earlier namespace, loopback and toy
-simulation results separate. The Wi-Fi run completed 70 trials and retained
-350,000 measured foreground slots. Deadline misses leave the complete paired
-p99 comparisons unavailable. A separate post hoc analysis predicts three
-observable outcomes from all 70 trials. Ridge and Lasso beat the global mean,
-but neither improves on the average for the same rate and flow condition.
+Use report.pdf and project-presentation-revised.pptx. The report sources are report.tex, sections, figures and references.bib. The presentation script gives quoted lines, speaker assignments, handoffs and answers to likely questions.
 
-The client restarted during trial 66 warmup. We validated and preserved the
-first 65 completed bundles byte for byte, kept the interrupted attempt, and
-collected only the five missing trials. Block 10 spans the restart. A separate
-sensitivity analysis uses the 63 trials in nine uninterrupted blocks and still
-withholds paired-tail estimates and regression because of censoring. Absolute
-monotonic timestamps from the two client boots must not be compared.
+The same experiment labels appear throughout the report and slides:
 
-- report.pdf is the compiled report. report.tex, sections, figures and
-  references.bib are its sources. Figures show all 70 trial outcomes, measured
-  prediction errors, four clustering views and separate toy-data checks.
-  The [reference audit](reference-checks.md) checks ten scholarly publications.
-- project-presentation-revised.pptx is the current presentation, with 13 main
-  slides and eight hidden supporting slides. Main slides 7 through 9 explain
-  prediction targets, measured Ridge/Lasso errors and all 70 held-out predictions.
-  Slide 10 shows t-SNE and DBSCAN. K-means, Ward, the toy regression and complete
-  trial tables remain in supporting slides.
-- Native charts have editable embedded workbooks. Their snapshots use twelve
-  significant digits; the source CSV tables retain full precision. Tables and
-  the topology diagram are editable. Supporting slides retain exact accounting,
-  clustering scores, RPC checks and sensitivity comparisons.
-- The resources slide and report include a concise ChatGPT disclosure. The
-  report has a four-part reflection on use, verification, limitations and
-  responsibility. The supplied template refers to four questions but does not
-  contain their wording; check any additional instructor guidance before submission.
-- The separate user-edited Keynote file and slide PDF remain local and unchanged.
-  Presentation builders and rendering files are not tracked. The older reviewed
-  presentation in Git is retained for history; use the revised file for this version.
+| ID | Evidence | Purpose |
+| --- | --- | --- |
+| A | 70 physical Wi-Fi trials | Delay, completion and measured prediction |
+| B | 16 Linux namespace trials | FIFO, FQ-CoDel and CAKE policy pilot |
+| C | 40 matched physical Wi-Fi call phases | TCP versus Chris's UDP RPC workload |
+| D | Four Mac loopback trials | Real socket and RPC checks |
+| E | 48 simulated trials | Software and model validation |
+| F | Four completed earlier Wi-Fi pilot trials | RPC integration check |
 
-[Measured prediction methods](../docs/measured-prediction.md) give the exact
-rebuild command. The [published results](../data/reference/mac-wifi-prediction-2026-11-29/README.md)
-include every prediction, the full split membership, metrics and figures.
+Experiment A retains all 350,000 scheduled foreground slots. Deadline misses prevent a complete paired-tail claim. Its separate prediction study uses all 70 trials and observable targets. Ridge and Lasso beat the global mean but do not improve on the average for the same condition. The client restart affected block 10; the nine-block sensitivity remains separate.
 
-## Repeat collection
+Experiment C adds 200,000 scheduled calls in 40 accepted phases, with ten paired blocks at two background settings. Completion includes capacity omissions in its denominator; successful-call p99 excludes omitted and failed calls. TCP opens a new connection per call. UDP RPC retains Chris's existing retries. Read the comparison as a study of those application paths on this Wi-Fi session.
 
-Follow [the complete plaintext instructions](../docs/wifi-setup.txt). Both Macs
-need the same clean revision, a private profile and authenticated SSH. Keep them
-plugged in with their lids open. After preflight, the approximately 30-minute
-matrix command is:
+One inconsistent iperf3 report stopped C at phase 11. The first ten phases were preserved byte for byte, and the explicit continuation collected only unfinished phases. The failed traffic attempt remains in the original local directory. A later setup stop retained its own record; recorded cleanup closed the stale lease before collection continued. Block 3 spans the interruption. Both source revisions, the continuation receipt and the sensitivity calculation remain documented.
 
-    caffeinate -i sh scripts/run_pipeline.sh --topology wifi \
-      --profile .local/wifi-profile.json --transport udp \
-      --shadow-forecast --authorized-local-network --diagnostic-matrix \
-      --measurement-seconds 10 --output runs/wifi-next-01
+## Presentation and rehearsal
 
-The pipeline retains raw records, validates each bundle, exports the data and
-runs the analysis automatically. Use a new output name each time. Add RPC in
-a separate pilot if time is limited. Keep UDP/TCP, durations and software
-revisions in separate campaigns. No Linux router is needed for Wi-Fi mode.
+The deck has 15 main slides and ten hidden supporting slides. It uses editable charts with embedded numeric workbooks and native tables. The overview identifies each experiment; every slide has an evidence label. The main talk keeps the measured prediction results and the new matched transport comparison. Clustering, exact accounting and sensitivity tables are available during questions.
 
-The [Wi-Fi reference](../data/reference/mac-wifi-2026-11-28/README.md) includes
-reviewed exports, figures, exact source and hashes. Raw endpoint bundles stay
-local. Back up the complete run directory before moving or changing a checkout.
-The [wired MacBook guide](../docs/macos-testbed.md) still documents the optional
-Linux-router experiment; its queue-policy claims do not apply to Wi-Fi.
+| Presenter | Main slides | Rehearsal target |
+| --- | --- | --- |
+| Saif Ryan Gangaram | 1 through 4 | 2 minutes 45 seconds |
+| Christopher Ong | 5 through 8 | 3 minutes |
+| Jonathan Lloyd | 9 through 11 | 2 minutes 35 seconds |
+| Alejandro Magana Guillen | 12 through 15 | 2 minutes 50 seconds |
 
-## Update after another experiment
+The total target is 11 minutes 10 seconds; allow about 20 seconds for transitions. Keep the talk within 12 minutes and leave three minutes for questions. Everyone speaks. The script follows this deck's numbering, not the older local slide PDF. A PDF viewer shows hidden supporting slides too, so stop after page 15 when presenting an exported PDF.
 
-Read status.json, analysis/report.json and analysis/insights.txt. Reconcile the
-attempt ledger and outcome counts before changing the documents. Review every
-plot at full size. Preserve failures, unavailable estimates and older evidence.
+All four members are listed as Ph.D. students in Computer Science at UNM. The cover retains the supplied affiliations. The resources slide and report include a concise ChatGPT disclosure. Ten scholarly references remain checked in reference-checks.md; RFC 9293 is an additional technical standard for the transport discussion.
 
-| Content | Pipeline source | Document location |
-|---|---|---|
-| Condition-level load effects and goodput | analysis/load_comparisons.csv and runs.csv | Report findings and slide 5 |
-| On-time, missed-deadline and unsent counts | analysis/runs.csv | Introduction, findings, conclusion and slides 4, 5 and 15 |
-| Clusters and projections | analysis/run_clusters.csv and report.json | Report model table and figure, slides 10, 16 and 18 |
-| Model availability and held-out errors | analysis/report.json and regression_predictions.csv | Measured prediction findings and slides 7 through 9; toy check on slide 19 |
-| Source, design and versions | plan.json, retained bundles and report.json | Methods, captions and speaker notes |
-| Separate RPC outcomes | rpc-analysis/rpc-summary.csv | Companion-workload discussion |
+The user's separate Keynote and exported slide PDF remain local and unchanged. Presentation builders and rendering files are not tracked. Use the revised PPTX, not the older reviewed presentation retained in Git history.
 
-Use PowerPoint's Edit Data command to update the corresponding chart workbook.
-Preserve units and series order. Change the evidence label and notes together
-with the values. Never relabel a simulated chart as measured. Update the
-introduction and conclusion whenever the findings change. Verify any new
-references against their published versions.
+## Reproduce and inspect
 
-## Compile and rehearse
+The [comparison guide](../docs/tcp-rpc-comparison.md) gives the commands for C, including preflight and explicit continuation. The [Wi-Fi setup instructions](../docs/wifi-setup.txt) cover preparing both Macs. [Measured prediction methods](../docs/measured-prediction.md) describe rebuilding A's models.
 
-With a TeX distribution and the packages listed in report.tex installed, run:
+The reference directories retain reviewed exports, summaries, source identities and manifests. C also includes the admitted-call table and the result excluding interrupted block 3. Complete raw endpoint bundles stay local because they include private machine details. Preserve each collection directory and its backup before changing checkouts.
+
+Compile the report with:
 
     sh scripts/build_report.sh
 
-Auxiliary files stay in .local/report-build. The script rejects unresolved
-citations and overfull content, and CI compiles the same source. Inspect the
-resulting PDF after changing text, numbers or figures.
+The build keeps auxiliary files in .local/report-build and rejects unresolved references or overflowing content. After changing text or figures, inspect the compiled pages. Native PowerPoint charts can be edited through Edit Data. Keep units, dataset labels and source notes with the numbers.
 
-The suggested speaking plan totals ten minutes and ten seconds, leaving room under the
-twelve-minute cap. Speaker notes include sources and timing.
-
-| Speaker | Main slides | Suggested time |
-|---|---|---|
-| Saif Ryan Gangaram | 1 through 3 | 2 minutes 10 seconds |
-| Christopher Ong | 4 through 6 | 2 minutes 40 seconds |
-| Jonathan Lloyd | 7 through 9 | 2 minutes 35 seconds |
-| Alejandro Magana Guillen | 10 through 13 | 2 minutes 45 seconds |
-
-The cover retains the affiliations in the locally edited presentation, including
-Jonathan's Scientist role at Sandia National Laboratories. All four members are
-listed as Ph.D. students in Computer Science at UNM. Review the final documents
-with the team. Slides are due
-December 1 at 10:59am, with presentations December 1 or 3. The final report is
-due December 8 at 11:59pm. Rehearsal and the instructor's complete submission
-checklist remain team responsibilities.
+The report and deck are prepared for team review. Rehearse with the actual slides and check any additional instructor guidance before submission. Slides are due December 1 at 10:59am; the final report is due December 8 at 11:59pm.

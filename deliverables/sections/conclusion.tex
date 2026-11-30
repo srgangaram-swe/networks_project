@@ -4,7 +4,7 @@ all 350,000 measured foreground slots. The pipeline collected the raw evidence,
 checked source and artifact integrity, and produced outcome tables and plots.
 The direct physical measurements also exposed the limit of a percentile-only
 comparison: 7,848 requests missed the deadline and 403 scheduled slots
-were not sent. Our analysis therefore leaves the complete paired tail effects
+were not sent. Our Experiment A analysis therefore leaves the complete paired tail effects
 and their regression models unavailable.
 
 All 70 trials still contribute to a separate prediction study. Ridge and Lasso
@@ -17,6 +17,13 @@ condition is useful; these linear models add no demonstrated advantage over
 its repeated measurements. They also cannot identify the unobserved tail
 beyond the one-second deadline.
 
+Experiment C adds a workload-dependent comparison. TCP calls had higher
+completion and lower mean successful-call p99 when unloaded, while UDP RPC
+had those advantages with background traffic. All admitted calls completed,
+but the worker cap omitted 5,244 scheduled calls. Keeping those omissions in
+the denominator changes what a successful-call latency result means.
+The observed ordering does not establish a universal transport winner.
+
 The original Linux queue-policy question remains open on physical equipment.
 Our namespace pilot showed lower observed latency for FQ-CoDel and CAKE, but
 both CAKE configurations missed the goodput target. The Wi-Fi experiment
@@ -24,7 +31,7 @@ adds a different finding about measurement: a collection can finish and retain
 all its records while still lacking the information needed for its preferred
 tail estimate. Reporting that limit is part of the result.
 
-The next useful checks are longer trials, a separate TCP foreground campaign,
+The next useful checks are longer trials, persistent TCP sessions,
 deadline sensitivity and repetition on another day. Endpoint power behavior,
 wireless airtime and synchronized bulk/foreground windows deserve direct
 measurement before attributing the failures to a particular queue. A controlled

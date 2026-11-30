@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "findings.txt": "80ea4187d8a1f9d98ba74d34adf68fc627ada757f4d3220ee99a2dec94aafbb8",
+    "paired-comparisons.csv": "0359e00465226ac9bc1b7d7e0d5b57630bea5382e6e49a662dad776875c99844",
+    "protocol-comparison.pdf": "2840aff42651ce4b5416b68219293a0394eb0b06c92a183eae395e672aa72897",
+    "protocol-comparison.png": "0ab2553057c774f978990256af4f620f8926168f98ebf37a026674f9a42bf954",
+    "protocol-comparison.svg": "94543efeb3a0164e98f48a5af428c3d3062f950180b934a71f849a71484794ac",
+    "report.json": "20c6e370b79ef5fad148b81819f74986344942f90631ceb4c81cb0542fa70e70",
+    "runs.csv": "f6a10d235f627b610d976cfef892568785cb61ad54ebbda3666dd76ef2aa8db6"
+  },
+  "schema_version": 1
+}
