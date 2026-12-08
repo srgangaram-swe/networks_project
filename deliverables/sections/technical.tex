@@ -54,36 +54,22 @@ endpoint power management can affect the observations. We did not record router
 CPU, queue occupancy, Wi-Fi retries or channel conditions, so the application
 measurements cannot identify which of those mechanisms caused a delay.
 
-\subsection{Retained software paths}
-The Linux namespace and dedicated Ethernet paths remain available for the
-original FIFO, FQ-CoDel and two CAKE treatments. Their 100 Mb/s shaper and
-configured delay belong to those experiments, not this Wi-Fi dataset. A separate
-loopback mode checks real sockets on one computer. Local mode generates a
-clearly labeled toy simulation with six blocks, 48 trials and 240,000 slots,
-using bounded multiprocessing with up to eight workers.
-
-\Needspace{10\baselineskip}
-Chris's RPC implementation runs as an optional phase after the foreground
-workload. It uses UDP CALL, RESULT and ACK messages, bounded retries and a
-reply cache. The runner schedules 500 calls per second with 32 workers and
-records durations, outcomes, retries and start delays. Those call durations
-include application processing and remain separate from foreground RTT.
-We left this companion phase out of the 70-trial matrix to fit the collection
-window; the earlier loopback and Wi-Fi pilot provide separate RPC evidence.
-The cache does not guarantee exactly-once execution after a restart.
-
-Jonathan's original analysis, Chris's RPC code and his standalone C++ networking
-prototype retain their original history. The C++ probe is a separate check and
-does not supply the foreground metric. Optional shadow forecasts consume
-application events in a separate process. They use past windows and delayed
-labels, retain dropped-event counts, and never alter the experiment's traffic
-or queue settings.
-
+\subsection{Experiment B: Linux queue-policy pilot}
+The namespace pilot used a 100 Mb/s shaper and configured delay to compare
+FIFO, FQ-CoDel and two CAKE configurations on a single Linux host. The
+software also supports a dedicated Ethernet path. The Wi-Fi measurements
+used neither the shaper nor the configured delay.
 
 \subsection{Experiment C: matching application calls}
-We added a separate comparison rather than changing Chris's UDP algorithm.
-Both transports carry the same 482-byte payload in 512-byte CALL and RESULT
-messages, followed by a 30-byte application ACK. The shared scheduler offers
+We added a separate TCP comparison and left the existing UDP RPC protocol
+unchanged. Following Birrell and Nelson~\cite{birrell-nelson}, the server's
+RESULT implicitly acknowledges receipt of the client's CALL. In our
+implementation, both transports carry a 482-byte payload in each 512-byte
+CALL and RESULT. After receiving a matching RESULT, the client sends a
+30-byte application ACK so the server can release its cached reply. If the
+UDP client receives no RESULT within its retry interval, it resends the CALL.
+This lets a call complete even when the original request or reply is lost.
+The shared scheduler offers
 500 calls per second through 32 workers, with one outstanding call per worker.
 Each ten-second phase therefore has 5,000 scheduled calls. Both transports
 open a fresh socket per call. There is no warmup in this comparison.
@@ -116,6 +102,29 @@ retained outcome storage is $O(N)$ for $N$ offered calls. A call opens and close
 its own socket, matching the existing UDP connector's lifecycle. Tests include
 real sockets, fragmented replies, early closure, malformed responses, worker
 exhaustion and cleanup failures.
+
+\subsection{Experiments D, E and F: retained software paths}
+A separate
+loopback mode checks real sockets on one computer. Local mode generates a
+clearly labeled toy simulation with six blocks, 48 trials and 240,000 slots,
+using bounded multiprocessing with up to eight workers.
+
+\Needspace{10\baselineskip}
+Chris's RPC implementation runs as an optional phase after the foreground
+workload. It uses UDP CALL, RESULT and ACK messages, bounded retries and a
+reply cache. The runner schedules 500 calls per second with 32 workers and
+records durations, outcomes, retries and start delays. Those call durations
+include application processing and remain separate from foreground RTT.
+We left this companion phase out of the 70-trial matrix to fit the collection
+window; the earlier loopback and Wi-Fi pilot provide separate RPC evidence.
+The cache does not guarantee exactly-once execution after a restart.
+
+Jonathan's original analysis, Chris's RPC code and his standalone C++ networking
+prototype retain their original history. The C++ probe is a separate check and
+does not supply the foreground metric. Optional shadow forecasts consume
+application events in a separate process. They use past windows and delayed
+labels, retain dropped-event counts, and never alter the experiment's traffic
+or queue settings.
 
 \subsection{Analysis and verification}
 The pipeline validates every raw bundle and manifest hash before export. It
@@ -155,7 +164,7 @@ failure and cleanup. These checks support review but do not certify every
 possible execution or the scientific validity of a dataset.
 
 \subsection{Reproduction}
-The public repository retains the approved request exports, run tables,
+The \href{https://github.com/srgangaram-swe/networks_project/tree/054aef858242879c6389e2e815f2485f5df32c72}{public repository at revision \texttt{054aef8}} retains the approved request exports, run tables,
 source identities and SHA-256 manifests. The Wi-Fi setup guide documents the
 private peer profile and SSH preparation. With both Macs on the same clean
 revision, the collection command is:

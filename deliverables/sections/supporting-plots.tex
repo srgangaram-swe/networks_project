@@ -1,0 +1,22 @@
+\section{Wi-Fi latency across blocks and within trials}\label{app:wifi-plots}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/wifi-p99-by-block.pdf}
+\caption{\textbf{On-time p99 across the ten blocks of Experiment A.}
+Each symbol represents one trial. Within each block, symbols are offset
+slightly so nearby values remain visible. The two largest values occurred at
+10 Mb/s with one flow, in blocks 1 and 9. Block 10 spans the client restart.
+The percentile includes only replies received within the one-second deadline.}
+\label{fig:tails-by-block}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/wifi-rtt-traces.pdf}
+\caption{\textbf{When slower replies occurred within a trial.}
+Each panel overlays the first three blocks at one setting. Each point is
+an on-time reply, positioned by its request's scheduled time. The
+10 Mb/s examples show repeated bursts, while the 110 Mb/s examples still
+include occasional spikes. These ten-second traces do not establish a
+period or identify a cause. Table~\ref{tab:wifi} gives the
+deadline-miss rates across all ten blocks.}
+\label{fig:wifi-traces}
+\end{figure}
