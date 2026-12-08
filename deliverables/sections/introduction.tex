@@ -14,6 +14,11 @@ A post hoc prediction study still uses all 70 trials with observable targets.
 Ridge and Lasso improve on a global training mean, but neither beats the mean
 from other trials at the same setting.
 
+In Experiment B, our two-block Linux pilot, FQ-CoDel reduced added on-time
+p99 from 18.98\,ms with FIFO to 0.10\,ms while retaining 99.37\% of FIFO
+goodput. It was the only tested policy to meet both point-estimate targets.
+Both CAKE variants reduced delay but fell short of the goodput target.
+
 Experiment C adds 40 matched TCP and UDP RPC phases with 200,000 scheduled
 calls. TCP had higher completion and lower mean successful-call p99 when
 unloaded; UDP RPC had those advantages with background traffic. This result
@@ -22,6 +27,5 @@ UDP retries and application worker limit. It does not establish a universal
 transport ranking.
 
 Across these experiments, completion and throughput change the interpretation
-of latency. Both CAKE variants in the small Linux pilot reduced observed delay
-but missed the goodput target. The physical Wi-Fi data supports a measurement
+of latency. The physical Wi-Fi data supports a measurement
 study, while the original controlled physical policy question remains open.

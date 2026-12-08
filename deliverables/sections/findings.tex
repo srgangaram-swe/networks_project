@@ -52,6 +52,9 @@ With one background flow, mean on-time p99 was 305.72 ms at 10 Mb/s and
 0.69\%. This pattern gives us a useful question for the next experiment, but
 it does not establish that adding traffic improves latency. Different missed
 responses and unmeasured power or radio behavior complicate that interpretation.
+Appendix~\ref{app:wifi-plots} shows how the same tail measure varies across
+blocks (Figure~\ref{fig:tails-by-block}) and when bursts of slower replies
+occur within individual trials (Figure~\ref{fig:wifi-traces}).
 
 \clearpage
 \begin{figure}[H]\centering
@@ -143,8 +146,6 @@ its visual separation into independent validation.
 \clearpage
 \input{sections/measured-prediction}
 \clearpage
-\input{sections/call-comparison}
-\clearpage
 \subsection{Experiment B: earlier Linux namespace evidence}
 The November 11 namespace pilot used two blocks, 16 trials and 80,000 measured
 slots on one hosted Linux kernel. It retained 3,192 unsent slots (3.99\%) and
@@ -169,7 +170,11 @@ sample, omitted sends and shared-host environment prevent a physical deployment
 recommendation. The wireless data cannot fill that gap because it uses no
 controlled queue treatment.
 
-\subsection{Experiments D and F: loopback and earlier RPC checks}
+\Needspace{9\baselineskip}
+\input{sections/call-comparison}
+
+\Needspace{8\baselineskip}
+\subsection{Experiment D: Mac loopback RPC check}
 The November 26 Mac loopback run at source e0d8dc8 retained 20,000 foreground
 slots across four trials: 19,947 on-time replies, 53 unsent slots and no timeout
 or late outcomes. The separate RPC phases completed all 20,000 calls without
@@ -178,14 +183,7 @@ from 0.736 to 1.093 ms and included local RPC processing. Maximum start lag
 reached 12.855 ms. Completion therefore does not imply perfect pacing, and
 loopback cannot establish a wireless or queue-policy effect.
 
-The four completed trials in the earlier November 28 Wi-Fi pilot also retained
-20,000 scheduled RPC calls in separate phases. Of these, 19,528 completed and
-472 were omitted because all workers were busy; the clients recorded 51
-retransmissions and no call timeouts. We retain this partial pilot separately
-from both the loopback check and the 70-trial foreground matrix. Its worker
-capacity omissions are a workload limit, not measured network packet loss.
-
-\clearpage
+\Needspace{12\baselineskip}
 \subsection{Experiment E: regression on simulated validation data}
 The separately labeled simulation has six blocks, 48 trials and 240,000 slots.
 Its policy effects are assumptions in the generator. Added on-time p99 at the
@@ -210,3 +208,12 @@ regression check separately from the measured Wi-Fi prediction study;
 these predictions are not physical Wi-Fi results.}
 \label{fig:simulation-regression}
 \end{figure}
+
+\Needspace{9\baselineskip}
+\subsection{Experiment F: earlier Wi-Fi RPC pilot}
+The four completed trials in the earlier November 28 Wi-Fi pilot also retained
+20,000 scheduled RPC calls in separate phases. Of these, 19,528 completed and
+472 were omitted because all workers were busy; the clients recorded 51
+retransmissions and no call timeouts. We retain this partial pilot separately
+from both the loopback check and the 70-trial foreground matrix. Its worker
+capacity omissions are a workload limit, not measured network packet loss.
